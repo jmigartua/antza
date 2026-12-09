@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Antza or its data, please cite it as below, and the papers that report the results you use."
+title: "Antza: an open symmetry engine for pseudosymmetry and symmetry modes, certified with Lean"
+authors:
+  - family-names: Igartua
+    given-names: Josu M.
+    affiliation: "University of the Basque Country (UPV/EHU)"
+license: [MIT, Apache-2.0]
+repository-code: "https://github.com/jmigartua/antza"
+keywords: [pseudosymmetry, "symmetry modes", "space groups", Lean, crystallography]

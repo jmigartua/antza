@@ -1,0 +1,11 @@
+{"format":"antza-chain/1","file":"../../20261001/20261009_diff-ref-str/manuals/bcs/isodistort/input_caseA_distorted_P21n.cif","strain_tolerance":0.02,"displacement_tolerance":1,"depth":4,"origin":"mean-search","note":"each step's displacements are from its parent's averaged structure; bound_from_start is their sum, an upper bound","count":9,"stopped":[],"origin_moved":[],"sites_merged":[],"nodes":[
+{"id":0,"number":14,"hm":"P 2_1/c","parent":null,"kind":"-","index":1,"max_displacement":0.0000,"mean_displacement":0.0000,"bound_from_start":0.0000,"depth":0},
+{"id":1,"number":12,"hm":"C 2/m","parent":0,"kind":"k","index":2,"max_displacement":0.1402,"mean_displacement":0.0725,"bound_from_start":0.1402,"depth":1},
+{"id":2,"number":58,"hm":"P n n m","parent":0,"kind":"t","index":2,"max_displacement":0.2954,"mean_displacement":0.1581,"bound_from_start":0.2954,"depth":1},
+{"id":3,"number":166,"hm":"R -3 m","parent":1,"kind":"t","index":3,"max_displacement":0.2857,"mean_displacement":0.1415,"bound_from_start":0.4259,"depth":2},
+{"id":4,"number":71,"hm":"I m m m","parent":1,"kind":"t","index":2,"max_displacement":0.2954,"mean_displacement":0.1407,"bound_from_start":0.4355,"depth":2},
+{"id":5,"number":71,"hm":"I m m m","parent":2,"kind":"k","index":2,"max_displacement":0.0555,"mean_displacement":0.0165,"bound_from_start":0.3509,"depth":2},
+{"id":6,"number":225,"hm":"F m -3 m","parent":3,"kind":"t","index":4,"max_displacement":0.0097,"mean_displacement":0.0062,"bound_from_start":0.4355,"depth":3},
+{"id":7,"number":139,"hm":"I 4/m m m","parent":4,"kind":"t","index":2,"max_displacement":0.0157,"mean_displacement":0.0067,"bound_from_start":0.4512,"depth":3},
+{"id":8,"number":225,"hm":"F m -3 m","parent":7,"kind":"t","index":3,"max_displacement":0.0006,"mean_displacement":0.0002,"bound_from_start":0.4518,"depth":4}
+]}

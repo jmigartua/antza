@@ -1,0 +1,10 @@
+[package]
+name = "antza-cert"
+description = "Certificate formats (versioned JSON) and their emitters (M08)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+antza-group = { path = "../group" }

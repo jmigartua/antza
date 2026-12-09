@@ -1,0 +1,11 @@
+[package]
+name = "antza-group"
+description = "Space-group operators modulo a lattice, exact (twelfths), closure with witness words, subgroup tests (M02)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Only the other exact crate (principle 8: the exact crates depend on nothing outside the workspace).
+[dependencies]
+antza-exact = { path = "../exact" }

@@ -1,0 +1,9 @@
+[package]
+name = "antza-exact"
+description = "Exact integer matrices: Hermite and Smith normal forms, sublattices (M01)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# No dependency at all (principle 8).
