@@ -1,0 +1,76 @@
+{
+ "oracle": "spglib 2.8.0",
+ "date": "2026-12-11",
+ "files": 656,
+ "tolerances": {
+  "0.001": {
+   "read": 631,
+   "agree": 630,
+   "differ": 1,
+   "differ_explained": 1,
+   "spglib_refused": 0,
+   "moyo_failed": 0,
+   "moyo_failed_spglib_found": 0,
+   "unreadable": 25
+  },
+  "0.01": {
+   "read": 631,
+   "agree": 631,
+   "differ": 0,
+   "differ_explained": 0,
+   "spglib_refused": 0,
+   "moyo_failed": 0,
+   "moyo_failed_spglib_found": 0,
+   "unreadable": 25
+  },
+  "0.1": {
+   "read": 631,
+   "agree": 631,
+   "differ": 0,
+   "differ_explained": 0,
+   "spglib_refused": 0,
+   "moyo_failed": 0,
+   "moyo_failed_spglib_found": 0,
+   "unreadable": 25
+  }
+ },
+ "details": [
+  {
+   "tolerance": 0.001,
+   "differ": [
+    {
+     "file": "manuals/fullprof/10-FullProfAPP_Examples/EgyptMakeup/Downloads/cod-1010918.cif",
+     "ours": [
+      154,
+      443
+     ],
+     "spglib": [
+      1,
+      1
+     ],
+     "max_deviation": 0.0008467,
+     "symprec_used": 0.001,
+     "spglib_at_10x": [
+      154,
+      443
+     ],
+     "explained": true
+    }
+   ],
+   "spglib_refused": [],
+   "moyo_failed": []
+  },
+  {
+   "tolerance": 0.01,
+   "differ": [],
+   "spglib_refused": [],
+   "moyo_failed": []
+  },
+  {
+   "tolerance": 0.1,
+   "differ": [],
+   "spglib_refused": [],
+   "moyo_failed": []
+  }
+ ]
+}

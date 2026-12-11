@@ -1,0 +1,15 @@
+[package]
+name = "antza-crystal"
+description = "Crystallography from diff-ref-struct's core (D30): the 530 settings and their operators, Wyckoff positions, the CIF reader, structures, scattering, and the table-free symmetry-mode decomposition."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# As in diff-ref-struct's core: the model written and read as text, only with `--features serde`.
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true, features = ["float_roundtrip"] }
+
+[features]
+serde = ["dep:serde", "dep:serde_json"]

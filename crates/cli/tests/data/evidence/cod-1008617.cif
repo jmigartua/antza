@@ -1,0 +1,266 @@
+#------------------------------------------------------------------------------
+#$Date: 2016-02-14 16:26:36 +0200 (Sun, 14 Feb 2016) $
+#$Revision: 176435 $
+#$URL: file:///home/coder/svn-repositories/_RELOADED_COD/cod-reloaded/cif/1/00/86/1008617.cif $
+#------------------------------------------------------------------------------
+#
+# This file is available in the Crystallography Open Database (COD),
+# http://www.crystallography.net/
+#
+# All data on this site have been placed in the public domain by the
+# contributors.
+#
+data_1008617
+loop_
+_publ_author_name
+'Fruchart, D'
+'Vaillant, F'
+'Roudaut, E'
+'Nemoz, A'
+'Tessema, X G'
+_publ_section_title
+;
+Etude par diffraction neutronique de Ce Ru~2~ D~5~
+;
+_journal_coden_ASTM              PSSABA
+_journal_name_full
+;
+Physica Status Solidi, Sectio A: Applied Research
+;
+_journal_page_first              K19
+_journal_page_last               K24
+_journal_volume                  67
+_journal_year                    1981
+_chemical_formula_structural     'Ce Ru1.86 D5.196'
+_chemical_formula_sum            'Ce D5.196 Ru1.86'
+_chemical_name_systematic        'Cerium ruthenium deuteride (1/1.9/5.2)'
+_space_group_IT_number           227
+_symmetry_cell_setting           cubic
+_symmetry_space_group_name_Hall  '-F 4vw 2vw 3'
+_symmetry_space_group_name_H-M   'F d -3 m :2'
+_cell_angle_alpha                90
+_cell_angle_beta                 90
+_cell_angle_gamma                90
+_cell_formula_units_Z            8
+_cell_length_a                   8.383(7)
+_cell_length_b                   8.383(7)
+_cell_length_c                   8.383(7)
+_cell_volume                     589.1
+_refine_ls_R_factor_all          0.07
+_cod_original_sg_symbol_H-M      'F d -3 m Z'
+_cod_original_formula_sum        'D5.196 Ce Ru1.86'
+_cod_database_code               1008617
+loop_
+_symmetry_equiv_pos_as_xyz
+x,y,z
+x,1/4-y,1/4-z
+1/4-x,y,1/4-z
+1/4-x,1/4-y,z
+y,z,x
+1/4-y,1/4-z,x
+y,1/4-z,1/4-x
+1/4-y,z,1/4-x
+z,x,y
+1/4-z,x,1/4-y
+1/4-z,1/4-x,y
+z,1/4-x,1/4-y
+x,z,y
+x,1/4-z,1/4-y
+1/4-x,1/4-z,y
+1/4-x,z,1/4-y
+y,x,z
+1/4-y,x,1/4-z
+y,1/4-x,1/4-z
+1/4-y,1/4-x,z
+z,y,x
+1/4-z,1/4-y,x
+1/4-z,y,1/4-x
+z,1/4-y,1/4-x
+-x,-y,-z
+-x,3/4+y,3/4+z
+3/4+x,-y,3/4+z
+3/4+x,3/4+y,-z
+-y,-z,-x
+3/4+y,3/4+z,-x
+-y,3/4+z,3/4+x
+3/4+y,-z,3/4+x
+-z,-x,-y
+3/4+z,-x,3/4+y
+3/4+z,3/4+x,-y
+-z,3/4+x,3/4+y
+-x,-z,-y
+-x,3/4+z,3/4+y
+3/4+x,3/4+z,-y
+3/4+x,-z,3/4+y
+-y,-x,-z
+3/4+y,-x,3/4+z
+-y,3/4+x,3/4+z
+3/4+y,3/4+x,-z
+-z,-y,-x
+3/4+z,3/4+y,-x
+3/4+z,-y,3/4+x
+-z,3/4+y,3/4+x
+x,1/2+y,1/2+z
+1/2+x,y,1/2+z
+1/2+x,1/2+y,z
+x,3/4-y,3/4-z
+1/2+x,1/4-y,3/4-z
+1/2+x,3/4-y,1/4-z
+1/4-x,1/2+y,3/4-z
+3/4-x,y,3/4-z
+3/4-x,1/2+y,1/4-z
+1/4-x,3/4-y,1/2+z
+3/4-x,1/4-y,1/2+z
+3/4-x,3/4-y,z
+y,1/2+z,1/2+x
+1/2+y,z,1/2+x
+1/2+y,1/2+z,x
+1/4-y,3/4-z,1/2+x
+3/4-y,1/4-z,1/2+x
+3/4-y,3/4-z,x
+y,3/4-z,3/4-x
+1/2+y,1/4-z,3/4-x
+1/2+y,3/4-z,1/4-x
+1/4-y,1/2+z,3/4-x
+3/4-y,z,3/4-x
+3/4-y,1/2+z,1/4-x
+z,1/2+x,1/2+y
+1/2+z,x,1/2+y
+1/2+z,1/2+x,y
+1/4-z,1/2+x,3/4-y
+3/4-z,x,3/4-y
+3/4-z,1/2+x,1/4-y
+1/4-z,3/4-x,1/2+y
+3/4-z,1/4-x,1/2+y
+3/4-z,3/4-x,y
+z,3/4-x,3/4-y
+1/2+z,1/4-x,3/4-y
+1/2+z,3/4-x,1/4-y
+x,1/2+z,1/2+y
+1/2+x,z,1/2+y
+1/2+x,1/2+z,y
+x,3/4-z,3/4-y
+1/2+x,1/4-z,3/4-y
+1/2+x,3/4-z,1/4-y
+1/4-x,3/4-z,1/2+y
+3/4-x,1/4-z,1/2+y
+3/4-x,3/4-z,y
+1/4-x,1/2+z,3/4-y
+3/4-x,z,3/4-y
+3/4-x,1/2+z,1/4-y
+y,1/2+x,1/2+z
+1/2+y,x,1/2+z
+1/2+y,1/2+x,z
+1/4-y,1/2+x,3/4-z
+3/4-y,x,3/4-z
+3/4-y,1/2+x,1/4-z
+y,3/4-x,3/4-z
+1/2+y,1/4-x,3/4-z
+1/2+y,3/4-x,1/4-z
+1/4-y,3/4-x,1/2+z
+3/4-y,1/4-x,1/2+z
+3/4-y,3/4-x,z
+z,1/2+y,1/2+x
+1/2+z,y,1/2+x
+1/2+z,1/2+y,x
+1/4-z,3/4-y,1/2+x
+3/4-z,1/4-y,1/2+x
+3/4-z,3/4-y,x
+1/4-z,1/2+y,3/4-x
+3/4-z,y,3/4-x
+3/4-z,1/2+y,1/4-x
+z,3/4-y,3/4-x
+1/2+z,1/4-y,3/4-x
+1/2+z,3/4-y,1/4-x
+-x,1/2-y,1/2-z
+1/2-x,-y,1/2-z
+1/2-x,1/2-y,-z
+-x,1/4+y,1/4+z
+1/2-x,3/4+y,1/4+z
+1/2-x,1/4+y,3/4+z
+3/4+x,1/2-y,1/4+z
+1/4+x,-y,1/4+z
+1/4+x,1/2-y,3/4+z
+3/4+x,1/4+y,1/2-z
+1/4+x,3/4+y,1/2-z
+1/4+x,1/4+y,-z
+-y,1/2-z,1/2-x
+1/2-y,-z,1/2-x
+1/2-y,1/2-z,-x
+3/4+y,1/4+z,1/2-x
+1/4+y,3/4+z,1/2-x
+1/4+y,1/4+z,-x
+-y,1/4+z,1/4+x
+1/2-y,3/4+z,1/4+x
+1/2-y,1/4+z,3/4+x
+3/4+y,1/2-z,1/4+x
+1/4+y,-z,1/4+x
+1/4+y,1/2-z,3/4+x
+-z,1/2-x,1/2-y
+1/2-z,-x,1/2-y
+1/2-z,1/2-x,-y
+3/4+z,1/2-x,1/4+y
+1/4+z,-x,1/4+y
+1/4+z,1/2-x,3/4+y
+3/4+z,1/4+x,1/2-y
+1/4+z,3/4+x,1/2-y
+1/4+z,1/4+x,-y
+-z,1/4+x,1/4+y
+1/2-z,3/4+x,1/4+y
+1/2-z,1/4+x,3/4+y
+-x,1/2-z,1/2-y
+1/2-x,-z,1/2-y
+1/2-x,1/2-z,-y
+-x,1/4+z,1/4+y
+1/2-x,3/4+z,1/4+y
+1/2-x,1/4+z,3/4+y
+3/4+x,1/4+z,1/2-y
+1/4+x,3/4+z,1/2-y
+1/4+x,1/4+z,-y
+3/4+x,1/2-z,1/4+y
+1/4+x,-z,1/4+y
+1/4+x,1/2-z,3/4+y
+-y,1/2-x,1/2-z
+1/2-y,-x,1/2-z
+1/2-y,1/2-x,-z
+3/4+y,1/2-x,1/4+z
+1/4+y,-x,1/4+z
+1/4+y,1/2-x,3/4+z
+-y,1/4+x,1/4+z
+1/2-y,3/4+x,1/4+z
+1/2-y,1/4+x,3/4+z
+3/4+y,1/4+x,1/2-z
+1/4+y,3/4+x,1/2-z
+1/4+y,1/4+x,-z
+-z,1/2-y,1/2-x
+1/2-z,-y,1/2-x
+1/2-z,1/2-y,-x
+3/4+z,1/4+y,1/2-x
+1/4+z,3/4+y,1/2-x
+1/4+z,1/4+y,-x
+3/4+z,1/2-y,1/4+x
+1/4+z,-y,1/4+x
+1/4+z,1/2-y,3/4+x
+-z,1/4+y,1/4+x
+1/2-z,3/4+y,1/4+x
+1/2-z,1/4+y,3/4+x
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_attached_hydrogens
+_atom_site_calc_flag
+Ce1 Ce0 8 a 0.125 0.125 0.125 1. 0 d
+Ru1 Ru0 16 d 0.5 0.5 0.5 0.93 0 d
+D1 D0 96 g 0.338(4) 0.338(4) 0.157(6) 0.433(4) 0 d
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ce0 0.000
+Ru0 0.000
+D0 0.000

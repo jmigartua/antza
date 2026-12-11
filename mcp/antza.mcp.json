@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "antza": {
+      "command": "python3",
+      "args": ["mcp/antza_mcp.py"]
+    }
+  }
+}

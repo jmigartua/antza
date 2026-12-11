@@ -1,0 +1,20 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "antza"
+version = "0.1.0"
+description = "An open symmetry engine for pseudosymmetry and symmetry modes, its group theory checked by Lean"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0 (the engine); LGPL-3.0 (CrysFML's tables in antza/lgpl/)" }
+authors = [{ name = "Josu M. Igartua" }]
+keywords = ["pseudosymmetry", "symmetry modes", "space groups", "crystallography", "Lean"]
+classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Physics"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "antza._antza"
+features = ["extension-module"]
+include = [{ path = "python/antza/lgpl/*", format = "wheel" }]

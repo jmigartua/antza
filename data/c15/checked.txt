@@ -1,0 +1,4 @@
+antzalean build e3a58d806e034bf9
+data/c15/certs-2108194.json: certificates: 1 of 1 accepted by checkCert (T06)
+data/c15/certs-2225167.json: certificates: 1 of 1 accepted by checkCert (T06)
+data/inclusions.json: certificates: 1595 of 1595 accepted by checkCert (T06)

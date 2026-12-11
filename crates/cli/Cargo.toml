@@ -1,0 +1,24 @@
+[package]
+name = "antza-cli"
+description = "The `pseudo` command (M11): the 530 settings, the certified prime-index inclusions, the sublattices kept by each point group."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "antza_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "antza"
+path = "src/main.rs"
+
+[dependencies]
+antza-exact = { path = "../exact" }
+antza-group = { path = "../group" }
+antza-find = { path = "../find" }
+antza-cert = { path = "../cert" }
+# diff-ref-struct's crystallography, taken into Antza (D30, 10 December 2026): antza-crystal, still called `drs` here so
+# that the code naming it did not change; its files are re-derived from diff-ref-struct by `make crystal-check`.
+drs = { package = "antza-crystal", path = "../crystal" }

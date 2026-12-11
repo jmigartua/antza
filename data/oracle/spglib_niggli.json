@@ -1,0 +1,67 @@
+{
+ "oracle": "spglib 2.8.0 niggli_reduce",
+ "date": "2026-12-11",
+ "cells": 2100,
+ "agree": 2100,
+ "differ": 0,
+ "spglib_refused": 0,
+ "per_kind": {
+  "cubic P": [
+   150,
+   150
+  ],
+  "cubic I": [
+   150,
+   150
+  ],
+  "cubic F": [
+   150,
+   150
+  ],
+  "tetragonal P": [
+   150,
+   150
+  ],
+  "tetragonal I": [
+   150,
+   150
+  ],
+  "hexagonal": [
+   150,
+   150
+  ],
+  "rhombohedral": [
+   150,
+   150
+  ],
+  "orthorhombic P": [
+   150,
+   150
+  ],
+  "orthorhombic C": [
+   150,
+   150
+  ],
+  "orthorhombic I": [
+   150,
+   150
+  ],
+  "orthorhombic F": [
+   150,
+   150
+  ],
+  "monoclinic P": [
+   150,
+   150
+  ],
+  "monoclinic C": [
+   150,
+   150
+  ],
+  "triclinic": [
+   150,
+   150
+  ]
+ },
+ "differences": []
+}

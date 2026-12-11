@@ -1,0 +1,515 @@
+{
+ "format": "antza-tilts-set/1",
+ "source": "S31 \u00a72 and Table 1",
+ "structures": 17,
+ "hkw_reproduced": 11,
+ "hkw_rows": 11,
+ "removed_with_same_axis": 6,
+ "removed_rows": 6,
+ "rows": [
+  {
+   "case": "GM4p_87_P1",
+   "setting": "I 4/m",
+   "glazer": "a-b0b0",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.004909,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on none"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a0a0c-",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_12_P2",
+   "setting": "C 2/m",
+   "glazer": "a-a-b0",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.017505,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.017505,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on none"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a0b-b-",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_148_P3",
+   "setting": "R -3",
+   "glazer": "a-a-a-",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.011046,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.011046,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.011046,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on none"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a-a-a-",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_2_S1",
+   "setting": "P -1",
+   "glazer": "a-b-c-",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.004909,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.030101,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.024883,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on none"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a-b-c-",
+   "agrees": true
+  },
+  {
+   "case": "X3p_128_P1",
+   "setting": "P 4/m n c",
+   "glazer": "a0b+a0",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.00378
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on none",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a0a0c+",
+   "agrees": true
+  },
+  {
+   "case": "X3p_134_P2",
+   "setting": "P 4_2/n n m",
+   "glazer": "a+a+b0",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.0,
+     "in_phase": 0.017062
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.017062
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on none",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a0b+b+",
+   "agrees": true
+  },
+  {
+   "case": "X3p_201_P3",
+   "setting": "P n -3",
+   "glazer": "a+a+a+",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.0,
+     "in_phase": 0.011612
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.011612
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.011612
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on none",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a+a+a+",
+   "agrees": true
+  },
+  {
+   "case": "X3p_48_S1",
+   "setting": "P n n n",
+   "glazer": "a+b+c+",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.0,
+     "in_phase": 0.039468
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.005345
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.000712
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on none",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a+b+c+",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_15_P11P11",
+   "setting": "C 2/c",
+   "glazer": "a-b+c0",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.006942,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.00378
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a0b+c-",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_83_P11P12",
+   "setting": "P 4/m",
+   "glazer": "a\u00b1b0b0",
+   "same_axis": true,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.006942,
+     "in_phase": 0.027908
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": false,
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_14_P21P13",
+   "setting": "P 2_1/c",
+   "glazer": "a-a-b+",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.024755,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.024755,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.000504
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a+b-b-",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_2_S11P11",
+   "setting": "P -1",
+   "glazer": "a-b\u00b1c-",
+   "same_axis": true,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.006942,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.042569,
+     "in_phase": 0.00378
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.03519,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": false,
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_148_P31P31",
+   "setting": "R -3",
+   "glazer": "a\u00b1a\u00b1a\u00b1",
+   "same_axis": true,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.022092,
+     "in_phase": 0.018772
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.022092,
+     "in_phase": 0.018772
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.022092,
+     "in_phase": 0.018772
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": false,
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_86_P11P23",
+   "setting": "P 4_2/n",
+   "glazer": "a-b+b+",
+   "same_axis": false,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.009817,
+     "in_phase": 0.0
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.002317
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.002317
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": true,
+   "hkw_tilts": "a+a+c-",
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_12_P21P21",
+   "setting": "C 2/m",
+   "glazer": "a\u00b1a\u00b1b0",
+   "same_axis": true,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.0054,
+     "in_phase": 0.005445
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0054,
+     "in_phase": 0.005445
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.0
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": false,
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_13_P11S11",
+   "setting": "P 2/c",
+   "glazer": "a\u00b1b+c+",
+   "same_axis": true,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.009817,
+     "in_phase": 0.039468
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.0,
+     "in_phase": 0.005345
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.0,
+     "in_phase": 0.000712
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": false,
+   "agrees": true
+  },
+  {
+   "case": "GM4p_X3p_2_S11S11",
+   "setting": "P -1",
+   "glazer": "a\u00b1b\u00b1c\u00b1",
+   "same_axis": true,
+   "axes": [
+    {
+     "axis": "x",
+     "out_of_phase": 0.009817,
+     "in_phase": 0.039468
+    },
+    {
+     "axis": "y",
+     "out_of_phase": 0.060201,
+     "in_phase": 0.005345
+    },
+    {
+     "axis": "z",
+     "out_of_phase": 0.049767,
+     "in_phase": 0.000712
+    }
+   ],
+   "irreps_on": [
+    "GM4+ on O1",
+    "X3+ on O1"
+   ],
+   "in_hkw": false,
+   "agrees": true
+  }
+ ]
+}

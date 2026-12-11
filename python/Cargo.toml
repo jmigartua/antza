@@ -1,0 +1,24 @@
+[package]
+name = "antza-py"
+version = "0.1.0"
+edition = "2021"
+description = "Antza from Python (N121): the engine's command called in process, its JSON cards returned."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "_antza"
+crate-type = ["cdylib"]
+
+[dependencies]
+antza-cli = { path = "../crates/cli" }
+pyo3 = { version = "0.30", features = ["abi3-py39"] }
+
+[features]
+extension-module = ["pyo3/extension-module"]
+
+# Its own workspace: an extension module cannot be linked by the engine's `cargo test`.
+[workspace]
+
+[profile.release]
+codegen-units = 1

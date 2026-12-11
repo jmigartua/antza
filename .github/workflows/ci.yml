@@ -1,0 +1,41 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  rust:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release --workspace
+        working-directory: crates
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: elan (the Lean toolchain manager), installer saved and then run
+        run: |
+          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: the library, the checker, and the checker on the shipped certificates
+        run: make check
+  replay:
+    # continuous replay (N123): on every tag, or by hand, a seeded sample of paper A's chains recomputed by this
+    # build and compared node for node; the benchmark's reference scored again
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --bin antza
+        working-directory: crates
+      - name: paper A's chains, a sample of 30 recomputed (CIFs fetched once from the COD)
+        run: python3 replay/engine_replay.py --n 30 --antza crates/target/release/antza
+      - name: the benchmark's reference area
+        run: python3 data/benchmark/cod-transitions/score.py data/benchmark/cod-transitions/reference-antza.csv

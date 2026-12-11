@@ -1,0 +1,195 @@
+{
+ "format": "antza-hkw-match/1",
+ "source": "S31, Table 1",
+ "rows": 12,
+ "matched": 12,
+ "twelfth": "Fm-3m itself (index 1)",
+ "isotropy_rows_not_in_hkw": [
+  "GM4p_X3p_83_P11P12",
+  "GM4p_X3p_2_S11P11",
+  "GM4p_X3p_148_P31P31",
+  "GM4p_X3p_12_P21P21",
+  "GM4p_X3p_13_P11S11",
+  "GM4p_X3p_2_S11S11"
+ ],
+ "negative_controls_refused": 3,
+ "controls": [
+  {
+   "pair": [
+    "X3p_128_P1",
+    "GM4p_87_P1"
+   ],
+   "conjugate": false
+  },
+  {
+   "pair": [
+    "X3p_134_P2",
+    "GM4p_12_P2"
+   ],
+   "conjugate": false
+  },
+  {
+   "pair": [
+    "GM4p_X3p_15_P11P11",
+    "GM4p_X3p_14_P21P13"
+   ],
+   "conjugate": false
+  }
+ ],
+ "pairs": [
+  {
+   "hkw": "P4/mnc",
+   "number": 128,
+   "tilts": "a0a0c+",
+   "irreps": "X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 6,
+   "match": {
+    "isotropy": "X3p_128_P1",
+    "domain_states": 6,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "P4_2/nnm",
+   "number": 134,
+   "tilts": "a0b+b+",
+   "irreps": "X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 12,
+   "match": {
+    "isotropy": "X3p_134_P2",
+    "domain_states": 12,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "Pn-3",
+   "number": 201,
+   "tilts": "a+a+a+",
+   "irreps": "X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 8,
+   "match": {
+    "isotropy": "X3p_201_P3",
+    "domain_states": 8,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "Pnnn",
+   "number": 48,
+   "tilts": "a+b+c+",
+   "irreps": "X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 24,
+   "match": {
+    "isotropy": "X3p_48_S1",
+    "domain_states": 24,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "I4/m",
+   "number": 87,
+   "tilts": "a0a0c-",
+   "irreps": "GM4p",
+   "inside_Fm-3m": true,
+   "domain_states": 6,
+   "match": {
+    "isotropy": "GM4p_87_P1",
+    "domain_states": 6,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "C2/m",
+   "number": 12,
+   "tilts": "a0b-b-",
+   "irreps": "GM4p",
+   "inside_Fm-3m": true,
+   "domain_states": 12,
+   "match": {
+    "isotropy": "GM4p_12_P2",
+    "domain_states": 12,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "R-3",
+   "number": 148,
+   "tilts": "a-a-a-",
+   "irreps": "GM4p",
+   "inside_Fm-3m": true,
+   "domain_states": 8,
+   "match": {
+    "isotropy": "GM4p_148_P3",
+    "domain_states": 8,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "P-1",
+   "number": 2,
+   "tilts": "a-b-c-",
+   "irreps": "GM4p",
+   "inside_Fm-3m": true,
+   "domain_states": 24,
+   "match": {
+    "isotropy": "GM4p_2_S1",
+    "domain_states": 24,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "C2/c",
+   "number": 15,
+   "tilts": "a0b+c-",
+   "irreps": "GM4p_X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 24,
+   "match": {
+    "isotropy": "GM4p_X3p_15_P11P11",
+    "domain_states": 24,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "P2_1/c",
+   "number": 14,
+   "tilts": "a+b-b-",
+   "irreps": "GM4p_X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 24,
+   "match": {
+    "isotropy": "GM4p_X3p_14_P21P13",
+    "domain_states": 24,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  },
+  {
+   "hkw": "P4_2/n",
+   "number": 86,
+   "tilts": "a+a+c-",
+   "irreps": "GM4p_X3p",
+   "inside_Fm-3m": true,
+   "domain_states": 24,
+   "match": {
+    "isotropy": "GM4p_X3p_86_P11P23",
+    "domain_states": 24,
+    "conjugate_in_Fm-3m": true,
+    "conjugate_with_swap": true
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # The Rust workspace of Pseudo Lean (R1 onwards). Crate names are working names until D5 names the engine.
 [workspace]
 resolver = "2"
-members = ["exact", "group", "cert", "find"]
+members = ["exact", "group", "cert", "find", "crystal", "cli"]
 
 [workspace.package]
 version = "0.1.0"

@@ -1,0 +1,30 @@
+Antza
+Copyright 2026 Josu M. Igartua, Departamento de Física, Universidad del País Vasco / Euskal Herriko Unibertsitatea
+(UPV/EHU)
+
+Licences
+- The code: MIT OR Apache-2.0, at your choice (LICENSE-MIT, LICENSE-APACHE).
+- The derived data (tables, certificates, examples' results): Creative Commons Attribution 4.0 (LICENSE-DATA.md).
+
+Third-party material
+- crates/crystal comes from the diff-ref-struct core (Josu M. Igartua), taken under this repository's licence
+  (crates/crystal/PROVENANCE.md). Its settings and Wyckoff tables (sgtable.rs, wyckoff_table.rs) were generated from
+  spglib's tables (Atsushi Togo et al.), BSD-3-Clause licence.
+- data/lgpl/ holds tables of CrysFML (J. Rodríguez-Carvajal, Institut Laue-Langevin), under the GNU Lesser General
+  Public License version 3 (data/lgpl/COPYING.LESSER, data/lgpl/COPYING); they are read at run time, not compiled in,
+  and can be replaced by files of the same format.
+- moyo (Kohei Shinohara), MIT OR Apache-2.0, and nalgebra, Apache-2.0, are dependencies of crates/find.
+- Mathlib (Apache-2.0) is a dependency of lean/bridge only.
+
+Reference programs
+GAP's Cryst package, spglib, spgrep, ISOTROPY, and the Bilbao Crystallographic Server's NORMALIZER, PSEUDO and
+AMPLIMODES are the references the engine's results were compared with. None is distributed here, and no table of them,
+nor of the International Tables for Crystallography, is copied: subgroups, normalisers, irreps and isotropy subgroups are
+computed. The irreps' labels follow the CDML convention as a cited naming key over computed characters.
+
+How it was made
+Antza is written with AI assistance: Claude (Anthropic), used through Claude Code, writes code and documents under the
+direction of Josu M. Igartua, who sets the requirements, reads the results and decides every change. Nothing is
+accepted on the assistant's word: every group-theoretical answer carries a certificate checked by a checker proved in
+Lean, every number is checked by tests against reference programs and published data, and every change is recorded in
+the project's log with its evidence. The responsibility for the engine and its results is the author's.

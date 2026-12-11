@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antza in the browser</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Pseudosymmetry searches of a crystal structure, computed in your browser by the open engine Antza: nothing is sent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#18202b;--muted:#566170;--rule:#d9dee5;--accent:#2a55a3;--accent-soft:#e6ecf7;--bad:#9a3f3f;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--surface:#1a2029;--ink:#e3e7ed;--muted:#9aa5b3;--rule:#2c3440;--accent:#8fb0ee;--accent-soft:#1f2b40;--bad:#e08a8a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);padding-inline:16px;padding-block:0 48px}
+main{max-width:72rem;margin:0 auto}
+header{padding-block:28px 14px;border-bottom:1px solid var(--rule)}
+h1{font:600 1.9rem/1.2 var(--serif);margin:0 0 6px}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;margin-top:22px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font:600 1.05rem/1.3 var(--sans);margin:0 0 10px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px;min-width:0}
+textarea{width:100%;min-height:14rem;font:13px/1.45 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:10px;resize:vertical}
+textarea.over{outline:2px dashed var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+label{font-size:.92rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:4px 6px}
+input[type=number]{width:6.5em}
+button{font:600 .95rem var(--sans);color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);border-radius:4px;padding:6px 12px;cursor:pointer}
+button.primary{color:#fff;background:var(--accent)}
+@media (prefers-color-scheme:dark){button.primary{color:#12161c}}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.file{font-size:.9rem;color:var(--muted)}
+#filename{font-family:var(--mono);font-size:.85rem;overflow-wrap:anywhere}
+#status{margin:12px 0 0;color:var(--muted);min-height:1.5em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:10px;margin:10px 0 0}
+pre.err{color:var(--bad)}
+details summary{cursor:pointer;color:var(--muted);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:2px solid var(--rule);padding:6px 6px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:6px 6px 6px 0;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+td.tr,td.xyz,span.tr{font-family:var(--mono);font-size:.85em}
+h3{font:600 .98rem/1.3 var(--sans);margin:18px 0 6px}
+table.cases th:nth-child(1){width:3.5em}table.cases th:nth-child(3),table.cases th:nth-child(4){width:2.5em}
+table.atoms th:nth-child(1){width:4.5em}table.atoms th:nth-child(2){width:38%}
+.note{color:var(--muted);font-size:.85rem}
+.sg,.num{white-space:nowrap}
+.found{font-size:1.05rem}
+@media (max-width:760px){table,thead,tbody,tr,th,td{display:block}thead{position:absolute;left:-9999px}tr{border-bottom:1px solid var(--rule);padding:6px 0}
+  td{border:0;padding:1px 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px}
+  td::before{content:attr(data-label);font:.78rem/1.5 var(--sans);color:var(--muted)}}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);color:var(--muted);font-size:.88rem}
+footer p{margin:4px 0;max-width:80ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Antza in the browser</h1>
+<p class="lede">Pseudosymmetry searches of a crystal structure, computed on this computer by the open engine Antza.
+Nothing is sent: the engine runs in this page.</p>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="h-in">
+<h2 id="h-in">The structure</h2>
+<textarea id="structure" spellcheck="false" aria-label="The structure: a CIF, or PSEUDO's text" placeholder="Paste a CIF, or PSEUDO's text (type number, cell, number of atoms, then label, number, Wyckoff letter, x y z), or drop a file here."></textarea>
+<div class="row">
+<label class="file">File <input id="file" type="file" accept=".cif,.bcs,.txt"></label>
+<span id="filename" aria-live="polite"></span>
+</div>
+<div class="row">
+<span class="file">Examples:</span>
+<button id="ex-batio3" type="button">BaTiO₃-like, PSEUDO's text</button>
+<button id="ex-sr2scsbo6" type="button">Sr₂ScSbO₆, a CIF</button>
+</div>
+<div class="row">
+<label for="mode">Search</label>
+<select id="mode">
+<option value="pseudo">PSEUDO: the minimal supergroups</option>
+<option value="chain">The chain to the aristotype</option>
+<option value="find">The structure's own group</option>
+</select>
+</div>
+<div class="row" data-for="pseudo">
+<label>Largest Δ (Å) <input id="tol" type="number" step="0.1" min="0" value="2"></label>
+<label>Strain <input id="pstrain" type="number" step="0.01" min="0" value="0.1"></label>
+</div>
+<div class="row" data-for="chain">
+<label>Strain <input id="strain" type="number" step="0.01" min="0" value="0.02"></label>
+<label>Largest u per step (Å) <input id="disp" type="number" step="0.1" min="0" value="1.0"></label>
+<label>Steps <input id="depth" type="number" step="1" min="1" max="6" value="4"></label>
+</div>
+<div class="row" data-for="find">
+<label>Tolerance (Å) <input id="symprec" type="number" step="0.001" min="0" value="0.001"></label>
+</div>
+<div class="row"><button id="run" class="primary" type="button" disabled>Run</button></div>
+<p id="status" aria-live="polite">Starting the engine…</p>
+</section>
+<section class="panel" aria-labelledby="h-out">
+<h2 id="h-out">The answer</h2>
+<div id="output"><p class="file">The answer appears here, as the engine gives it.</p></div>
+<div class="row"><button id="copy" type="button" hidden>Copy the answer</button></div>
+</section>
+</div>
+<footer>
+<p>Engine: <span id="engine">starting</span>. The same answers as the command <code>antza</code> (its <code>pseudo</code>,
+<code>chain</code> and <code>find</code>): the PSEUDO search agrees with the Bilbao Crystallographic Server's PSEUDO on every
+case compared, and at PSEUDO's own origin for polar structures, where Antza's origin is the exact minimax.</p>
+<p>Licence: the engine MIT or Apache 2.0; CrysFML's tables (J. Rodríguez-Carvajal, ILL) under the GNU LGPL 3, fetched
+from <code>lgpl/</code> and never compiled in. The Sr₂ScSbO₆ example is from Josu M. Igartua's course on symmetry modes.</p>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

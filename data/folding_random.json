@@ -1,0 +1,7 @@
+{"format":"antza-folding-random-set/1","runs":[
+{"format":"antza-folding-random/1","analysis":"../../20261001/20261009_diff-ref-str/manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials/0_1_P21nToCubicTransData.txt #1","runs":1000,"t12_failures":0,"outcomes":[{"counts":"N 16 cosets 4 sets 4 S 4","runs":1000}]}
+,
+{"format":"antza-folding-random/1","analysis":"../../20261001/20261009_diff-ref-str/manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials/0_2_MonoclinicToCubicTransData.txt #1","runs":1000,"t12_failures":0,"outcomes":[{"counts":"N 16 cosets 2 sets 2 S 8","runs":1000}]}
+,
+{"format":"antza-folding-random/1","analysis":"../../20261001/20261009_diff-ref-str/manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials/0_3_TetragonalToCubicTrans2.txt #1","runs":1000,"t12_failures":0,"outcomes":[{"counts":"N 32 cosets 2 sets 2 S 16","runs":1000}]}
+]}
