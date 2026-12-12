@@ -5,6 +5,8 @@ authors:
   - family-names: Igartua
     given-names: Josu M.
     affiliation: "University of the Basque Country (UPV/EHU)"
+version: "0.9.0"
+date-released: "2026-12-12"
 license: [MIT, Apache-2.0]
 repository-code: "https://github.com/jmigartua/antza"
 keywords: [pseudosymmetry, "symmetry modes", "space groups", Lean, crystallography]

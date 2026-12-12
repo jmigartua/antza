@@ -4,14 +4,14 @@ version = 4
 
 [[package]]
 name = "antza-cert"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "antza-group",
 ]
 
 [[package]]
 name = "antza-cli"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "antza-cert",
  "antza-crystal",
@@ -22,15 +22,15 @@ dependencies = [
 
 [[package]]
 name = "antza-crystal"
-version = "0.1.0"
+version = "0.9.0"
 
 [[package]]
 name = "antza-exact"
-version = "0.1.0"
+version = "0.9.0"
 
 [[package]]
 name = "antza-find"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "antza-exact",
  "antza-group",
@@ -40,14 +40,14 @@ dependencies = [
 
 [[package]]
 name = "antza-group"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "antza-exact",
 ]
 
 [[package]]
 name = "antza-web"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "antza-cli",
  "serde_json",
