@@ -1,5 +1,7 @@
 # Antza
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25118601.svg)](https://doi.org/10.5281/zenodo.25118601)
+
 An open symmetry engine for pseudosymmetry and symmetry modes, with its group theory checked by the Lean proof
 assistant. Antza (Basque: *likeness*, a structure's likeness to a higher symmetry) finds the supergroups a crystal
 structure lies close to, measures the displacements that would reach each of them, follows the chain up to the
@@ -75,4 +77,7 @@ Code: MIT OR Apache-2.0, at your choice (`LICENSE-MIT`, `LICENSE-APACHE`). Deriv
 The files under `data/lgpl/` are tables of CrysFML (J. Rodríguez-Carvajal, ILL) under their own licence, the GNU LGPL
 version 3, read at run time and not compiled in (`data/lgpl/README.md`). Third-party notices: `NOTICE`.
 
-Please cite Antza as `CITATION.cff` says, and the papers that report the results you use (in preparation).
+Antza is archived by Zenodo: every version at [doi:10.5281/zenodo.25118601](https://doi.org/10.5281/zenodo.25118601)
+(the concept DOI, which resolves to the latest), and 0.9.1 at
+[doi:10.5281/zenodo.25118602](https://doi.org/10.5281/zenodo.25118602). Please cite Antza as `CITATION.cff` says, with
+the version you used, and the papers that report the results you use (in preparation).
