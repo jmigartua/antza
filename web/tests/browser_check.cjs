@@ -9,7 +9,7 @@ const path = require("path");
 const site = process.env.SITE_URL || "http://127.0.0.1:8793";
 const bin = process.env.ANTZA_BIN || path.join(os.homedir(), ".cargo/target/release/antza");
 const root = path.resolve(__dirname, "../..");
-const out = path.resolve(__dirname, "../validation");
+const out = process.env.OUT_DIR || path.resolve(__dirname, "../validation");
 fs.mkdirSync(out, { recursive: true });
 const bcs = "99\n4.0 4.0 4.05 90 90 90\n4\nBa 1 1a 0 0 0\nTi 2 1b 0.5 0.5 0.45\nO 3 1b 0.5 0.5 0.02\nO 4 2c 0.5 0 0.53\n";
 const tmp = path.join(os.tmpdir(), `antza-browser-${process.pid}.bcs`);
@@ -28,6 +28,7 @@ const nodes = JSON.parse(execFileSync(bin, ["chain", "0.02", "1.0", course, "4"]
     await page.goto(site + "/index.html");
     await page.waitForSelector("body[data-ready='yes']", { timeout: 120000 });
     await page.click("#ex-batio3");
+    await page.waitForFunction(() => document.getElementById("filename").textContent === "batio3.bcs");
     await page.click("#run");
     await page.waitForSelector("body[data-result='pseudo']", { timeout: 300000 });
     const raw = await page.textContent("#raw");
@@ -37,6 +38,8 @@ const nodes = JSON.parse(execFileSync(bin, ["chain", "0.02", "1.0", course, "4"]
     if (cases !== expectedCases) problems.push(`${w}px: ${cases} case rows, PSEUDO's text has ${expectedCases}`);
     await page.screenshot({ path: path.join(out, `pseudo-${w}.png`), fullPage: true });
     await page.click("#ex-sr2scsbo6");
+    // the example is fetched: wait until it is in place (and the search switched to the chain) before running
+    await page.waitForFunction(() => document.getElementById("filename").textContent === "input_caseA_distorted_P21n.cif" && document.getElementById("mode").value === "chain");
     await page.click("#run");
     await page.waitForSelector("body[data-result='chain']", { timeout: 300000 });
     const rows = await page.$$eval("table.nodes tbody tr", (r) => r.length);
