@@ -1,0 +1,50 @@
+name: release
+# On a published release (Zenodo archives the same release and gives it its DOI): the Python package's wheels for
+# Linux, macOS (Intel and Apple Silicon) and Windows, built by maturin (wheels only: the package's crates live
+# outside python/; on another platform, build it from the repository with maturin) and put on PyPI by trusted
+# publishing (no password or token is stored: PyPI trusts this workflow, in the environment «pypi», of this repository).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheels:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64 }
+          - { os: ubuntu-latest, target: aarch64 }
+          - { os: macos-13, target: x86_64 }
+          - { os: macos-14, target: aarch64 }
+          - { os: windows-latest, target: x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: CrysFML's tables into the package (LGPL-3, separate files)
+        shell: bash
+        run: mkdir -p python/python/antza/lgpl && cp data/lgpl/*.tsv data/lgpl/COPYING data/lgpl/COPYING.LESSER data/lgpl/README.md python/python/antza/lgpl/
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: python
+          target: ${{ matrix.target }}
+          args: --release --out dist
+          manylinux: auto
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}-${{ matrix.target }}
+          path: python/dist
+  publish:
+    if: github.event_name == 'release'
+    needs: [wheels]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1

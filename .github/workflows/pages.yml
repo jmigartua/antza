@@ -1,0 +1,46 @@
+name: pages
+# The browser page (web/): the engine built to WebAssembly and served by GitHub Pages, on every push to main that
+# touches it, or by hand. CrysFML's tables and the course's example are copied in from data/, never edited there.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "crates/**", "data/lgpl/**", "data/examples/course/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: wasm-pack
+        run: npm install -g wasm-pack
+      - name: the page's data
+        run: |
+          mkdir -p web/site/lgpl web/site/examples
+          cp data/lgpl/*.tsv data/lgpl/COPYING data/lgpl/COPYING.LESSER data/lgpl/README.md web/site/lgpl/
+          cp data/examples/course/sr2scsbo6/input_caseA_distorted_P21n.cif web/site/examples/
+      - name: the engine in WebAssembly
+        run: wasm-pack build --release --target web --out-dir site/pkg --no-typescript
+        working-directory: web
+      - run: rm -f web/site/pkg/.gitignore
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
