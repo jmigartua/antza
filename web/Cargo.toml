@@ -1,6 +1,6 @@
 [package]
 name = "antza-web"
-version = "0.9.0"
+version = "0.9.1"
 edition = "2021"
 description = "Antza in the browser (N122): the engine's command compiled to WebAssembly, called by the page's worker."
 license = "MIT OR Apache-2.0"
