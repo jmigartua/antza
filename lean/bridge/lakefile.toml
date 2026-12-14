@@ -2,8 +2,8 @@ name = "AntzaBridge"
 version = "0.1.0"
 defaultTargets = ["AntzaBridge"]
 
-# The Mathlib bridge (D17, N33): what the checker's lists are in standard mathematics. A package of its own, so that the
-# checker `antzalean` and the library `Antza` stay on Lean's core alone (D2), fast to build and to trust.
+# The Mathlib bridge: what the checker's lists are in standard mathematics. A package of its own, so that the
+# checker `antzalean` and the library `Antza` stay on Lean's core alone, fast to build and to trust.
 
 [[require]]
 name = "mathlib"

@@ -3,7 +3,7 @@
 
 A Seitz operator `{R|t}`: an integer matrix `R` acting on fractional coordinates and a translation `t`
 kept exactly in seventy-seconds of a lattice vector, reduced modulo 1 (each component in `0..71`), as the Rust
-engine keeps it (`crates/group`, `DEN = 72`), so that the two hold the same integers. Seventy-seconds since D16
+engine keeps it (`crates/group`, `DEN = 72`), so that the two hold the same integers. Seventy-seconds
 (24 November 2026): 72 = lcm(8, 9) holds the eighths, ninths and eighteenths the subgroups of the screw-axis groups
 need. diff-ref-struct keeps twelfths; its operators are multiplied by 6 when read.
 

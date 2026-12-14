@@ -2,7 +2,7 @@ import Antza.Supergroups
 import Antza.PointGroups
 
 /-!
-# The t-supergroups of a given structure, proved complete relative to the rotations given (N32, piece 3, t)
+# The t-supergroups of a given structure, proved complete relative to the rotations given
 
 A t-supergroup G of H keeps H's translations and adds rotations: modulo the lattice it has exactly one operator per
 rotation of its point group K. The rotations come from the cell's pseudo-holohedry, a floating-point test made by
@@ -364,7 +364,7 @@ theorem nodup_map_of_inj {l : List Op} (hl : l.Nodup) (hinj : ∀ a ∈ l, ∀ b
     refine ⟨fun ⟨y, hy, hyx⟩ => hl.1 ?_, ih hl.2 (fun a ha b hb => hinj a (List.mem_cons_of_mem x ha) b (List.mem_cons_of_mem x hb))⟩
     rw [← hinj y (List.mem_cons_of_mem x hy) x List.mem_cons_self hyx]; exact hy
 
-/-- The heart of T26 (and of T27): when the closure test passes and every candidate point group's translations are
+/-- The heart of `tOk_complete` (and of `tOkP_complete`): when the closure test passes and every candidate point group's translations are
 decided, every t-supergroup G of H whose rotations are among those given is, as a set, one of the groups found. -/
 theorem tFound_complete {H : List Op} {holo : List M3} {lists : List (List (List Op))}
     (hclos : holo.all (fun x => (rotsOf H).contains x || capOk (x :: rotsOf H)) = true)
@@ -517,7 +517,7 @@ theorem tFound_complete {H : List Op} {holo : List M3} {lists : List (List (List
     · simp at hforK
   · simp at hforK
 
-/-- T26: when `tOk` accepts, every t-supergroup G of H whose rotations are among those given (a repeat-free group list
+/-- `tOk_complete`: when `tOk` accepts, every t-supergroup G of H whose rotations are among those given (a repeat-free group list
 of reduced operators, one per rotation, at most 48 of them as for every crystallographic point group, holding H, with
 a rotation outside H's point group, H's point group maximal among the groups of its rotations) is, as a set, in the
 engine's list. -/

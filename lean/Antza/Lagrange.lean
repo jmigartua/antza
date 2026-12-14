@@ -2,17 +2,17 @@ import Antza.Op
 import Antza.Group
 
 /-!
-# Lagrange's theorem for finite groups of operators, and maximality of prime index (roadmap R4)
+# Lagrange's theorem for finite groups of operators, and maximality of prime index
 
 `IsGroupList S`: the list `S` is a finite group of reduced operators modulo the lattice (no repeats, closed, with
-the identity and an inverse for every element). Proved here with Lean's core only (no Mathlib, D2):
+the identity and an inverse for every element). Proved here with Lean's core only (no Mathlib):
 
-* T09 (`lagrange`): if `H ⊆ K` are group lists, `|H|` divides `|K|`. The proof peels off cosets: a list `L ⊆ K`
+* `lagrange`: if `H ⊆ K` are group lists, `|H|` divides `|K|`. The proof peels off cosets: a list `L ⊆ K`
   closed under right multiplication by `H` loses the coset `x·H` of its first element, which has exactly `|H|` members
   (left cancellation), and what remains is still closed; by induction `|H|` divides `|L|`.
-* T10 (`prime_index_maximal`): if `|G| = p·|H|` with `p` prime, every group list between `H` and `G` has `|H|` or
+* `prime_index_maximal`: if `|G| = p·|H|` with `p` prime, every group list between `H` and `G` has `|H|` or
   `|G|` elements: a subgroup of prime index is maximal.
-* `groupOk_isGroupList`: what the checker's `groupOk` accepts is a group list, so T10 applies to every certified
+* `groupOk_isGroupList`: what the checker's `groupOk` accepts is a group list, so `checkCert_prime_maximal` applies to every certified
   subgroup of prime index (`checkCert_prime_maximal`).
 -/
 
@@ -41,7 +41,7 @@ theorem coset_nodup {H K : List Op} (hH : IsGroupList H) (hK : IsGroupList K) {x
   rw [List.pairwise_map]
   exact hH.nodup.imp_of_mem (fun ha hb hne e => hne (cancel_left hK hx (hH.reduced _ ha) (hH.reduced _ hb) e))
 
-/-- The heart of T09: a repeat-free list inside `K`, closed under right multiplication by `H`, has a multiple of
+/-- The heart of `lagrange`: a repeat-free list inside `K`, closed under right multiplication by `H`, has a multiple of
 `|H|` elements. By induction on a bound of its length. -/
 theorem dvd_of_closed {H K : List Op} (hH : IsGroupList H) (hK : IsGroupList K) :
     ∀ (n : Nat) (L : List Op), L.length ≤ n → L.Nodup → (∀ x ∈ L, x ∈ K) →
@@ -111,7 +111,7 @@ theorem dvd_of_closed {H K : List Op} (hH : IsGroupList H) (hK : IsGroupList K) 
       rw [hlen]
       exact Nat.dvd_add (Nat.dvd_refl _) this
 
-/-- T09 (Lagrange): for group lists `H ⊆ K`, `|H|` divides `|K|`. -/
+/-- `lagrange` (Lagrange): for group lists `H ⊆ K`, `|H|` divides `|K|`. -/
 theorem lagrange {H K : List Op} (hH : IsGroupList H) (hK : IsGroupList K) (sub : ∀ x ∈ H, x ∈ K) :
     H.length ∣ K.length :=
   dvd_of_closed hH hK K.length K (Nat.le_refl _) hK.nodup (fun _ h => h)
@@ -120,7 +120,7 @@ theorem lagrange {H K : List Op} (hH : IsGroupList H) (hK : IsGroupList K) (sub 
 /-- A prime number, written out (Lean's core has no `Nat.Prime`). -/
 def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p
 
-/-- T10: a subgroup of prime index is maximal: every group list between `H` and `G` has `|H|` or `|G|` elements. -/
+/-- `checkCert_prime_maximal`: a subgroup of prime index is maximal: every group list between `H` and `G` has `|H|` or `|G|` elements. -/
 theorem prime_index_maximal {H K G : List Op} {p : Nat} (hH : IsGroupList H) (hK : IsGroupList K)
     (hG : IsGroupList G) (hHK : ∀ x ∈ H, x ∈ K) (hKG : ∀ x ∈ K, x ∈ G) (hp : IsPrime p)
     (hidx : G.length = p * H.length) : K.length = H.length ∨ K.length = G.length := by
@@ -135,7 +135,7 @@ theorem prime_index_maximal {H K G : List Op} {p : Nat} (hH : IsGroupList H) (hK
   · left; rw [ha, h1, Nat.mul_one]
   · right; rw [hidx, ha, hpa, Nat.mul_comm]
 
-/-- Every element has an inverse in the list (checked by `groupOk` since R4). -/
+/-- Every element has an inverse in the list (checked by `groupOk`). -/
 def hasInv (S : List Op) : Bool := S.all fun a => S.any fun b => a.mul b == Op.one && b.mul a == Op.one
 
 theorem groupOk_isGroupList {S : List Op} (h : groupOk S = true) : IsGroupList S := by
@@ -147,7 +147,7 @@ theorem groupOk_isGroupList {S : List Op} (h : groupOk S = true) : IsGroupList S
     simp only [List.all_eq_true, List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at hi
     exact hi a ha
 
-/-- T10 for certificates: if `checkCert` accepts a subgroup of prime index, it is maximal in G (among group lists). -/
+/-- `checkCert_prime_maximal` for certificates: if `checkCert` accepts a subgroup of prime index, it is maximal in G (among group lists). -/
 theorem checkCert_prime_maximal {c : Claim} (h : checkCert c = true) (hp : IsPrime c.index) :
     ∀ K, IsGroupList K → (∀ x ∈ c.H, x ∈ K) → (∀ x ∈ K, x ∈ c.G) →
       K.length = c.H.length ∨ K.length = c.G.length := by

@@ -151,6 +151,17 @@ fn contains(outer: &M64, inner: &M64) -> bool {
     antza_exact::mul(&a, inner).iter().flatten().all(|x| x % d == 0)
 }
 
+/// The Hermite basis of 72 L, L the translation lattice of a group given by its operators modulo Z³ (`ops`, centrings
+/// included): the lattice spanned by 72 eᵢ and the pure translations, in seventy-seconds. P = this / 72 is the
+/// primitive basis of L that `maximal_k` enumerates in, and that `antza sublattices-primitive` writes (DOM-1, D43).
+pub fn primitive_basis(ops: &[Op]) -> M64 {
+    let id = crate::IDENTITY;
+    let den = crate::DEN as i64;
+    let mut vecs: Vec<[i64; 3]> = vec![[den, 0, 0], [0, den, 0], [0, 0, den]];
+    vecs.extend(ops.iter().filter(|o| o.r == id && o.t != [0, 0, 0]).map(|o| o.t.map(|x| x as i64)));
+    antza_exact::lattice_hnf(&vecs)
+}
+
 /// The maximal k-subgroups of index at most `max_index`, one per conjugacy class in G. `ops` are G's operators modulo
 /// Z³ (centrings included) and `gens` its generators. A maximal k-subgroup's lattice L′ is a sublattice of G's lattice L
 /// that every rotation keeps and with no kept lattice strictly between it and L; for such an L′ the quotient L / L′ is
@@ -161,9 +172,7 @@ pub fn maximal_k(ops: &[Op], gens: &[Op], max_index: i64) -> (Vec<KClass>, Vec<(
     use crate::transform::{unit_translations, Tr};
     let id = crate::IDENTITY;
     let den = crate::DEN as i64;
-    let mut vecs: Vec<[i64; 3]> = vec![[den, 0, 0], [0, den, 0], [0, 0, den]];
-    vecs.extend(ops.iter().filter(|o| o.r == id && o.t != [0, 0, 0]).map(|o| o.t.map(|x| x as i64)));
-    let bl = antza_exact::lattice_hnf(&vecs);
+    let bl = primitive_basis(ops);
     let rots: Vec<M64> = ops.iter().map(|o| o.r.map(|r| r.map(|x| x as i64))).collect::<BTreeSet<_>>().into_iter().collect();
     let kept = |h: &M64| rots.iter().all(|r| antza_exact::kept_by(h, r).is_some());
     let mut out = Vec::new();

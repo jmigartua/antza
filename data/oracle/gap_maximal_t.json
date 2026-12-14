@@ -1,6 +1,6 @@
 {
  "oracle": "GAP 4.16.1, Cryst 4.1.32",
- "date": "2026-12-11",
+ "date": "2026-12-14",
  "what": "indices of the classes of maximal t-subgroups, primes 2 and 3, from Antza's generators",
  "not_compared": [],
  "types": {

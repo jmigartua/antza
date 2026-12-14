@@ -1,7 +1,7 @@
 import Antza.Lagrange
 
 /-!
-# Domain states (R7, N49)
+# Domain states
 
 The domain states of a subgroup `H` of `G` (orientation and translation domains together) are the left cosets `r·H`;
 their number is the index. The engine (`antza domains`) emits one representative per coset; `cosetsOk` checks the
@@ -33,7 +33,7 @@ theorem eq_of_filter_one {α : Type} {p : α → Bool} {l : List α} (h : (l.fil
   rw [hc, List.mem_singleton] at ha' hb'
   rw [ha', hb']
 
-/-- T29 (domain states): an accepted coset certificate is a decomposition of `G` into the cosets of `H`, one per
+/-- `cosetsOk_sound` (domain states): an accepted coset certificate is a decomposition of `G` into the cosets of `H`, one per
 representative, and the number of domain states is the index `|G| / |H|`. -/
 theorem cosetsOk_sound {G H reps : List Op} (h : cosetsOk G H reps = true) (hH : IsGroupList H) :
     (∀ r ∈ reps, r ∈ G) ∧ reps.Nodup ∧

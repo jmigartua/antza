@@ -2,7 +2,7 @@ import Antza.TSupergroups
 import Antza.Transform
 
 /-!
-# The t-supergroups of a polar structure (T27, N44)
+# The t-supergroups of a polar structure (`tOkP_complete`)
 
 For a polar H (a direction every rotation of H fixes) the engine counts once the t-supergroups that differ by an
 origin shift along that direction: shifting the origin by `τ` conjugates `{R|t}` to `{R | t + (R − I) τ}` and leaves H
@@ -85,7 +85,7 @@ def tOkP (H : List Op) (holo : List M3) (rawT : List (List Op)) : Bool :=
     need.all (matchShift pg tbls rawT) && rawT.all (fun L => found.any (sameO L ·))
   | none => false
 
-/-! ## What the shift is, and T27 -/
+/-! ## What the shift is, and `tOkP_complete` -/
 
 theorem dvdV_spec {q : Int} {v : V3} (h : dvdV q v = true) : v = V3.smul q (divV q v) := by
   obtain ⟨x, y, z⟩ := v
@@ -179,8 +179,8 @@ theorem matchShift_sound {pg : List M3} {tbls : List (M3 × Std.HashMap V3 V3)} 
     · simp at hm
   · simp at h
 
-/-- T27: the t-supergroups of a polar structure are complete up to an origin shift. When `tOkP` accepts, every
-t-supergroup G of H whose rotations are among those given (the hypotheses of T26) is, shifted by some `τ = w / q`, one
+/-- `tOkP_complete`: the t-supergroups of a polar structure are complete up to an origin shift. When `tOkP` accepts, every
+t-supergroup G of H whose rotations are among those given (the hypotheses of `tOk_complete`) is, shifted by some `τ = w / q`, one
 of the engine's candidates; the shift fixes every operator of H (`shiftOp_fix`) and moves every operator of G to an
 operator in seventy-seconds, where it respects products (`shiftOp_mul`): G and the candidate are the same group over the
 same H, seen from two origins. -/

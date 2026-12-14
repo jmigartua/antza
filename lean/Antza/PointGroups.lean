@@ -2,12 +2,12 @@ import Antza.Op
 import Std.Data.HashSet
 
 /-!
-# The subgroups of a point group, proved complete (N32, piece 2)
+# The subgroups of a point group, proved complete
 
 A point group is a finite list `P` of integer matrices (at most 48). Its subgroups are listed by Lean itself
 (`subgroupsOf`, ordinary code): start from the trivial group and, for every subgroup found and every element of `P`,
 close the subgroup with that element added. The certificate `subsOk P subs` checks that the list `subs` holds the
-trivial group and is closed under that step; T23 (`subsOk_complete`) proves that then every subgroup of `P` (indeed
+trivial group and is closed under that step; `subsOk_complete` proves that then every subgroup of `P` (indeed
 every subset with the identity that is closed under the product) is in the list, whatever the number of generators it
 needs: add its elements one at a time, from the trivial group, each step staying inside it.
 -/
@@ -99,7 +99,7 @@ theorem filter_len_lt {l : List M3} {q r : M3 → Bool} (h : ∀ x ∈ l, q x = 
         · simp [hqa, hra]; omega
         · simp [hqa, hra]; omega
 
-/-- T23: when `subsOk P subs` accepts, every subset `K` of `P` that holds the identity and is closed under the product
+/-- `subsOk_complete`: when `subsOk P subs` accepts, every subset `K` of `P` that holds the identity and is closed under the product
 (every subgroup of the point group) is, as a set, a member of `subs`. -/
 theorem subsOk_complete {P : List M3} {subs : List (List M3)} (h : subsOk P subs = true) {K : List M3}
     (hKP : ∀ x ∈ K, x ∈ P) (h1 : M3.one ∈ K) (hK : ∀ a ∈ K, ∀ b ∈ K, a.mul b ∈ K) :
@@ -187,7 +187,7 @@ each listed set a maximal member; no two listed conjugate; every maximal member 
 def maxOk (P : List M3) (subs listed : List (List M3)) : Bool :=
   subsOk P subs && maxRest P subs listed
 
-/-- T24: when `maxOk` accepts, every maximal subgroup `K` of `P` (proper, with no subgroup strictly between it and
+/-- `maxOk_complete`: when `maxOk` accepts, every maximal subgroup `K` of `P` (proper, with no subgroup strictly between it and
 `P`) is conjugate in `P` to a listed one. -/
 theorem maxOk_complete {P : List M3} {subs listed : List (List M3)} (h : maxOk P subs listed = true) {K : List M3}
     (hKP : ∀ x ∈ K, x ∈ P) (h1 : M3.one ∈ K) (hK : ∀ a ∈ K, ∀ b ∈ K, a.mul b ∈ K)

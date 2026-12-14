@@ -23,6 +23,9 @@
 //!   pseudo sublattices [N]  for each setting, every sublattice of index n ≤ N (default 4) of the Z³ of its basis
 //!                      kept by its point group, with the witness X of `R H = H X` for each generating rotation
 //!                      (roadmap R2; the sublattices k-subgroups will be built on).
+//!   pseudo sublattices-primitive [N]  the same family in a primitive basis P of each setting's translation lattice L
+//!                      (Z³ and its centrings; the basis `maximal-k` uses): every sublattice of L of index n ≤ N kept by
+//!                      the point group, the rotations written as P⁻¹ R P, with P per setting (DOM-1, D43).
 //!   antza scene FILE   the structure as the app's 3D view draws it (U3): the expanded cell `find` reads, every atom
 //!                      in Cartesian Å with its species and radius, the cell's edges, the centre and the radius to frame.
 //!   antza displacement-field STRAIN FILE K N  the N-th candidate of `supergroups-of STRAIN FILE K` (from 0, the same
@@ -774,6 +777,55 @@ pub fn run(mut args: Vec<String>) -> i32 {
             }
             println!("{{\"format\":\"antza-sublattices/1\",\"max_index\":{max},\"count\":{total},\"provenance\":\"{PROVENANCE}\",\"certificates\":[\n{}\n]}}", rows.join(",\n"));
         }
+        // DOM-1 (D43): the same family in a primitive basis of each setting's translation lattice L (Z³ and its
+        // centrings), the basis `maximal_k` enumerates in: H in P's coordinates, P = basis72 / 72; each generating
+        // rotation written there as R′ = P⁻¹ R P (integral, asserted), with the witness X of R′ H = H X. «Index n»
+        // is then [L : P H Z³] for all 530 settings; `sublattices` (conventional Z³) is kept as it is.
+        "sublattices-primitive" => {
+            let max: i64 = args.get(1).and_then(|x| x.parse().ok()).unwrap_or(4);
+            let gs = load();
+            let m9 = |m: &[[i64; 3]; 3]| format!("[{}]", m.iter().flatten().map(|x| x.to_string()).collect::<Vec<_>>().join(","));
+            let den3 = (antza_group::DEN as i64).pow(3);
+            let mut rows = Vec::new();
+            let mut settings = Vec::new();
+            let mut total = 0;
+            for g in &gs {
+                let bl = antza_group::subgroups::primitive_basis(&g.ops);
+                let d = antza_exact::det(&bl);
+                assert!(d > 0 && den3 % d == 0, "the primitive basis of {} spans 72 L", g.hall);
+                settings.push(format!("{{\"hall_number\":{},\"basis72\":{},\"centring\":{}}}", g.hall_number, m9(&bl), den3 / d));
+                let mut rots: Vec<[[i64; 3]; 3]> = Vec::new();
+                for o in &g.gens {
+                    let r = o.r.map(|row| row.map(|x| x as i64));
+                    if r != antza_exact::I3 {
+                        let rp = antza_exact::kept_by(&bl, &r).expect("P⁻¹ R P is integral: R keeps L");
+                        if !rots.contains(&rp) {
+                            rots.push(rp);
+                        }
+                    }
+                }
+                for n in 1..=max {
+                    for h in antza_exact::sublattices(n) {
+                        let xs: Option<Vec<_>> = rots.iter().map(|r| antza_exact::kept_by(&h, r)).collect();
+                        if let Some(xs) = xs {
+                            total += 1;
+                            let pairs: Vec<String> = rots.iter().zip(&xs).map(|(r, x)| format!("[{},{}]", m9(r), m9(x))).collect();
+                            rows.push(format!(
+                                "{{\"hall_number\":{},\"index\":{n},\"H\":{},\"kept\":[{}]}}",
+                                g.hall_number,
+                                m9(&h),
+                                pairs.join(",")
+                            ));
+                        }
+                    }
+                }
+            }
+            println!(
+                "{{\"format\":\"antza-sublattices/2\",\"basis\":\"primitive: the columns of basis72 / 72 span the setting's translation lattice L (Z3 and its centrings); H and the rotations in that basis; index n = [L : P H Z3]\",\"max_index\":{max},\"count\":{total},\"provenance\":\"{PROVENANCE}\",\"settings\":[\n{}\n],\"certificates\":[\n{}\n]}}",
+                settings.join(",\n"),
+                rows.join(",\n")
+            );
+        }
         "transforms" => {
             let gs = load();
             let mut rows = Vec::new();
@@ -1427,18 +1479,28 @@ pub fn run(mut args: Vec<String>) -> i32 {
         "chain" => {
             // R6 (N34): `antza chain STRAIN DISP FILE [DEPTH]`: from the structure upwards, through the consistent
             // candidates whose largest displacement is at most DISP Å, each averaged structure searched again
+            // `--certs` (N70): also each step's subgroup certificate, for `antzalean certs`; without it the card is unchanged
+            let with_certs = args.iter().any(|a| a == "--certs");
+            let args: Vec<String> = args.iter().filter(|a| *a != "--certs").cloned().collect();
             let strain: f64 = args.get(1).and_then(|x| x.parse().ok()).unwrap_or(0.02);
             let disp: f64 = args.get(2).and_then(|x| x.parse().ok()).unwrap_or(1.0);
             let path = args.get(3).cloned().unwrap_or_default();
             let depth_max: usize = args.get(4).and_then(|x| x.parse().ok()).unwrap_or(4);
             let out = (|| -> Result<String, String> {
-                let ChainRun { nodes, stopped, moved, merged, .. } = run_chain(&path, strain, disp, depth_max, origin)?;
+                let ChainRun { nodes, stopped, moved, merged, certs, .. } = run_chain(&path, strain, disp, depth_max, origin, with_certs)?;
                 let rows: Vec<String> = nodes.iter().enumerate().map(|(i, n)| format!(
                     "{{\"id\":{i},\"number\":{},\"hm\":\"{}\",\"parent\":{},\"kind\":\"{}\",\"index\":{},\"max_displacement\":{:.4},\"mean_displacement\":{:.4},\"bound_from_start\":{:.4},\"depth\":{}}}",
                     n.0, antza_cert::esc(&n.1), n.2.map(|p| p.to_string()).unwrap_or("null".into()), n.3, n.4, n.5, n.6, n.7, n.8)).collect();
                 // N57: how the file was read, only when it needed more than diff-ref-struct's reader
                 let reading = READING_NOTE.lock().unwrap().take().map(|n| format!("\"reading\":\"{}\",", antza_cert::esc(&n))).unwrap_or_default();
-                Ok(format!("{{\"format\":\"antza-chain/1\",\"file\":\"{}\",{reading}\"strain_tolerance\":{strain},\"displacement_tolerance\":{disp},\"depth\":{depth_max},\"origin\":\"{}\",\"note\":\"each step's displacements are from its parent's averaged structure; bound_from_start is their sum, an upper bound\",\"count\":{},\"stopped\":[{}],\"origin_moved\":[{}],\"sites_merged\":[{}],\"nodes\":[\n{}\n]}}",
+                // N70: each step's certificate, its id naming the node so that a refusal points at the step
+                let cert_json = if with_certs {
+                    let cs: Vec<String> = certs.iter().enumerate().filter_map(|(i, c)| c.as_ref().map(|c| c.replacen("\"id\":\"", &format!("\"id\":\"node {i}: "), 1))).collect();
+                    format!(",\"certificates\":[\n{}\n]", cs.join(",\n"))
+                } else {
+                    String::new()
+                };
+                Ok(format!("{{\"format\":\"antza-chain/1\",\"file\":\"{}\",{reading}\"strain_tolerance\":{strain},\"displacement_tolerance\":{disp},\"depth\":{depth_max},\"origin\":\"{}\",\"note\":\"each step's displacements are from its parent's averaged structure; bound_from_start is their sum, an upper bound\",\"count\":{},\"stopped\":[{}],\"origin_moved\":[{}],\"sites_merged\":[{}],\"nodes\":[\n{}\n]{cert_json}}}",
                     antza_cert::esc(&path), origin.name(), rows.len(), stopped.join(","), moved.join(","), merged.join(","), rows.join(",\n")))
             })();
             match out {
@@ -1893,7 +1955,7 @@ pub fn run(mut args: Vec<String>) -> i32 {
         "glossary" => println!("{}", antza_cert::glossary::glossary_json()),
         "version" => println!("{{\"engine\":\"antza {}\"}}", antza_cert::ENGINE_VERSION),
         _ => {
-            eprintln!("usage: antza groups | inclusions | transforms | normalisers | maximal-t | maximal-k [N] | group-cards | identify | supergroups [N] | supergroups-of STRAIN FILE [K] | chain STRAIN DISP FILE [DEPTH] | displace-to STRAIN FILE G 'P;p' (these three with --origin mean-search|mean|minimax|fixed) | domains [K] | modes PARENT DISTORTED 'BASIS' [ORIGIN] | folding PARENT DISTORTED 'BASIS' [ORIGIN] | folding --amplimodes FILE K | folding-all AMPLIMODES_FILE… | folding-random AMPLIMODES_FILE K N [SEED] | subgroup-case PARENT NUMBER 'BASIS' ox oy oz [SEED AMP OUT.cif] | find TOL FILE… | niggli [EPS] (cells on stdin) | sublattices [N] | scene FILE | evidence FILE | displacement-field STRAIN FILE K N | subgroup-graph CARD down|up TYPE [DEPTH] [MAX] | subgroup-graph CARD chain H G [MAX] [DEPTH] | pseudo FILE [TOL] [--strain S] [--index K] [--json] (PSEUDO's layout; FILE its text or a CIF) | glossary | version   (JSON on standard output)");
+            eprintln!("usage: antza groups | inclusions | transforms | normalisers | maximal-t | maximal-k [N] | group-cards | identify | supergroups [N] | supergroups-of STRAIN FILE [K] | chain STRAIN DISP FILE [DEPTH] | displace-to STRAIN FILE G 'P;p' (these three with --origin mean-search|mean|minimax|fixed) | domains [K] | modes PARENT DISTORTED 'BASIS' [ORIGIN] | folding PARENT DISTORTED 'BASIS' [ORIGIN] | folding --amplimodes FILE K | folding-all AMPLIMODES_FILE… | folding-random AMPLIMODES_FILE K N [SEED] | subgroup-case PARENT NUMBER 'BASIS' ox oy oz [SEED AMP OUT.cif] | find TOL FILE… | niggli [EPS] (cells on stdin) | sublattices [N] | sublattices-primitive [N] | scene FILE | evidence FILE | displacement-field STRAIN FILE K N | subgroup-graph CARD down|up TYPE [DEPTH] [MAX] | subgroup-graph CARD chain H G [MAX] [DEPTH] | pseudo FILE [TOL] [--strain S] [--index K] [--json] (PSEUDO's layout; FILE its text or a CIF) | glossary | version   (JSON on standard output)");
             return 2;
         }
     }
@@ -1951,6 +2013,11 @@ struct ChainRun {
     /// Per node, the types of the candidates whose averaged structure it is (N92): a candidate's average can be more
     /// symmetric than the candidate (COD 1101048: P4₂/nnm averages to I4/mmm), and the node is named by what is found.
     cands: Vec<Vec<u16>>,
+    /// Per node, the subgroup certificate of the step that made it (N70): the parent level's group H inside the candidate
+    /// supergroup G, of the step's index, in the level's primitive basis, as `supergroups-of` writes them (antza-cert/2)
+    /// and `antzalean certs` checks them; none for the start. The node is named by the averaged structure's own group,
+    /// which can be higher than the candidate (N92); the certificate is of the step taken, H in the candidate.
+    certs: Vec<Option<String>>,
 }
 
 /// Atoms that the averaging put on one point (closer than 10⁻⁴ Å), merged into one site: a site shared by two
@@ -1986,7 +2053,7 @@ fn merge_coincident(lat: &[[f64; 3]; 3], pos: &[[f64; 3]], sp: &[i32]) -> (Vec<[
 
 /// R6 (N34): the chain, from the structure upwards through the consistent candidates (`antza chain`); kept apart so
 /// that the loop (N53) reads each node's structure and frame.
-fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza_find::displace::Origin) -> Result<ChainRun, String> {
+fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza_find::displace::Origin, with_certs: bool) -> Result<ChainRun, String> {
         let (lat, pos, sp, _, _) = read_cell(&path)?;
         let f = antza_find::find(&lat, &pos, &sp, 1e-3)?;
         // nodes: (number, hm, parent, kind, index, largest, mean, bound, depth)
@@ -1994,6 +2061,9 @@ fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza
         let mut queue = vec![(lat, pos, sp, f.ops.clone(), f.off_grid, 0usize, IDENT_CUM)];
         let mut structures: Vec<NodeStructure> = vec![NodeStructure { lat, pos: queue[0].1.clone(), sp: queue[0].2.clone(), cum: IDENT_CUM }];
         let mut cands: Vec<Vec<u16>> = vec![Vec::new()];
+        // N70: each node's Hall number (its group's setting) and the certificate of the step that made it
+        let mut halls: Vec<u16> = vec![f.hall_number];
+        let mut certs: Vec<Option<String>> = vec![None];
         let mut seen_at_depth: std::collections::BTreeMap<(usize, u16), usize> = std::collections::BTreeMap::new();
         let mut stopped: Vec<String> = Vec::new();
         let mut moved: Vec<String> = Vec::new();
@@ -2048,7 +2118,7 @@ fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza
             };
             let (pp_pos, pp_sp) = antza_find::pseudo::to_primitive(&s.basis, &pos, &sp);
             let cum = cum_basis(&cum, &s.basis);
-            let mut steps: Vec<(f64, f64, char, usize, Vec<[f64; 3]>, Vec<[[i32; 3]; 3]>, u16, [f64; 3])> = Vec::new();
+            let mut steps: Vec<(f64, f64, char, usize, Vec<[f64; 3]>, Vec<[[i32; 3]; 3]>, u16, [f64; 3], String)> = Vec::new();
             for c in &s.candidates {
                 if let (ops, Ok(d)) = nearest_embedding(&s, &pp_pos, &pp_sp, c, origin) {
                     if d.check < 1e-6 && d.max <= disp {
@@ -2060,12 +2130,22 @@ fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza
                             let v = x[k] + d.shift[k];
                             v - v.floor()
                         })).collect();
-                        steps.push((d.max, d.mean, c.kind, c.index, kept, rots, c.number, d.shift));
+                        // N70: the step's certificate, H (this level, s.h_gens) inside the candidate G (its operators), index n
+                        // built only when asked for, so that the chain without `--certs` costs what it did
+                        let cert = if with_certs {
+                            let ggens = generators(&ops);
+                            let gside = Side { hall_number: c.hall_number, number: c.number, hm: "", hall: "", gens: &ggens };
+                            let hside = Side { hall_number: halls[id], number: nodes[id].0, hm: &nodes[id].1, hall: "", gens: &s.h_gens };
+                            subgroup(&gside, &hside, c.index, if c.kind == 't' { Kind::T } else { Kind::K }, PROVENANCE)
+                        } else {
+                            String::new()
+                        };
+                        steps.push((d.max, d.mean, c.kind, c.index, kept, rots, c.number, d.shift, cert));
                     }
                 }
             }
             steps.sort_by(|a, b| a.0.total_cmp(&b.0));
-            for (mx, mn, kind, index, avg, rots, cnum, shift) in steps {
+            for (mx, mn, kind, index, avg, rots, cnum, shift, cert) in steps {
                 // the cell made to keep G's rotations (the strain removed), then the averaged structure's own
                 // group (it may be higher than the candidate's, by accident); a step that does not rise is dropped
                 let cell = antza_find::niggli::ideal_cell(&s.plat, &rots);
@@ -2114,6 +2194,8 @@ fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza
                 }
                 nodes.push((g.number, g.hm.clone(), Some(id), kind, index, mx, mn, bound, depth + 1));
                 cands.push(vec![cnum]);
+                halls.push(g.hall_number);
+                certs.push(with_certs.then_some(cert));
                 let nid = nodes.len() - 1;
                 seen_at_depth.insert((depth + 1, g.number), nid);
                 // the node is the G-symmetric structure at G's own origin; the level's structure sits off it by the
@@ -2125,7 +2207,7 @@ fn run_chain(path: &str, strain: f64, disp: f64, depth_max: usize, origin: antza
                 queue.push((cell, avg, node_sp, g.ops.clone(), g.off_grid, nid, node_cum));
             }
         }
-    Ok(ChainRun { nodes, structures, stopped, moved, merged, cands })
+    Ok(ChainRun { nodes, structures, stopped, moved, merged, cands, certs })
 }
 
 /// R8 (N53): the loop (`antza loop`). See the subcommand's comment.
@@ -2311,7 +2393,7 @@ fn off_site(st: &drs::mode_decomposition::Structure) -> Option<String> {
 
 fn loop_card(path: &str, target: Option<u16>, strain: f64, disp: f64, origin: antza_find::displace::Origin, given: Option<&str>, extras: LoopExtras) -> Result<String, String> {
     use drs::mode_decomposition as md;
-    let run = run_chain(path, strain, disp, 4, origin)?;
+    let run = run_chain(path, strain, disp, 4, origin, false)?;
     // the target: the highest point group (rotations of the found group), then the smallest bound from the start
     let mut best: Option<(usize, usize)> = None;
     // N92: when no node is of the type asked, the node a candidate of that type averaged to (its own group higher)

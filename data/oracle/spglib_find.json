@@ -1,6 +1,6 @@
 {
  "oracle": "spglib 2.8.0",
- "date": "2026-12-11",
+ "date": "2026-12-14",
  "files": 656,
  "tolerances": {
   "0.001": {

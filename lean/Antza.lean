@@ -12,5 +12,8 @@ import Antza.PointGroups
 import Antza.Supergroups
 import Antza.TSupergroups
 import Antza.Polar
-/-! Antza: the exact layer of the symmetry core (roadmaps R1–R4; T18 in Generate, the completeness certificates in
+import Antza.Closure
+import Antza.Validated
+import Antza.Primitive
+/-! Antza: the exact layer of the symmetry core (`checkTr_groups` in Generate, the completeness certificates in
 Complete). -/

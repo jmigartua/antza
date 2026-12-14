@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "antza"
-version = "0.9.1"
+version = "0.9.2"
 description = "An open symmetry engine for pseudosymmetry and symmetry modes, its group theory checked by Lean"
 readme = "README.md"
 requires-python = ">=3.9"

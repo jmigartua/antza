@@ -1,9 +1,10 @@
 import Antza.Op
 import Antza.Group
+import Antza.Closure
 import Std.Data.HashSet
 
 /-!
-# The supergroups of a given structure, proved complete (N32, piece 3)
+# The supergroups of a given structure, proved complete
 
 `antza supergroups-of` writes its candidates before merging them under H's normaliser (field `raw`), with H's
 operators (primitive basis, modulo its lattice) and the rotations its t-search was given. Here Lean builds the lists
@@ -12,7 +13,7 @@ itself and checks the engine's.
 The k-supergroups: G = H·T, T a group of n translations (n = 2, 3, 4) that H's rotations keep, with no such group of
 translations strictly between {0} and T. T's translations are multiples of 1/n, so T is a subgroup of the n³
 translations of that grid (`gridT n`). Its subgroups are listed as the point groups' are (the same closure, on
-operators; T23 again, `subsOkO_complete`).
+operators; `subsOk_complete` again, `subsOkO_complete`).
 -/
 
 namespace Antza
@@ -102,7 +103,7 @@ theorem filter_len_ltO {l : List Op} {q r : Op → Bool} (h : ∀ x ∈ l, q x =
         · simp [hqa, hra]; omega
         · simp [hqa, hra]; omega
 
-/-- T23 for operators: when `subsOkO P subs` accepts, every subset `K` of `P` that holds the identity and is closed under the product
+/-- `subsOk_complete` for operators: when `subsOkO P subs` accepts, every subset `K` of `P` that holds the identity and is closed under the product
 (every subgroup of the point group) is, as a set, a member of `subs`. -/
 theorem subsOkO_complete {P : List Op} {subs : List (List Op)} (h : subsOkO P subs = true) {K : List Op}
     (hKP : ∀ x ∈ K, x ∈ P) (h1 : Op.one ∈ K) (hK : ∀ a ∈ K, ∀ b ∈ K, a.mul b ∈ K) :
@@ -183,20 +184,28 @@ def kValid (H : List Op) (subs : List (List Op)) (n : Nat) (s : List Op) : Bool 
 /-- The part of `kOk` that does not depend on the structure: the subgroups of the grid complete and made of groups. -/
 def kBase (n : Nat) (subs : List (List Op)) : Bool := subsOkO (gridT n) subs && subs.all isGroupO
 
-/-- The part of `kOk` that reads the structure (H and the engine's list); `kBase` is the same for every structure. -/
-def kRest (H : List Op) (n : Nat) (subs : List (List Op)) (rawK : List (List Op)) : Bool :=
-  (subs.filter (kValid H subs n)).all (fun s => match closureW (H ++ s) 100000 with
-    | some (e, _) => rawK.any (fun L => sameO L e)
+/-- The groups H·T of the valid T: each closed by the routine `cw` and validated (`closureBy`, CP1): `none` when the
+routine's list is not the group H and T generate. -/
+def kExt (H : List Op) (n : Nat) (subs : List (List Op)) (cw : Closer) : List (Option (List Op)) :=
+  (subs.filter (kValid H subs n)).map fun s => closureBy cw (H ++ s) 100000
+
+/-- The part of `kOk` that reads the structure (H and the engine's list); `kBase` is the same for every structure.
+Every validated extension is listed, and every listed group is one of them; an extension the routine got wrong is
+refused. -/
+def kRest (H : List Op) (n : Nat) (subs : List (List Op)) (rawK : List (List Op)) (cw : Closer := closureRoutine) : Bool :=
+  let es := kExt H n subs cw
+  es.all (fun e => match e with
+    | some e => rawK.any (fun L => sameO L e)
     | none => false) &&
-  rawK.all (fun L => (subs.filter (kValid H subs n)).any fun s => match closureW (H ++ s) 100000 with
-    | some (e, _) => sameO L e
+  rawK.all (fun L => es.any fun e => match e with
+    | some e => sameO L e
     | none => false)
 
 /-- The certificate for the k-supergroups of index n: the subgroups of the grid complete (`subsOkO`) and made of
-groups; every valid one gives (H with it, closed) a group the engine lists, and every group the engine lists of this
-index is one of those. -/
-def kOk (H : List Op) (n : Nat) (subs : List (List Op)) (rawK : List (List Op)) : Bool :=
-  kBase n subs && kRest H n subs rawK
+groups; every valid one gives (H with it, closed and validated) a group the engine lists, and every group the engine
+lists of this index is one of those. -/
+def kOk (H : List Op) (n : Nat) (subs : List (List Op)) (rawK : List (List Op)) (cw : Closer := closureRoutine) : Bool :=
+  kBase n subs && kRest H n subs rawK cw
 
 theorem sameO_of {a b : List Op} (h : ∀ x, x ∈ a ↔ x ∈ b) : sameO a b = true := sameO_iff.mpr h
 
@@ -208,14 +217,16 @@ theorem invariant_congr {H T T' : List Op} (h : ∀ x, x ∈ T ↔ x ∈ T') : i
   · intro hT x hx t ht; exact (h _).mp (hT x hx t ((h t).mpr ht))
   · intro hT x hx t ht; exact (h _).mpr (hT x hx t ((h t).mp ht))
 
-/-- T25: when `kOk` accepts, every group T of n translations of the grid that H's rotations keep, with no kept group
-of translations strictly between {0} and T, is (as a set) a listed subgroup s whose group with H the engine lists. -/
-theorem kOk_complete {H : List Op} {n : Nat} {subs rawK : List (List Op)} (h : kOk H n subs rawK = true)
+/-- `kOk_complete` (T31, restated by CP1): when `kOk` accepts, every group T of n translations of the grid that H's
+rotations keep, with no kept group of translations strictly between {0} and T, is (as a set) a listed subgroup, and
+the engine lists, as a set, exactly the group generated by H and T, whatever closure routine `cw` was used. -/
+theorem kOk_complete {H : List Op} {n : Nat} {subs rawK : List (List Op)} {cw : Closer}
+    (h : kOk H n subs rawK cw = true)
     {T : List Op} (hTU : ∀ x ∈ T, x ∈ gridT n) (h1 : Op.one ∈ T) (hc : ∀ a ∈ T, ∀ b ∈ T, a.mul b ∈ T)
     (hnd : T.Nodup) (hlen : T.length = n) (hinv : invariant H T = true)
     (hmin : ∀ T' : List Op, Op.one ∈ T' → (∀ a ∈ T', ∀ b ∈ T', a.mul b ∈ T') → T'.Nodup → (∀ x ∈ T', x ∈ T) →
       invariant H T' = true → T'.length ≤ 1 ∨ T'.length = T.length) :
-    ∃ s ∈ subs, (∀ x, x ∈ s ↔ x ∈ T) ∧ ∃ e w, closureW (H ++ s) 100000 = some (e, w) ∧ ∃ L ∈ rawK, sameO L e = true := by
+    ∃ s ∈ subs, (∀ x, x ∈ s ↔ x ∈ T) ∧ ∃ L ∈ rawK, ∀ x, x ∈ L ↔ Generated (H ++ T) x := by
   simp only [kOk, kBase, kRest, Bool.and_eq_true, List.all_eq_true] at h
   obtain ⟨⟨hsubs, hgroups⟩, hexp, _⟩ := h
   obtain ⟨s, hs, hsT⟩ := subsOkO_complete hsubs hTU h1 hc
@@ -239,12 +250,37 @@ theorem kOk_complete {H : List Op} {n : Nat} {subs rawK : List (List Op)} (h : k
         rcases hmin s' h1' (fun a ha b hb => hc' a ha b hb) hnd' hsubT hi with hle | heq
         · simp; omega
         · rw [hperm.length_eq] at *; simp; omega
-  have he := hexp s (List.mem_filter.mpr ⟨hs, hvalid⟩)
+  have hmem : closureBy cw (H ++ s) 100000 ∈ kExt H n subs cw :=
+    List.mem_map.mpr ⟨s, List.mem_filter.mpr ⟨hs, hvalid⟩, rfl⟩
+  have he := hexp _ hmem
   split at he
-  · rename_i e w hcl
+  · rename_i e hcl
     simp only [List.any_eq_true] at he
     obtain ⟨L, hL, hLe⟩ := he
-    exact ⟨s, hs, hsT, e, w, hcl, L, hL, hLe⟩
+    have hgen := (closureBy_sound hcl).1
+    have hHs : ∀ g, g ∈ H ++ s ↔ g ∈ H ++ T := by
+      intro g; simp only [List.mem_append, hsT g]
+    refine ⟨s, hs, hsT, L, hL, fun x => ?_⟩
+    rw [(sameO_iff.mp hLe) x, ← hgen x, generated_congr hHs x]
   · simp at he
+
+/-- `kOk_sound` (T31): when `kOk` accepts, every group the engine lists is, as a set, the group generated by H and a
+valid group of translations (n translations of the grid kept by H's rotations, none kept strictly between), whatever
+closure routine `cw` was used. -/
+theorem kOk_sound {H : List Op} {n : Nat} {subs rawK : List (List Op)} {cw : Closer}
+    (h : kOk H n subs rawK cw = true) :
+    ∀ L ∈ rawK, ∃ s ∈ subs, kValid H subs n s = true ∧ ∀ x, x ∈ L ↔ Generated (H ++ s) x := by
+  simp only [kOk, kRest, Bool.and_eq_true, List.all_eq_true] at h
+  obtain ⟨_, _, hlist⟩ := h
+  intro L hL
+  have hl := hlist L hL
+  simp only [List.any_eq_true] at hl
+  obtain ⟨e, he, hLe⟩ := hl
+  obtain ⟨s, hsf, rfl⟩ := List.mem_map.mp he
+  obtain ⟨hs, hvalid⟩ := List.mem_filter.mp hsf
+  split at hLe
+  · rename_i E hcl
+    exact ⟨s, hs, hvalid, fun x => by rw [(sameO_iff.mp hLe) x, ← (closureBy_sound hcl).1 x]⟩
+  · simp at hLe
 
 end Antza

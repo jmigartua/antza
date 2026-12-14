@@ -143,3 +143,26 @@ open Antza
 #print axioms mem_inCoset
 #print axioms eq_of_filter_one
 #print axioms cosetsOk_sound
+-- CP1 (D43, T30–T32): the closure routine's output validated on every path
+#print axioms genOk_sound
+#print axioms closureBy_sound
+#print axioms generated_mono
+#print axioms generated_congr
+#print axioms sameH_iff
+#print axioms kOk_sound
+#print axioms groups_generated
+#print axioms normaliser_generated
+#print axioms transform_generated
+#print axioms domains_generated
+-- DOM-1 (D43, T33–T35): the kept sublattices in a primitive basis of the translation lattice
+#print axioms Span.smul
+#print axioms M3.app_cols
+#print axioms coset_span
+#print axioms app_of_inCols
+#print axioms latticeOk_sound
+#print axioms latticeOk_det
+#print axioms conj_of_divExact
+#print axioms kept_transfer
+#print axioms completePrimOk_sound
+#print axioms spans_sound
+#print axioms crossOk_sound

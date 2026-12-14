@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Continuous replay (N123): a seeded sample of a paper's deposited chains computed again by a build of Antza and
-compared node for node, so that a change that moves a published number is seen the day it is made.
+compared node for node. It watches that sample (up to 30 chains, five fields of every node), not every published
+number: a change outside the sample, or in an entry whose CIF cannot be had, is not seen (L0-04, L222).
 
 The chains of paper A's ground truth (data/cod/n69/chains-0.06.jsonl, in the repository and in paper A's deposit) were
 made by `antza chain 0.06 1.0 FILE 4`, each node kept as [type number, bound from the start, depth, largest and mean
@@ -73,7 +74,9 @@ def replay(chains, n, seed, antza, cache):
         else:
             differ.append({"id": r["id"], "deposited": r["nodes"], "now": nodes})
     version = subprocess.run([antza, "version"], capture_output=True, text=True).stdout.strip()
-    return {"chains": str(chains), "engine": version, "sampled": len(sample), "seed": seed, "identical": same,
+    shown = Path(chains).resolve()
+    shown = shown.relative_to(ROOT) if ROOT in shown.parents else shown   # a record carries no path of this machine
+    return {"chains": str(shown), "engine": version, "sampled": len(sample), "seed": seed, "identical": same,
             "different": differ, "unavailable": unavailable}
 
 

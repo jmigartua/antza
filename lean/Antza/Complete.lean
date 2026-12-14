@@ -17,7 +17,7 @@ theorem det_upper (h : M3) (h21 : h.a21 = 0) (h31 : h.a31 = 0) (h32 : h.a32 = 0)
     h.det = h.a11 * h.a22 * h.a33 := by
   simp only [M3.det, h21, h31, h32]; grind
 
-/-- T20 (the enumeration is complete): every matrix in Hermite form of determinant `n` is in `hnfList n`. -/
+/-- `hnfList_complete` (the enumeration is complete): every matrix in Hermite form of determinant `n` is in `hnfList n`. -/
 theorem hnfList_complete {n : Nat} {h : M3} (hh : h.isHNF = true) (hd : h.det = (n : Int)) : h ∈ hnfList n := by
   simp only [M3.isHNF, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hh
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h21, h31⟩, h32⟩, p1⟩, p2⟩, p3⟩, b0⟩, b1⟩, c0⟩, c1⟩, e0⟩, e1⟩ := hh
@@ -75,7 +75,7 @@ theorem divExact_of {m X : M3} {k : Int} (hk : k ≠ 0) (h : m = M3.smul k X) : 
 /-- `R` keeps the lattice of the columns of `S`: adj S · R · S divisible by det S (the witness X is the quotient). -/
 def keptBy (S R : M3) : Bool := (M3.divExact ((S.adj.mul R).mul S) S.det).isSome
 
-/-- T21: `keptBy` says exactly that an integer witness exists, `R S = S X` (S of nonzero determinant). -/
+/-- `keptBy_iff`: `keptBy` says exactly that an integer witness exists, `R S = S X` (S of nonzero determinant). -/
 theorem keptBy_iff {S R : M3} (hD : S.det ≠ 0) : keptBy S R = true ↔ ∃ X : M3, R.mul S = S.mul X := by
   unfold keptBy
   constructor
@@ -108,8 +108,10 @@ def completeOk (rots E : List M3) (n : Nat) : Bool :=
   let L := (hnfList n).filter (fun S => rots.all (keptBy S))
   L.all (fun S => E.contains S) && E.all (fun S => L.contains S)
 
-/-- T22: an accepted completeness certificate means the engine's list holds every sublattice of index `n` that the
-rotations keep (in Hermite form, so each lattice once), and nothing else. -/
+/-- `completeOk_sound`: an accepted completeness certificate means the engine's list holds every sublattice of index `n` that the
+rotations keep (in Hermite form, so each lattice once), and nothing else. The theorem fixes no basis: the sublattices are
+those of the ℤ³ of the basis the rotations are written in. Given a centred setting's conventional rotations that ℤ³ is
+not the translation lattice L (DOM-1); `completePrimOk_sound` (Primitive.lean) applies this certificate in a basis of L. -/
 theorem completeOk_sound {rots E : List M3} {n : Nat} (h : completeOk rots E n = true) :
     (∀ S : M3, S.isHNF = true → S.det = n → (∀ R ∈ rots, ∃ X, R.mul S = S.mul X) → S ∈ E) ∧
     (∀ S ∈ E, S ∈ hnfList n ∧ ∀ R ∈ rots, ∃ X, R.mul S = S.mul X) := by

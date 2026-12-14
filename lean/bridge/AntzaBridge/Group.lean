@@ -4,7 +4,7 @@ import Mathlib.Tactic.Ring
 import Antza
 
 /-!
-# The checker's groups in Mathlib's language (D17, N33)
+# The checker's groups in Mathlib's language
 
 `antzalean` checks lists of reduced operators: `IsGroupList S` says that a list is closed, holds the identity and the
 inverses (`Lagrange.lean`), and `checkSub` that one list is a subgroup of another of a stated index. Here, with Mathlib:
@@ -16,7 +16,7 @@ inverses (`Lagrange.lean`), and `checkSub` that one list is a subgroup of anothe
 * an accepted subgroup certificate's index is Mathlib's relative index (`checkSub_relIndex`).
 
 So the checker's words "group", "subgroup" and "index" are those of standard mathematics. The checker itself stays on
-Lean's core alone (D2): this package only reads it.
+Lean's core alone: this package only reads it.
 -/
 
 namespace Antza.Bridge

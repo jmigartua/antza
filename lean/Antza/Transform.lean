@@ -2,7 +2,7 @@ import Antza.Op
 import Antza.Lattice
 
 /-!
-# Transformations between settings (roadmap R2)
+# Transformations between settings
 
 A change of basis and origin `Q = (P, p)` is kept exactly as `P = M / d` and `p = u / 24`. An operator `{W|w}`
 becomes `Q⁻¹ {W|w} Q = {P⁻¹ W P | P⁻¹ (W p + w − p)}`. In integers, with `A = adj M` and `D = det M`:
@@ -13,10 +13,10 @@ of `crates/group/src/transform.rs`, written again here.
 
 The transformation certificate (`checkTr`): every generator and every lattice translation of the first group,
 conjugated, is an operator of the second; and the same with `Q⁻¹` the other way. Then `Q⁻¹ S Q` and `S₀` are the same
-group, provided conjugation is a homomorphism. T07 proves the algebra that rests on, for the matrix parts:
+group, provided conjugation is a homomorphism. `M3.conj_mul_exact` proves the algebra that rests on, for the matrix parts:
 `adj M · M = det M · I` and `(A W₁ M)(A W₂ M) = D · (A W₁ W₂ M)`, so that when both conjugates exist the conjugate of
-the product is the product of the conjugates. The translation parts' version is T17 (below), and the lift from the
-generators to every element of the group is T18 (`Generate.lean`).
+the product is the product of the conjugates. The translation parts' version is `conj_affine_mul` (below), and the lift from the
+generators to every element of the group is `checkTr_groups` (`Generate.lean`).
 -/
 
 namespace Antza
@@ -48,7 +48,7 @@ theorem smul_mul (a b : M3) (k : Int) : (smul k a).mul b = smul k (a.mul b) := b
   simp only [mul, smul, mk.injEq]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
 
-/-- T07 (matrix part): `(A W₁ M)(A W₂ M) = det M · (A (W₁ W₂) M)` with `A = adj M`: conjugation by `M`, scaled by
+/-- `M3.conj_mul_exact` (matrix part): `(A W₁ M)(A W₂ M) = det M · (A (W₁ W₂) M)` with `A = adj M`: conjugation by `M`, scaled by
 its determinant, is multiplicative. -/
 theorem conj_mul (m w₁ w₂ : M3) :
     ((m.adj.mul w₁).mul m).mul ((m.adj.mul w₂).mul m) = smul m.det ((m.adj.mul (w₁.mul w₂)).mul m) := by
@@ -64,7 +64,7 @@ def divExact (m : M3) (k : Int) : Option M3 :=
     some ⟨m.a11 / k, m.a12 / k, m.a13 / k, m.a21 / k, m.a22 / k, m.a23 / k, m.a31 / k, m.a32 / k, m.a33 / k⟩
   else none
 
-/-- T07 (consequence): when the conjugates of `w₁` and `w₂` exist as integer matrices, the conjugate of `w₁ w₂`
+/-- `M3.conj_mul_exact` (consequence): when the conjugates of `w₁` and `w₂` exist as integer matrices, the conjugate of `w₁ w₂`
 is their product. -/
 theorem conj_mul_exact {m w₁ w₂ x₁ x₂ : M3} (hD : m.det ≠ 0)
     (h₁ : (m.adj.mul w₁).mul m = smul m.det x₁) (h₂ : (m.adj.mul w₂).mul m = smul m.det x₂) :
@@ -147,7 +147,7 @@ end Antza
 
 namespace Antza
 
-/-- T08: what an accepted `carries` means: every generator and every lattice translation of the first group has a
+/-- `checkTr_sound`: what an accepted `carries` means: every generator and every lattice translation of the first group has a
 conjugate that is an operator of the target list. For a normaliser element (`checkTr q gens G gens G`) it says that
 `q` maps the group into itself, and with `invTr q` both ways. -/
 theorem carries_sound {q : Tr} {gens target : List Op} (h : carries q gens target = true) :
@@ -160,7 +160,7 @@ theorem carries_sound {q : Tr} {gens target : List Op} (h : carries q gens targe
     exact ⟨x, hx, by simpa using this⟩
   · simp at this
 
-/-- T08, both ways: an accepted transformation certificate carries S into S₀ and its inverse carries S₀ into S. -/
+/-- `checkTr_sound`, both ways: an accepted transformation certificate carries S into S₀ and its inverse carries S₀ into S. -/
 theorem checkTr_sound {q : Tr} {gS lS gS₀ lS₀ : List Op} (h : checkTr q gS lS gS₀ lS₀ = true) :
     (∀ g ∈ gS ++ unitTranslations, ∃ x, conjOp q g = some x ∧ x ∈ lS₀) ∧
     ∃ qi, invTr q = some qi ∧ ∀ g ∈ gS₀ ++ unitTranslations, ∃ x, conjOp qi g = some x ∧ x ∈ lS := by
@@ -176,12 +176,12 @@ end Antza
 
 namespace Antza
 
-/-! ## T17: conjugation is a homomorphism of whole operators
+/-! ## `conj_affine_mul`: conjugation is a homomorphism of whole operators
 
 For exact (unreduced) affine operators `g = {W|w}` the conjugate's translation, scaled by `D = det M`, is
 `Tn(g) = d · adj M · (3 W u + w − 3 u)` (seventy-seconds, the origin `p = u/24`). If the conjugates of `g₁` and `g₂`
 exist (`D X₁ = adj M · W₁ · M`, `D y₁ = Tn g₁`, `D y₂ = Tn g₂`), then the conjugate of `g₁ g₂ = {W₁W₂ | W₁w₂ + w₁}` is
-`{X₁X₂ | X₁ y₂ + y₁}`, the product of the conjugates: the translations here, the matrices in T07. -/
+`{X₁X₂ | X₁ y₂ + y₁}`, the product of the conjugates: the translations here, the matrices in `M3.conj_mul_exact`. -/
 
 namespace V3
 theorem add_comm' (u v : V3) : add u v = add v u := by
@@ -215,8 +215,8 @@ theorem V3.smul_cancel {k : Int} (hk : k ≠ 0) {a b : V3} (h : V3.smul k a = V3
   simp only [V3.smul, V3.mk.injEq] at h ⊢
   exact ⟨Int.eq_of_mul_eq_mul_left hk h.1, Int.eq_of_mul_eq_mul_left hk h.2.1, Int.eq_of_mul_eq_mul_left hk h.2.2⟩
 
-/-- T17: when the conjugates of `{W₁|w₁}` and `{W₂|w₂}` exist, the conjugate of their product is the product of the
-conjugates (translation part; the matrix part is T07, `M3.conj_mul_exact`). -/
+/-- `conj_affine_mul`: when the conjugates of `{W₁|w₁}` and `{W₂|w₂}` exist, the conjugate of their product is the product of the
+conjugates (translation part; the matrix part is `M3.conj_mul_exact`). -/
 theorem conj_affine_mul {m : M3} {d : Int} {u : V3} {W₁ W₂ X₁ : M3} {w₁ w₂ y₁ y₂ : V3} (hD : m.det ≠ 0)
     (hX₁ : (m.adj.mul W₁).mul m = M3.smul m.det X₁)
     (hy₁ : V3.smul m.det y₁ = tnum m d u W₁ w₁) (hy₂ : V3.smul m.det y₂ = tnum m d u W₂ w₂) :

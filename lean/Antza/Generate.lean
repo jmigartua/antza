@@ -2,21 +2,21 @@ import Antza.Transform
 import Antza.Lagrange
 
 /-!
-# From generators to groups (T18, roadmap R3)
+# From generators to groups
 
-A transformation certificate (`checkTr`) checks only the generators and the three lattice translations. T18 lifts it
+A transformation certificate (`checkTr`) checks only the generators and the three lattice translations. `checkTr_groups` lifts it
 to every element: if `Q` carries the generators and lattice translations of S into a group list `S₀`, it carries every
 element of the generated group into `S₀`.
 
 The obstacle is the reduction modulo the lattice. The product `a·b` keeps its translation in `0..71`, which subtracts a
 lattice vector `72 k`; conjugated, that vector becomes `comb k z`, a combination of the conjugates `z₁, z₂, z₃` of the
 lattice translations (`lattice_part`), which is not zero in the target when the target's lattice is finer. So the
-conjugate of `a·b` is the product of the conjugates of `a` and `b` (T07, T17) times a translation made of powers of the
+conjugate of `a·b` is the product of the conjugates of `a` and `b` (`M3.conj_mul_exact`, `conj_affine_mul`) times a translation made of powers of the
 carried lattice translations (`conjOp_mul`), and that translation lies in `S₀` because `S₀` is a group (`tpow`,
-`mem_of_parts`). Induction over the words (T05) does the rest (`carries_generated`, `checkTr_groups`).
+`mem_of_parts`). Induction over the words (`wordsOk_sound`) does the rest (`carries_generated`, `checkTr_groups`).
 
 What is proved is the inclusion both ways, `Q⁻¹ S Q ⊆ S₀` and `Q S₀ Q⁻¹ ⊆ S`. Their equality, with the round trip
-(conjugation by `Q⁻¹` undone by conjugation by `Q`), is T19 (`RoundTrip.lean`).
+(conjugation by `Q⁻¹` undone by conjugation by `Q`), is `checkTr_self_affine` (`RoundTrip.lean`).
 -/
 
 namespace Antza
@@ -229,10 +229,10 @@ theorem conj_one {q : Tr} (hD : q.m.det ≠ 0) : conjOp q Op.one = some Op.one :
     rw [tnum_one]; simp [V3.smul, M3.app])
   rw [this]; rfl
 
-/-- T18: if a transformation carries the generators and the three lattice translations of a group into a group list
-`S`, it carries every element of the generated group into `S`. Each generated element is a word (T05); the conjugate
+/-- `checkTr_groups`: if a transformation carries the generators and the three lattice translations of a group into a group list
+`S`, it carries every element of the generated group into `S`. Each generated element is a word (`wordsOk_sound`); the conjugate
 of a product is the product of the conjugates up to the conjugate of the lattice vector that the reduction took away
-(T07, T17), which is in `S` because the lattice translations are carried and `S` is a group. -/
+(`M3.conj_mul_exact`, `conj_affine_mul`), which is in `S` because the lattice translations are carried and `S` is a group. -/
 theorem carries_generated {q : Tr} {gens S : List Op} (hS : IsGroupList S) (hc : carries q gens S = true) :
     ∀ g, Generated gens g → ∃ x, conjOp q g = some x ∧ x ∈ S := by
   have hall := carries_sound hc
@@ -254,7 +254,7 @@ theorem carries_generated {q : Tr} {gens S : List Op} (hS : IsGroupList S) (hc :
     · obtain ⟨xr, xt⟩ := x; simp only at hxt; subst hxt; exact hxS
     · obtain ⟨yr, yt⟩ := y; simp only at hyt; subst hyt; exact hyS
 
-/-- T18 for the transformation certificate: when `checkTr` accepts and both lists are groups, `Q⁻¹ S Q` lies in `S₀`
+/-- `checkTr_groups` for the transformation certificate: when `checkTr` accepts and both lists are groups, `Q⁻¹ S Q` lies in `S₀`
 and `Q S₀ Q⁻¹` lies in `S`, element by element of the generated groups, not only their generators. -/
 theorem checkTr_groups {q : Tr} {gS lS gS₀ lS₀ : List Op} (h : checkTr q gS lS gS₀ lS₀ = true)
     (hS : IsGroupList lS) (hS₀ : IsGroupList lS₀) :

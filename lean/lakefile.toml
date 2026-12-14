@@ -2,12 +2,12 @@ name = "Antza"
 version = "0.1.0"
 defaultTargets = ["Antza", "antzalean"]
 
-# No Mathlib yet (D2, decided 24 Nov 2026): the exact layer needs only Lean's core (Int, lists, omega, grind).
+# No Mathlib: the exact layer needs only Lean's core (Int, lists, omega, grind).
 
 [[lean_lib]]
 name = "Antza"
 
-# The checks of R1 run by `make check-exact`: differential test 1, the certificates, the mutation test.
+# The checks run by `make check-exact`: differential test 1, the certificates, the mutation test.
 [[lean_exe]]
 name = "antzalean"
 root = "Main"

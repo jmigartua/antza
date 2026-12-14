@@ -1,11 +1,11 @@
 import Antza.Lagrange
 
 /-!
-# Orbit and stabiliser (T11, roadmap R7)
+# Orbit and stabiliser
 
 A finite group of operators `G` (a group list) acting on a type `X`: `act g y` with the identity acting trivially and
 the product acting as the composition. For a point `x`, its stabiliser (the elements of `G` that fix it) and its orbit
-(the points `G` sends it to, each once). T11: `|orbit| · |stab| = |G|`. With Lean's core only (D2), as Lagrange (T09).
+(the points `G` sends it to, each once). `orbit_stab`: `|orbit| · |stab| = |G|`. With Lean's core only, as Lagrange (`lagrange`).
 
 The proof: the elements sending `x` to a given point `act g x` are exactly the coset `g · stab`, so each fibre has
 `|stab|` elements (`fibre_length`); `G` is the disjoint union of the fibres over the orbit (`length_eq_sum_fibres`).
@@ -167,7 +167,7 @@ theorem length_eq_sum_count {α β : Type} [DecidableEq β] (f : α → β) (Y :
     have hc : (Y.map fun y => if f a = y then 1 else 0).sum = 1 := indicator_sum hY hfa
     rw [hc, List.length_cons]
 
-/-- T11 (orbit and stabiliser): for a group list `G` acting on `X` and a point `x`, `|orbit x| · |stab x| = |G|`. -/
+/-- `orbit_stab` (orbit and stabiliser): for a group list `G` acting on `X` and a point `x`, `|orbit x| · |stab x| = |G|`. -/
 theorem orbit_stab {G : List Op} {act : Op → X → X} (hG : IsGroupList G) (hA : IsAction G act) (x : X) :
     (orbit G act x).length * (stab G act x).length = G.length := by
   have hsum := length_eq_sum_count (fun g => act g x) (orbit G act x) (orbit_nodup G act x) G
@@ -197,7 +197,7 @@ theorem orbit_same {G : List Op} {act : Op → X → X} (hG : IsGroupList G) (hA
     refine mem_orbit.mpr ⟨h.mul gi, hG.mul_mem h hh gi hgi, ?_⟩
     rw [hA.mul h hh gi hgi, ← hA.mul gi hgi g hg x, hgig, hA.one]
 
-/-- T12 (the folding, its counting): the points equivalent to `x` under `G` form one orbit, shared by each of them,
+/-- `folding`, `orbit_stab` (the folding, its counting): the points equivalent to `x` under `G` form one orbit, shared by each of them,
 and their number is the index of `x`'s stabiliser, `|G| / |stab x|`, the stabiliser's order dividing `|G|`. -/
 theorem folding {G : List Op} {act : Op → X → X} (hG : IsGroupList G) (hA : IsAction G act) (x : X) :
     (∀ y ∈ orbit G act x, ∀ z, z ∈ orbit G act y ↔ z ∈ orbit G act x) ∧

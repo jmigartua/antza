@@ -24,7 +24,7 @@ entries (seed 20261209). An entry without a score is the least likely.
 
 **The reference** (`reference-antza.csv`): Antza's chosen score, the mean displacement to the nearest supergroup at a
 strain tolerance of 0.06, infinite where no supergroup lies within 1 Å, gives AUC
-**0.807 (0.743–0.872)** on the held-out half, as paper A reports.
+**0.810 (0.747–0.874)** on the held-out half, as paper A reports.
 
 **Licence and citation.** CC BY 4.0. The COD entries are in the public domain (CC0); cite the COD (Gražulis et al.
 2009, 2012) and paper A, which defines the ground truth and its split. The entries' CIFs are fetched from
