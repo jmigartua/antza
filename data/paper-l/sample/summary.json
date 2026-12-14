@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-14",
+ "files": 656,
+ "searched": 631,
+ "candidates": 4436,
+ "consistent": 1070,
+ "seconds": 238.9,
+ "not_searched": {
+  "no block with atom sites (_atom_site_fract_x) in the CIF": 14,
+  "_cell_length_a missing or not a number": 1,
+  "no symmetry operators, Hall or Hermann–Mauguin symbol in the CIF": 1,
+  "atom ?: coordinate 0 missing": 9
+ },
+ "slowest": [
+  [
+   13.86,
+   "C 2",
+   "sha256:18e99e05955e86e7709ccd0a9504ce905b3f4ca49137c0c52ac21c0cf69fa2dc"
+  ],
+  [
+   11.26,
+   "R -3 c",
+   "sha256:422ee980bf8aa8235f8cfea41a1167d9402def3d0a771d4abdcf11641e31fc50"
+  ],
+  [
+   11.16,
+   "I 4/m c m",
+   "sha256:b9aa8b779ed1d47f1a18174063fa1310bccb9103674b5ff0ec5e83e3f1fb18e9"
+  ],
+  [
+   7.21,
+   "P 1",
+   "sha256:90a15f0e5bd6337e92d471402474ed0a8517771c2894e6dd29153797d120adbd"
+  ],
+  [
+   6.48,
+   "P 1",
+   "sha256:a65194274d916d185b1c5515fc10fa46ce872d6489965f347eb869282b7b0be3"
+  ]
+ ]
+}

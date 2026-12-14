@@ -75,6 +75,7 @@ open Antza
 #print axioms oclose_sub
 #print axioms filter_len_leO
 #print axioms filter_len_ltO
+#print axioms rot_nodup_of_keeps
 #print axioms tOk_complete
 #print axioms prune
 #print axioms eq_of_rot
@@ -166,3 +167,20 @@ open Antza
 #print axioms completePrimOk_sound
 #print axioms spans_sound
 #print axioms crossOk_sound
+-- CP3 (D43, T36–T38): the maximal t-subgroups, both directions, and the lift from the point group to the space group
+#print axioms isSub_sound
+#print axioms maxOk_sound
+#print axioms full_preimage
+#print axioms rots_sub
+#print axioms maxT_of_max
+#print axioms max_of_maxT
+#print axioms conjBy_eq
+#print axioms conj_lift
+#print axioms conj_down
+#print axioms maxtOk_sound
+-- CP10 / K13 (D43, T39): the change of basis of the k-certificates validated
+#print axioms invTr_m
+#print axioms checkTr_nondegenerate
+#print axioms mkClaim_fields
+#print axioms checkCert_groupG
+#print axioms kcert_sound

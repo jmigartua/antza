@@ -15,5 +15,7 @@ import Antza.Polar
 import Antza.Closure
 import Antza.Validated
 import Antza.Primitive
+import Antza.MaxT
+import Antza.KBasis
 /-! Antza: the exact layer of the symmetry core (`checkTr_groups` in Generate, the completeness certificates in
 Complete). -/

@@ -1,0 +1,48 @@
+{
+ "stage": 2,
+ "date": "2026-11-29",
+ "meta": "meta-2026-11-28.tsv",
+ "meta_rows": 535255,
+ "stage1_first_rule_removing": {
+  "A1 organic": 447552,
+  "A2 carbon unexplained": 2477,
+  "kept": 69737,
+  "kept, high pressure (A6)": 2340,
+  "A5 duplicate of an analysed entry": 1725,
+  "in the sample": 10000,
+  "A4 status or coordinates": 1004,
+  "A1 formula unknown": 12,
+  "A3 theoretical": 408
+ },
+ "stage2": {
+  "ragged atom_site loop": 0,
+  "listed": 25591,
+  "B1 no s.u. (not testable)": 44146,
+  "B1 no s.u. (not testable), high pressure": 1830,
+  "listed, high pressure (A6)": 510
+ },
+ "listed": 26101,
+ "listed_ambient": 25591,
+ "listed_high_pressure": 510,
+ "distinct_formula_group_ambient": 21668,
+ "strata_ambient": {
+  "powder": 3036,
+  "disorder": 842,
+  "intermetallic": 2894,
+  "solid_solution": 7179,
+  "mineral": 1006,
+  "fobs": 2790
+ },
+ "by_id_range_ambient": {
+  "1xxxxxx": 6841,
+  "2xxxxxx": 5778,
+  "3xxxxxx": 142,
+  "4xxxxxx": 7890,
+  "5xxxxxx": 47,
+  "6xxxxxx": 75,
+  "7xxxxxx": 4151,
+  "8xxxxxx": 648,
+  "9xxxxxx": 19
+ },
+ "list": "list-2026-11-29.tsv"
+}

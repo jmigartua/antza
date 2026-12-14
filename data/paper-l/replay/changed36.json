@@ -1,0 +1,237 @@
+{
+ "engine": "{\"engine\":\"antza 0.9.1\"}",
+ "n": 36,
+ "seconds": 1412.0,
+ "equals_new": 34,
+ "equals_old": 1,
+ "neither": [
+  "9016891"
+ ],
+ "not_ok": [],
+ "rows": [
+  {
+   "id": "1508971",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2001429",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2012071",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2103432",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2103433",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2103683",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2104416",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2105956",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2107468",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2108013",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2109020",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2203239",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2300693",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "2300694",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4000460",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4002085",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4002086",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4002947",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4002950",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4004037",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4004038",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4105792",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4118669",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4315008",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "4333972",
+   "status": "ok",
+   "equals_new": false,
+   "equals_old": true
+  },
+  {
+   "id": "5000219",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "7041750",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "7242653",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "7242654",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "7242655",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "7252043",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "9003089",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "9003090",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "9003091",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "9008420",
+   "status": "ok",
+   "equals_new": true,
+   "equals_old": false
+  },
+  {
+   "id": "9016891",
+   "status": "ok",
+   "equals_new": false,
+   "equals_old": false
+  }
+ ],
+ "followup": {
+  "9016891_rerun_again_no_timeout": "402 nodes = ebe7e08 chain (run at 3 600 s) = not the reference (385)",
+  "4333972": "run to the end (900 s budget): identical to the reference chain (120 nodes); the record holds \u00abtimeout (600 s)\u00bb",
+  "changed_at_completion": 35,
+  "changed_recomputed_from_ebe7e08_chains": 35,
+  "compare_json_at_be86cbb_and_ebe7e08": 36,
+  "finding": "RP1-04"
+ }
+}

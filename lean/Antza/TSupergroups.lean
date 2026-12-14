@@ -343,11 +343,13 @@ def forK (H : List Op) (pg : List M3) (K : List M3) : Option (List (List Op)) :=
   | none => none
 
 /-- The certificate for the t-supergroups of a structure, relative to the rotations `holo` it is given: H holds the
-identity; the closure of H's point group with each rotation given is a group; for every good candidate point group,
-every translation passing the pruning test is decided; and the t-supergroups found equal the engine's list. -/
+identity and has one operator per rotation (H written in a primitive basis of its lattice: an H given in a centred
+cell, whose centrings repeat the identity rotation, is refused); the closure of H's point group with each rotation
+given is a group; for every good candidate point group, every translation passing the pruning test is decided; and the
+t-supergroups found equal the engine's list. -/
 def tOk (H : List Op) (holo : List M3) (rawT : List (List Op)) : Bool :=
   let pg := rotsOf H
-  H.contains Op.one && holo.all (fun x => pg.contains x || capOk (x :: pg)) &&
+  H.contains Op.one && decide (H.map (·.r)).Nodup && holo.all (fun x => pg.contains x || capOk (x :: pg)) &&
   match allSome (forK H pg) ((kList pg holo).filter (kGood pg holo)) with
   | some lists =>
     let found := lists.flatten
@@ -363,6 +365,19 @@ theorem nodup_map_of_inj {l : List Op} (hl : l.Nodup) (hinj : ∀ a ∈ l, ∀ b
     simp only [List.map_cons, List.nodup_cons, List.mem_map]
     refine ⟨fun ⟨y, hy, hyx⟩ => hl.1 ?_, ih hl.2 (fun a ha b hb => hinj a (List.mem_cons_of_mem x ha) b (List.mem_cons_of_mem x hb))⟩
     rw [← hinj y (List.mem_cons_of_mem x hy) x List.mem_cons_self hyx]; exact hy
+
+/-- A group list G that keeps H's translations (two operators of G with the same rotation differ by an operator of H
+whose rotation is the identity) has one operator per rotation when H has one and holds the identity (both checked by
+`tOk` and `tOkP`): the operator of H between them is then the identity. So `tOk_complete`'s one-operator-per-rotation
+premise on G follows from acceptance and the definition of a t-supergroup, instead of being assumed. -/
+theorem rot_nodup_of_keeps {H G : List Op} (hH1 : Op.one ∈ H) (hHrot : (H.map (·.r)).Nodup) (hnd : G.Nodup)
+    (hred : ∀ x ∈ G, x.reduced = true)
+    (hkeep : ∀ a ∈ G, ∀ b ∈ G, a.r = b.r → ∃ t ∈ H, t.r = M3.one ∧ a = t.mul b) : (G.map (·.r)).Nodup := by
+  refine nodup_map_of_inj hnd fun a ha b hb hab => ?_
+  obtain ⟨t, ht, htr, rfl⟩ := hkeep a ha b hb hab
+  have h1 : t = Op.one := eq_of_rot hHrot ht hH1 htr
+  subst h1
+  exact Op.one_mul b (hred b hb)
 
 /-- The heart of `tOk_complete` (and of `tOkP_complete`): when the closure test passes and every candidate point group's translations are
 decided, every t-supergroup G of H whose rotations are among those given is, as a set, one of the groups found. -/
@@ -518,18 +533,22 @@ theorem tFound_complete {H : List Op} {holo : List M3} {lists : List (List (List
   · simp at hforK
 
 /-- `tOk_complete`: when `tOk` accepts, every t-supergroup G of H whose rotations are among those given (a repeat-free group list
-of reduced operators, one per rotation, at most 48 of them as for every crystallographic point group, holding H, with
-a rotation outside H's point group, H's point group maximal among the groups of its rotations) is, as a set, in the
-engine's list. -/
+of reduced operators keeping H's translations, two of its operators with the same rotation differing by an operator of
+H with the identity rotation, at most 48 of them as for every crystallographic point group, holding H, with a rotation
+outside H's point group, H's point group maximal among the groups of its rotations) is, as a set, in the engine's
+list. That G has one operator per rotation is not assumed: acceptance checks that H has (`tOk`), and it follows
+(`rot_nodup_of_keeps`). -/
 theorem tOk_complete {H : List Op} {holo : List M3} {rawT : List (List Op)} (h : tOk H holo rawT = true)
     {G : List Op} (hc : ∀ a ∈ G, ∀ b ∈ G, a.mul b ∈ G) (h1 : Op.one ∈ G) (hnd : G.Nodup)
-    (hrot : (G.map (·.r)).Nodup) (hG48 : G.length ≤ 48) (hred : ∀ x ∈ G, x.reduced = true) (hH : ∀ x ∈ H, x ∈ G)
+    (hkeep : ∀ a ∈ G, ∀ b ∈ G, a.r = b.r → ∃ t ∈ H, t.r = M3.one ∧ a = t.mul b) (hG48 : G.length ≤ 48)
+    (hred : ∀ x ∈ G, x.reduced = true) (hH : ∀ x ∈ H, x ∈ G)
     (hholo : ∀ x ∈ G, x.r ∈ holo) (hnew : ∃ x ∈ G, x.r ∉ rotsOf H)
     (hmax : ∀ K' : List M3, M3.one ∈ K' → (∀ a ∈ K', ∀ b ∈ K', a.mul b ∈ K') → (∀ k ∈ rotsOf H, k ∈ K') →
       (∀ k ∈ K', ∃ x ∈ G, x.r = k) → (∀ k ∈ K', k ∈ rotsOf H) ∨ (∀ x ∈ G, x.r ∈ K')) :
     ∃ L ∈ rawT, ∀ x, x ∈ L ↔ x ∈ G := by
   simp only [tOk, Bool.and_eq_true] at h
-  obtain ⟨⟨_, hclos⟩, hmain⟩ := h
+  obtain ⟨⟨⟨hone, hHrot⟩, hclos⟩, hmain⟩ := h
+  have hrot := rot_nodup_of_keeps (by simpa using hone) (by simpa using hHrot) hnd hred hkeep
   split at hmain
   · rename_i lists hlists
     simp only [Bool.and_eq_true, List.all_eq_true, List.any_eq_true] at hmain

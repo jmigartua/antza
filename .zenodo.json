@@ -4,6 +4,7 @@
   "description": "An open, local engine that finds the supergroups a crystal structure lies close to, measures the displacements to each, follows the chain to the aristotype and decomposes the distortion into symmetry modes; every group-theoretical answer is a certificate checked by a verifier proved in the Lean proof assistant. Includes the PSEUDO-compatible mode, a Python package, a browser page (https://jmigartua.github.io/antza/) and a benchmark of observed phase transitions in the Crystallography Open Database. The code is under the MIT or the Apache 2.0 licence, at the user's choice; derived data under CC BY 4.0; CrysFML's tables (data/lgpl/) under the LGPL-3.",
   "creators": [{ "name": "Igartua, Josu M.", "affiliation": "University of the Basque Country (UPV/EHU)" }],
   "license": "Apache-2.0",
+  "notes": "Licence: the code is under MIT OR Apache-2.0, at the user's choice (LICENSE-MIT, LICENSE-APACHE); Zenodo's licence field holds one identifier, so it names Apache-2.0, and either licence may be taken. Derived data: CC BY 4.0 (LICENSE-DATA.md). data/lgpl/: LGPL-3.",
   "keywords": ["pseudosymmetry", "symmetry modes", "space groups", "phase transitions", "Lean", "crystallography"],
   "related_identifiers": [{ "identifier": "https://jmigartua.github.io/antza/", "relation": "isDocumentedBy", "resource_type": "other" }]
 }

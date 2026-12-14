@@ -18,8 +18,11 @@ import Lean.Data.Json
                            moved by 1/24 along a direction that is not free).
   antzalean kcerts FILE   every maximal k-subgroup of `pseudo maximal-k`: G's generators and lattice translations
                            conjugated by the class's transformation Q (recomputed here by `conjOp`) must be the listed
-                           generators of G in the subgroup lattice's basis, and there `checkCert` must accept H
-                           as a subgroup of the stated index; one false variant per class refused (the index + 1).
+                           generators of G in the subgroup lattice's basis; Q is validated (d ≠ 0, and `checkTr` both
+                           ways between the parent's group in the old basis and the listed group in the new, CP10,
+                           `kcert_sound`); and there `checkCert` must accept H as a subgroup of the stated index. False
+                           variants refused: the index + 1, one per class; and Q made false (d = 0, P halved) with the
+                           generators recomputed from it, so that only the validation of Q can refuse them.
   antzalean sublattices FILE  every sublattice certificate of `pseudo sublattices` checked by `keptOk` (`keptOk_sound`), and
                            two false variants of each (a witness entry changed; the basis taken out of Hermite form)
                            refused.
@@ -30,15 +33,18 @@ import Lean.Data.Json
   antzalean cross-sublattices GROUPS SUBLATTICES_PRIMITIVE SUBLATTICES  DOM-1 (iii): each conventional list of index m
                            equals, lattice for lattice, Lean's primitive list of index c·m inside Z³ (`crossOk_sound`).
 
-  antzalean closure-mutants GROUPS NORMALISERS TRANSFORMS DOMAINS MAXIMAL_T SUPERGROUPS
+  antzalean closure-mutants GROUPS NORMALISERS TRANSFORMS DOMAINS MAXIMAL_T SUPERGROUPS… [--kcerts MAXIMAL_K]
                            CP1's named test: every family that reads a list closed here, run with two deliberately
                            wrong closure routines (closureW's list without its last element; with an operator outside
-                           the group appended), must refuse every item whose verdict reads such a list.
+                           the group appended), must refuse every item whose verdict reads such a list (kcerts, which
+                           closes the parent's generators since CP10, when its file is given).
+  antzalean maxt-complete GROUPS MAXIMAL_T  CP3 (T36–T38): the maximal t-subgroups of each of the 230 types are its
+                           classes of maximal t-subgroups, each exactly once (`maxtOk_sound`).
 
 Every list closed here is read through `closureBy` (CP1, D43, `Closure.lean`): closureW's list is used only when its
 witness words, its generators and the group tests check (`genOk`), so the theorems conclude about the group the stated
 generators generate (`closureBy_sound`, `groups_generated`, `normaliser_generated`, `transform_generated`,
-`domains_generated`, `kOk_complete`, `kOk_sound`), whatever routine closed it.
+`domains_generated`, `kOk_complete`, `kOk_sound`, `maxtOk_sound`, `kcert_sound`), whatever routine closed it.
 
 Exit status 1 when anything disagrees, is refused, or a false mutant is accepted.
 -/
@@ -361,9 +367,12 @@ def runCrossSublattices (groupsPath primPath convPath : String) : IO UInt32 := d
   return if bad.isEmpty then 0 else 1
 
 /-- for each of the 230 types (its reference setting), Lean lists the subgroups of its point group itself
-(`subgroupsOf`) and checks the engine's maximal t-subgroups (data/maximal_t.json) with `maxOk` (`subsOk_complete`, `maxOk_complete`): one per
-class of maximal subgroups, all of them; and each listed t-subgroup is the full preimage of its rotations in G. False
-variants: a class dropped, a class listed twice; both must be refused. -/
+(`subgroupsOf`) and checks the engine's maximal t-subgroups (data/maximal_t.json) with `maxtOk`: `maxOk` on the
+rotations (`subsOk_complete`, `maxOk_complete`, `maxOk_sound`), each listed t-subgroup the full preimage of its
+rotations in G, G and every H validated closures. With the lift (CP3, `maxtOk_sound`): the listed t-subgroups are the
+classes of maximal t-subgroups of G, each exactly once. False variants: a class dropped, a class listed twice (the
+completeness half); the parent listed, a non-maximal subgroup listed, two conjugate t-subgroups listed, an operator
+dropped (the soundness half); all must be refused. -/
 def runMaxtComplete (cw : Closer) (say : String → IO Unit) (groupsPath certsPath : String) : IO Run := do
   let gs ← ok ((← readJson groupsPath).getObjValAs? (Array Json) "groups")
   let cs ← ok ((← readJson certsPath).getObjValAs? (Array Json) "certificates")
@@ -382,6 +391,8 @@ def runMaxtComplete (cw : Closer) (say : String → IO Unit) (groupsPath certsPa
   let mut accepted := 0
   let mut classes := 0
   let mut mutants := 0
+  let mut sound := 0
+  let mut soundBy : Array Nat := #[0, 0, 0, 0]
   let mut bad : Array String := #[]
   for g in gs do
     let num ← ok (g.getObjValAs? Nat "number")
@@ -391,21 +402,23 @@ def runMaxtComplete (cw : Closer) (say : String → IO Unit) (groupsPath certsPa
     let hn ← ok (g.getObjValAs? Nat "hall_number")
     let ops ← ok (opsOfJson (g.getObjValD "ops"))
     let gensG ← ok (opsOfJson (g.getObjValD "gens"))
-    -- G's operators are the group its generators generate (`groups_generated`), and every H's list was validated
-    let gOk := match closureBy cw gensG 1000 with
-      | some lG => sameSet lG ops
-      | none => false
-    if !gOk || refusedH.contains hn then
+    -- G is the group its generators generate, validated (`closureBy_sound`), and equal to the listed operators
+    -- (`groups_generated`); every H's list was validated too. G is read from here on as that validated list.
+    let some lG := closureBy cw gensG 1000 | do
       bad := bad.push s!"type {num} (setting {hn}): a closure list refused"
       continue
-    let P := (ops.map (·.r)).eraseDups
+    if !sameSet lG ops || refusedH.contains hn then
+      bad := bad.push s!"type {num} (setting {hn}): a closure list refused"
+      continue
+    let P := rotsOf lG
     let subs := subgroupsOf P
     let Hs := listedBy.getD hn []
-    let listed := Hs.map fun H => (H.map (·.r)).eraseDups
+    let listed := Hs.map rotsOf
     classes := classes + listed.length
-    -- each listed t-subgroup is the full preimage of its rotations in G
-    let pre := Hs.all fun H => sameSet H (ops.filter fun o => (H.map (·.r)).contains o.r)
-    if maxOk P subs listed && pre then accepted := accepted + 1 else bad := bad.push s!"type {num} (setting {hn})"
+    -- CP3 (T36–T38): `maxtOk` = `maxOk` on the rotations and each listed t-subgroup the full preimage of its rotations
+    -- in G; with G validated, `maxtOk_sound`: the listed t-subgroups are the classes of maximal t-subgroups of G, each
+    -- exactly once
+    if maxtOk lG subs Hs then accepted := accepted + 1 else bad := bad.push s!"type {num} (setting {hn})"
     match listed with
     | L :: rest =>
       mutants := mutants + 2
@@ -413,7 +426,38 @@ def runMaxtComplete (cw : Closer) (say : String → IO Unit) (groupsPath certsPa
       if maxRest P subs rest then bad := bad.push s!"type {num}: a class dropped accepted"
       if maxRest P subs (L :: L :: rest) then bad := bad.push s!"type {num}: a class listed twice accepted"
     | [] => pure ()
-  say s!"maxt-complete: {accepted} of {types} types: their {classes} maximal t-subgroup classes are all of them, one per class, each a full preimage, G and every H the groups their generators generate (`subsOk_complete`, `maxOk_complete`, `closureBy_sound`); {mutants} false variants refused unless listed"
+    -- CP3's soundness variants: each keeps every class listed (the completeness half still holds), so only the
+    -- soundness direction (`maxOk_sound`, `maxtOk_sound`) refuses it; `subsOk` is unchanged, so `maxtRest` is `maxtOk`
+    -- without it
+    let maxtRest := fun (Hs' : List (List Op)) =>
+      maxRest P subs (Hs'.map rotsOf) && Hs'.all fun H => sameH H (lG.filter fun o => (rotsOf H).contains o.r)
+    let preOf := fun (s : List M3) => lG.filter fun o => s.contains o.r
+    -- 1. the parent itself listed (not proper)
+    sound := sound + 1; soundBy := soundBy.modify 0 (· + 1)
+    if maxtRest (Hs ++ [lG]) then bad := bad.push s!"type {num}: the parent listed accepted"
+    -- 2. the full preimage of a proper subgroup that is not maximal listed
+    match subs.find? (fun s => !isMax P subs s && !sameM s P) with
+    | some s =>
+      sound := sound + 1; soundBy := soundBy.modify 1 (· + 1)
+      if maxtRest (Hs ++ [preOf s]) then bad := bad.push s!"type {num}: a non-maximal subgroup listed accepted"
+    | none => pure ()
+    -- 3. a conjugate (in G) of a listed t-subgroup, other than it, listed beside it (two of one class)
+    let conjs := Hs.flatMap fun H => lG.filterMap fun o =>
+      match lG.find? (fun x => o.mul x == Op.one) with
+      | some oi => let K := H.map fun h => (o.mul h).mul oi; if sameH K H then none else some K
+      | none => none
+    match conjs with
+    | K :: _ =>
+      sound := sound + 1; soundBy := soundBy.modify 2 (· + 1)
+      if maxtRest (Hs ++ [K]) then bad := bad.push s!"type {num}: two conjugate t-subgroups listed accepted"
+    | [] => pure ()
+    -- 4. a listed t-subgroup with its last operator dropped (no longer a full preimage, or its rotations no subgroup)
+    match Hs with
+    | H :: rest =>
+      sound := sound + 1; soundBy := soundBy.modify 3 (· + 1)
+      if maxtRest (H.dropLast :: rest) then bad := bad.push s!"type {num}: a t-subgroup with an operator dropped accepted"
+    | [] => pure ()
+  say s!"maxt-complete: {accepted} of {types} types: their {classes} maximal t-subgroup classes are all of them, one per class, each a full preimage, G and every H the groups their generators generate (`subsOk_complete`, `maxOk_complete`, `closureBy_sound`); {mutants} false variants refused unless listed; the listed t-subgroups are the classes of maximal t-subgroups of G, each exactly once (`maxOk_sound`, `maxtOk_sound`): {sound} soundness variants (the parent listed {soundBy[0]!}, a non-maximal subgroup listed {soundBy[1]!}, two conjugate t-subgroups listed {soundBy[2]!}, an operator dropped {soundBy[3]!}) refused unless listed"
   for b in bad do say s!"  {b}"
   return { status := if bad.isEmpty then 0 else 1, accepted, total := types }
 
@@ -474,6 +518,7 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
   let mut tPolar := 0
   let mut tPAccepted := 0
   let mut tPCount := 0
+  let mut tCentred := 0
   for path in paths do
     let j ← readJson path
     let raw := j.getObjValD "raw"
@@ -490,10 +535,19 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
     let pg := rotsOf H
     let sumR := fun (f : M3 → Int) => (pg.map f).foldl (· + ·) 0
     let polar := [sumR (·.a11), sumR (·.a12), sumR (·.a13), sumR (·.a21), sumR (·.a22), sumR (·.a23), sumR (·.a31), sumR (·.a32), sumR (·.a33)].any (· != 0)
+    -- `tOk` and `tOkP` ask H to have one operator per rotation (a primitive basis of H's lattice); an H given in a
+    -- centred cell repeats the identity rotation and is refused, with this message rather than a bare verdict
+    let why := if decide (H.map (·.r)).Nodup then "" else
+      " (H repeats a rotation, as in a centred cell: `tOk` and `tOkP` ask one operator per rotation of H, a primitive basis of its lattice)"
+    -- false variant: H given a centring (each operator again, shifted by (1/2,1/2,1/2)) and an empty t-list, which
+    -- the check refuses whatever the candidates (before it, such an H made the theorems' premises fail for every G)
+    let hC := H ++ H.map (fun o => ({ r := o.r, t := (V3.add o.t ⟨36, 36, 36⟩).red } : Op))
+    tCentred := tCentred + 1
+    if (if polar then tOkP hC holo [] else tOk hC holo []) then bad := bad.push s!"{path}: H given a centring accepted"
     if polar then
       tPolar := tPolar + 1
       tPCount := tPCount + rawT.length
-      if tOkP H holo rawT then tPAccepted := tPAccepted + 1 else bad := bad.push s!"{path}: t-supergroups (polar)"
+      if tOkP H holo rawT then tPAccepted := tPAccepted + 1 else bad := bad.push s!"{path}: t-supergroups (polar){why}"
       -- false variant: every candidate with the first one's rotations dropped (one candidate alone may have a
       -- shifted twin in the list, which the normaliser merges later)
       match rawT with
@@ -505,13 +559,13 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
       continue
     tFiles := tFiles + 1
     tCount := tCount + rawT.length
-    if tOk H holo rawT then tAccepted := tAccepted + 1 else bad := bad.push s!"{path}: t-supergroups"
+    if tOk H holo rawT then tAccepted := tAccepted + 1 else bad := bad.push s!"{path}: t-supergroups{why}"
     match rawT with
     | _ :: rest =>
       tMutants := tMutants + 1
       if tOk H holo rest then bad := bad.push s!"{path}: a t-candidate dropped accepted"
     | [] => pure ()
-  say s!"supergroups-complete (t): {tAccepted} of {tFiles} non-polar structures: their {tCount} t-supergroups are all of those whose rotations are among the ones given (`tOk_complete`); {tMutants} false variants refused unless listed; {tPAccepted} of {tPolar} polar structures: their {tPCount} t-supergroups are all of those, up to an origin shift that fixes H (`tOkP_complete`)"
+  say s!"supergroups-complete (t): {tAccepted} of {tFiles} non-polar structures: their {tCount} t-supergroups are all of those whose rotations are among the ones given (`tOk_complete`); {tMutants} false variants refused unless listed; {tPAccepted} of {tPolar} polar structures: their {tPCount} t-supergroups are all of those, up to an origin shift that fixes H (`tOkP_complete`); {tCentred} copies of H given a centring, with an empty t-list, refused unless listed (`tOk`, `tOkP`: one operator per rotation of H)"
   for b in bad do say s!"  {b}"
   return { status := if bad.isEmpty then 0 else 1, accepted := kClosingAccepted, total := kClosing }
 
@@ -625,10 +679,24 @@ def runNormalisers (cw : Closer) (say : String → IO Unit) (path : String) : IO
   for b in bad do say s!"  {b}"
   return { status := if bad.isEmpty then 0 else 1, accepted, total := elements }
 
-def runKcerts (path : String) : IO UInt32 := do
+/-- CP10 / K13 (T39): one k-certificate's verdict, `kcert_sound`'s hypotheses: the parent's generators closed and
+validated in the old basis (`closureBy`), the claim built from the new basis's generators and H's (`mkClaim`), the
+change of basis checked (`kBasisOk`: `d ≠ 0`, the generators recomputed, `checkTr` both ways between the two groups),
+then `checkCert`. -/
+def kcertOk (cw : Closer) (q : Tr) (g0 gNew hGens : List Op) (index : Nat) : Bool :=
+  match closureBy cw g0 1000, mkClaim gNew hGens index with
+  | some l0, some cl => kBasisOk q g0 l0 gNew cl.G && checkCert cl
+  | _, _ => false
+
+def runKcerts (cw : Closer) (say : String → IO Unit) (path : String) : IO Run := do
   let cs ← ok ((← readJson path).getObjValAs? (Array Json) "classes")
   let mut accepted := 0
   let mut mutants := 0
+  let mut basisVariants := 0
+  let mut earlier := 0
+  let mut earlierZero := 0
+  let mut earlierHalf := 0
+  let mut earlierIdx : List Nat := []
   let mut bad : Array String := #[]
   for c in cs do
     let num ← ok (c.getObjValAs? Nat "number")
@@ -641,16 +709,29 @@ def runKcerts (path : String) : IO UInt32 := do
     let g0 ← ok (opsOfJson (c.getObjValD "G0"))
     let gNew ← ok (opsOfJson (c.getObjValD "G"))
     let hGens ← ok (opsOfJson (c.getObjValD "H"))
-    -- the change of basis, recomputed: G's generators then its lattice translations, conjugated by Q
-    let recomputed := (g0 ++ unitTranslations).map (conjOp q)
-    let basisOk := recomputed == gNew.map some
-    if basisOk && accepts gNew hGens index then accepted := accepted + 1
-    else bad := bad.push s!"type {num}, index {index}: refused (basis {basisOk})"
+    -- the change of basis, recomputed (G's generators then its lattice translations, conjugated by Q) and validated
+    -- (`kBasisOk`), then the subgroup certificate in the new basis (`kcert_sound`)
+    let basisOk := (g0 ++ unitTranslations).map (conjOp q) == gNew.map some
+    if kcertOk cw q g0 gNew hGens index then accepted := accepted + 1
+    else bad := bad.push s!"type {num}, index {index}: refused (generators recomputed {basisOk})"
     mutants := mutants + 1
     if accepts gNew hGens (index + 1) then bad := bad.push s!"type {num}: index + 1 accepted"
-  IO.println s!"kcerts: {accepted} of {cs.size} maximal k-subgroup certificates accepted (change of basis recomputed, checkCert, `checkCert_sound`); {mutants} false variants refused unless listed"
-  for b in bad do IO.println s!"  {b}"
-  return if bad.isEmpty then 0 else 1
+    -- the change-of-basis variants (CP10): Q made false and the generators recomputed with it, so that the comparison
+    -- of the generators alone still passes; `kBasisOk` must refuse each (`checkTr_nondegenerate`, `kcert_sound`).
+    -- How many of them the earlier check (generators recomputed, then checkCert) accepted is counted apart.
+    for (what, q') in [("d = 0", { q with d := 0 }), ("P halved", { q with d := 2 * q.d })] do
+      match (g0 ++ unitTranslations).mapM (conjOp q') with
+      | some gNew' =>
+        basisVariants := basisVariants + 1
+        if kcertOk cw q' g0 gNew' hGens index then bad := bad.push s!"type {num}, index {index}: {what} accepted"
+        if accepts gNew' hGens index then
+          earlier := earlier + 1
+          if what == "d = 0" then earlierZero := earlierZero + 1 else earlierHalf := earlierHalf + 1
+          unless earlierIdx.contains index do earlierIdx := earlierIdx ++ [index]
+      | none => pure ()
+  say s!"kcerts: {accepted} of {cs.size} maximal k-subgroup certificates accepted (change of basis recomputed and validated, d ≠ 0 and checkTr both ways, checkCert; `kcert_sound`, `checkCert_sound`); {mutants} false variants refused unless listed; {basisVariants} change-of-basis variants (d = 0, P halved, the generators recomputed with them) refused unless listed, {earlier} of them accepted by the earlier check ({earlierZero} with d = 0, {earlierHalf} with P halved; indices {earlierIdx})"
+  for b in bad do say s!"  {b}"
+  return { status := if bad.isEmpty then 0 else 1, accepted, total := cs.size }
 
 /-- CP1's wrong closure routines: closureW's list without its last element (and its word), and with an operator outside
 the group appended (word (0, 0)). Neither list is the generated group, so `closureBy` must refuse both. -/
@@ -663,7 +744,8 @@ def addOutsideCloser : Closer := fun gens lim => (closureW gens lim).map fun (L,
 
 /-- CP1's named test (`closure-mutants`): each family that reads a closed list, run with each wrong routine, must
 refuse every item whose verdict reads such a list (exit status 1, none of them accepted), and must have some. -/
-def runClosureMutants (groups normalisers transforms domains maxt : String) (supergroups : List String) : IO UInt32 := do
+def runClosureMutants (groups normalisers transforms domains maxt : String) (supergroups : List String)
+    (kcerts : Option String := none) : IO UInt32 := do
   let quiet : String → IO Unit := fun _ => pure ()
   let paths : List (String × (Closer → IO Run)) := [
     ("groups", fun cw => runGroups cw quiet groups),
@@ -671,7 +753,11 @@ def runClosureMutants (groups normalisers transforms domains maxt : String) (sup
     ("transforms", fun cw => runTransforms cw quiet transforms),
     ("domains", fun cw => runDomains cw quiet domains),
     ("maxt-complete", fun cw => runMaxtComplete cw quiet groups maxt),
-    ("supergroups-complete (k)", fun cw => runSupergroupsComplete cw quiet supergroups)]
+    ("supergroups-complete (k)", fun cw => runSupergroupsComplete cw quiet supergroups)] ++
+    -- since CP10 (T39) kcerts closes the parent's generators in the old basis: its path, when its file is given
+    (match kcerts with
+     | some k => [("kcerts", fun cw => runKcerts cw quiet k)]
+     | none => [])
   let closers : List (String × Closer) := [("the last element dropped", dropLastCloser),
     ("an operator outside the group added", addOutsideCloser)]
   let mut runs := 0
@@ -698,13 +784,21 @@ def main (args : List String) : IO UInt32 := do
   | ["transforms", f] => (·.status) <$> runTransforms closureRoutine say f
   | ["domains", f] => (·.status) <$> runDomains closureRoutine say f
   | ["normalisers", f] => (·.status) <$> runNormalisers closureRoutine say f
-  | ["kcerts", f] => runKcerts f
+  | ["kcerts", f] => (·.status) <$> runKcerts closureRoutine say f
   | ["complete", g, f] => runComplete g f
   | ["complete-primitive", g, f] => runCompletePrimitive g f
   | ["cross-sublattices", g, p, c] => runCrossSublattices g p c
   | ["maxt-complete", g, f] => (·.status) <$> runMaxtComplete closureRoutine say g f
   | "supergroups-complete" :: fs => (·.status) <$> runSupergroupsComplete closureRoutine say fs
-  | "closure-mutants" :: g :: n :: t :: d :: m :: fs@(_ :: _) => runClosureMutants g n t d m fs
+  | "closure-mutants" :: g :: n :: t :: d :: m :: rest =>
+    -- `--kcerts MAXIMAL_K` at the end adds the kcerts path (CP10); the supergroup files come before it
+    let (fs, k) := match rest.reverse with
+      | kf :: "--kcerts" :: fsr => (fsr.reverse, some kf)
+      | _ => (rest, none)
+    if fs.isEmpty then
+      IO.eprintln "closure-mutants: at least one supergroups file"
+      return 2
+    runClosureMutants g n t d m fs k
   | _ =>
-    IO.eprintln "usage: antzalean groups FILE | certs FILE | mutants FILE | sublattices FILE | transforms FILE | domains FILE | normalisers FILE | kcerts FILE | complete GROUPS SUBLATTICES | complete-primitive GROUPS SUBLATTICES_PRIMITIVE | cross-sublattices GROUPS SUBLATTICES_PRIMITIVE SUBLATTICES | maxt-complete GROUPS MAXIMAL_T | supergroups-complete FILE… | closure-mutants GROUPS NORMALISERS TRANSFORMS DOMAINS MAXIMAL_T SUPERGROUPS…"
+    IO.eprintln "usage: antzalean groups FILE | certs FILE | mutants FILE | sublattices FILE | transforms FILE | domains FILE | normalisers FILE | kcerts FILE | complete GROUPS SUBLATTICES | complete-primitive GROUPS SUBLATTICES_PRIMITIVE | cross-sublattices GROUPS SUBLATTICES_PRIMITIVE SUBLATTICES | maxt-complete GROUPS MAXIMAL_T | supergroups-complete FILE… | closure-mutants GROUPS NORMALISERS TRANSFORMS DOMAINS MAXIMAL_T SUPERGROUPS… [--kcerts MAXIMAL_K]"
     return 2

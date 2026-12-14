@@ -1,0 +1,24 @@
+	lean/.lake/build/bin/antzalean groups data/groups.json
+	lean/.lake/build/bin/antzalean certs data/inclusions.json
+	lean/.lake/build/bin/antzalean mutants data/inclusions.json
+	lean/.lake/build/bin/antzalean sublattices data/sublattices.json
+	lean/.lake/build/bin/antzalean transforms data/transforms.json
+	lean/.lake/build/bin/antzalean normalisers data/normalisers.json
+	lean/.lake/build/bin/antzalean certs data/maximal_t.json
+	lean/.lake/build/bin/antzalean kcerts data/maximal_k.json
+	lean/.lake/build/bin/antzalean transforms data/identify.json
+	lean/.lake/build/bin/antzalean domains data/domains.json
+	lean/.lake/build/bin/antzalean certs data/examples/sr2scsbo6_folding.json
+	lean/.lake/build/bin/antzalean certs data/folding.json
+	lean/.lake/build/bin/antzalean certs data/supergroups.json
+	lean/.lake/build/bin/antzalean domains data/isotropy_cases.json
+	lean/.lake/build/bin/antzalean certs data/isotropy_folding.json
+	lean/.lake/build/bin/antzalean certs data/folding_million.json
+	lean/.lake/build/bin/antzalean complete data/groups.json data/sublattices.json
+	lean/.lake/build/bin/antzalean sublattices data/sublattices-primitive.json
+	lean/.lake/build/bin/antzalean complete-primitive data/groups.json data/sublattices-primitive.json
+	lean/.lake/build/bin/antzalean cross-sublattices data/groups.json data/sublattices-primitive.json data/sublattices.json
+	lean/.lake/build/bin/antzalean maxt-complete data/groups.json data/maximal_t.json
+	lean/.lake/build/bin/antzalean supergroups-complete data/examples/sr2scsbo6_p21n_supergroups.json
+	lean/.lake/build/bin/antzalean certs data/examples/sr2scsbo6_p21n_supergroups.json
+	lean/.lake/build/bin/antzalean closure-mutants data/groups.json data/normalisers.json data/transforms.json data/domains.json data/maximal_t.json data/examples/sr2scsbo6_p21n_supergroups.json --kcerts data/maximal_k.json

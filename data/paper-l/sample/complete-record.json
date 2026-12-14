@@ -1,0 +1,43 @@
+{
+ "format": "antza-complete-record/1",
+ "date": "2026-12-13",
+ "engine": "{\"engine\":\"antza 0.9.1\"}",
+ "checker_sha256": "27dee29aabde50ca46d3960a19f545308c7fcd27828acd635eac706446c84ab4",
+ "commit": "5e0bdfe",
+ "inputs": {
+  "outputs": 631,
+  "outputs_digest": "0e6b1a1dea857bfbdbb8e0d727f0b51ee94d6fb17f62082f18838d87c380a416",
+  "certificates_file_sha256": "36d7d781459de099ad26ae9c72d53ca466da898cfa7adf0891c42a2cfb3c1456"
+ },
+ "supergroups_complete": {
+  "k_lists_proved": 1893,
+  "k_lists": 1893,
+  "structures": 631,
+  "candidates": 3781,
+  "k_variants_refused": 1264,
+  "nonpolar_proved": 594,
+  "nonpolar": 594,
+  "nonpolar_t_supergroups": 461,
+  "t_variants_refused": 140,
+  "polar_proved": 37,
+  "polar": 37,
+  "polar_t_supergroups": 2175
+ },
+ "candidate_certificates": {
+  "accepted": 4436,
+  "total": 4436
+ },
+ "maxt_complete": {
+  "types_proved": 230,
+  "types": 230,
+  "classes": 874,
+  "variants_refused": 458
+ },
+ "theorems": {
+  "k": "T25",
+  "t_nonpolar": "T26",
+  "t_polar": "T27",
+  "maxt": "T23, T24",
+  "certs": "T06"
+ }
+}

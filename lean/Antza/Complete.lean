@@ -108,8 +108,11 @@ def completeOk (rots E : List M3) (n : Nat) : Bool :=
   let L := (hnfList n).filter (fun S => rots.all (keptBy S))
   L.all (fun S => E.contains S) && E.all (fun S => L.contains S)
 
-/-- `completeOk_sound`: an accepted completeness certificate means the engine's list holds every sublattice of index `n` that the
-rotations keep (in Hermite form, so each lattice once), and nothing else. The theorem fixes no basis: the sublattices are
+/-- `completeOk_sound`: an accepted completeness certificate means the engine's list holds every matrix in Hermite form of
+determinant `n` whose lattice the rotations keep, and nothing else. That each lattice appears once in the list rests on the
+classical uniqueness of the Hermite basis of a sublattice (Billiet and Rolley Le Coz 1980, Acta Cryst. A36, 242–248,
+proved there with the off-diagonal residues centred on zero), which is not formalised here, nor are the existence of that
+basis for every sublattice and the determinant being the index. The theorem fixes no basis: the sublattices are
 those of the ℤ³ of the basis the rotations are written in. Given a centred setting's conventional rotations that ℤ³ is
 not the translation lattice L (DOM-1); `completePrimOk_sound` (Primitive.lean) applies this certificate in a basis of L. -/
 theorem completeOk_sound {rots E : List M3} {n : Nat} (h : completeOk rots E n = true) :

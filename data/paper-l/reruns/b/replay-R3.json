@@ -1,0 +1,30 @@
+{
+ "format": "paper-L-replay-R3/1",
+ "date": "2026-12-14",
+ "commit": "003d80047677889fc4bb197248bfb27c6a3baaa3",
+ "lean_tree_equal_to": "dc9541dbd3b673e06cbb69fff117b0fa6e52b140 (git diff --quiet dc9541d HEAD -- lean: no difference)",
+ "export": "git archive HEAD lean | tar -x (a scratch folder; no shared build products read)",
+ "build": "nice -n 15 lake build: 66 jobs, Build completed successfully",
+ "checker_sha256": "96c6f8b0ab028269f85cacf072f78c4b7e4f4456b64219de050d7362547c9f66",
+ "checker_equals_shared_binary": true,
+ "census_command": "lake env lean Ledger.lean",
+ "census_file": "census-003d800.txt",
+ "census_sha256": "5ec85499f7dc8fad4452b871f4ccefebcf5c4df26cd3530da7c18d71ea9fb218",
+ "declarations": 178,
+ "no_axiom": 4,
+ "axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "sorryAx": 0,
+ "equal_to_ecosystem_data_ledger_json": true,
+ "grep_sorry_native_decide": "none in lean/Antza, lean/Main.lean, lean/Ledger.lean",
+ "closed_iff": {
+  "probe": "closed_iff-probe.lean",
+  "command": "lake env lean closed_iff-probe.lean",
+  "output": "'Antza.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ },
+ "bridge": "not rebuilt (Mathlib cache not in the export); its 7 declarations are the recorded census of ecosystem/data/ledger.json",
+ "scan_replay": "scan-replay.json (scan_replay.py)"
+}

@@ -1,0 +1,1424 @@
+{
+ "database": "cod-full-s006-certs.sqlite",
+ "folders": [
+  "../../data/cod/full/cif"
+ ],
+ "strain": 0.06,
+ "displacement": 1.0,
+ "depth": 4,
+ "distinct_files": 26101,
+ "scanned_ok": 25681,
+ "failed": 93,
+ "statuses": {
+  "failed": 93,
+  "incomplete": 237,
+  "ok": 25681,
+  "out_of_scope": 90
+ },
+ "read_beyond_drs": [
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000000)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000001)",
+   "count": 2
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 2
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 20
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 6
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000013)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 9
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000025)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 18
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000070)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 2
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 97
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 3
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000003)",
+   "count": 3
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 14
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000017)",
+   "count": 4
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 2
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 5
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000167)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000667)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 4
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 3
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 2
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "1 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out",
+   "count": 169
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 1 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 10 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 2 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 2
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 3 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 4 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 6
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 6 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 2
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; 8 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "1 dummy atom(s) (calc flag dum) left out; its 18 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 64
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000001)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 2
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000017)",
+   "count": 2
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 5
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 2
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000167)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 2
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "10 coordinate(s) printed without an s.u. read as the special value they round (k/24); 6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "11 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 7
+  },
+  {
+   "reading": "11 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 1
+  },
+  {
+   "reading": "11 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "11 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000333)",
+   "count": 1
+  },
+  {
+   "reading": "11 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "11 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "11 dummy atom(s) (calc flag dum) left out",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 39
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000001)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 13 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 15 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 17 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 5
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 24 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 2
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "12 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "13 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 4
+  },
+  {
+   "reading": "14 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 9
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "14 coordinate(s) printed without an s.u. read as the special value they round (k/24); 6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "15 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 2
+  },
+  {
+   "reading": "16 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 7
+  },
+  {
+   "reading": "16 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "16 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "16 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "16 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "17 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 2
+  },
+  {
+   "reading": "17 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 1
+  },
+  {
+   "reading": "18 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 4
+  },
+  {
+   "reading": "19 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "19 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000003)",
+   "count": 1
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 7
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 1
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 6
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 4
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000250)",
+   "count": 1
+  },
+  {
+   "reading": "2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 962
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000001)",
+   "count": 5
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 28
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 7
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000015)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 12
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 19
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 3
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 8
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 9
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 5
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000017)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 8
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 10
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 5
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 6
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 2
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 4
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "2 coordinate(s) printed without an s.u. read as the special value they round (k/24); 6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "2 dummy atom(s) (calc flag dum) left out",
+   "count": 13
+  },
+  {
+   "reading": "2 dummy atom(s) (calc flag dum) left out; 3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 1
+  },
+  {
+   "reading": "2 dummy atom(s) (calc flag dum) left out; 8 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "20 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 4
+  },
+  {
+   "reading": "21 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "22 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 2
+  },
+  {
+   "reading": "24 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 3
+  },
+  {
+   "reading": "26 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "28 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 3
+  },
+  {
+   "reading": "29 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 3
+  },
+  {
+   "reading": "3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 5
+  },
+  {
+   "reading": "3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 4
+  },
+  {
+   "reading": "3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 77
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 5
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000017)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 6
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000167)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000333)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 4
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000333)",
+   "count": 1
+  },
+  {
+   "reading": "3 coordinate(s) printed without an s.u. read as the special value they round (k/24); 9 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "3 dummy atom(s) (calc flag dum) left out",
+   "count": 1
+  },
+  {
+   "reading": "32 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 1
+  },
+  {
+   "reading": "4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 901
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000001)",
+   "count": 6
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 13
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 6
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 6
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 25
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 7
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000333)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 4
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 10 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 2
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 2
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 4
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 14
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 4
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 4
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 2
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 2
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 7
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 2
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 3
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 2
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 8 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "4 coordinate(s) printed without an s.u. read as the special value they round (k/24); 9 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 55
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 1
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "5 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 318
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000003)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 6
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 4
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 2
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 22
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 9
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 6
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 4
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 3
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 4
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000067)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 6
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 3
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 3
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 5
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000194)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 2
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 2
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 6 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000667)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 7 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 8 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "6 coordinate(s) printed without an s.u. read as the special value they round (k/24); 9 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 1
+  },
+  {
+   "reading": "6 dummy atom(s) (calc flag dum) left out",
+   "count": 1
+  },
+  {
+   "reading": "7 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "7 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 32
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000017)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 4
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 13 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "7 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "8 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "8 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 152
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 3
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000010)",
+   "count": 2
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000017)",
+   "count": 4
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000033)",
+   "count": 2
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 4
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000167)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 5
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000500)",
+   "count": 2
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000020)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 2 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000005)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 2
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 2
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 3 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000007)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 4 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 3
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "8 coordinate(s) printed without an s.u. read as the special value they round (k/24); 5 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24)",
+   "count": 16
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000002)",
+   "count": 1
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24); 1 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24); 10 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000100)",
+   "count": 1
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24); 15 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000200)",
+   "count": 1
+  },
+  {
+   "reading": "9 coordinate(s) printed without an s.u. read as the special value they round (k/24); 8 atom(s) on a special position, printed with its relation broken by rounding, projected onto it (largest move 0.000050)",
+   "count": 1
+  },
+  {
+   "reading": "its 12 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 5
+  },
+  {
+   "reading": "its 16 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 30
+  },
+  {
+   "reading": "its 2 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 5
+  },
+  {
+   "reading": "its 24 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 1
+  },
+  {
+   "reading": "its 32 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 1
+  },
+  {
+   "reading": "its 4 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 55
+  },
+  {
+   "reading": "its 6 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 4
+  },
+  {
+   "reading": "its 64 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 6
+  },
+  {
+   "reading": "its 8 operators are none of the 530 settings: the atoms expanded by them as listed",
+   "count": 21
+  }
+ ],
+ "not_scanned": [
+  {
+   "status": "failed",
+   "error": "timeout (300 s)",
+   "count": 52
+  },
+  {
+   "status": "failed",
+   "error": "no symmetry operators, Hall or Hermann–Mauguin symbol in the CIF",
+   "count": 13
+  },
+  {
+   "status": "failed",
+   "error": "'X4bm' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (lattice symbol 'X4bm' is one letter, optionally after '-')",
+   "count": 6
+  },
+  {
+   "status": "failed",
+   "error": "'?P?' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (lattice symbol '?P?' is one letter, optionally after '-')",
+   "count": 3
+  },
+  {
+   "status": "failed",
+   "error": "lattice symbol '-P_6c_2' is one letter, optionally after '-'",
+   "count": 2
+  },
+  {
+   "status": "failed",
+   "error": "atom W4: orbit of 34 positions for multiplicity 36: tolerance too large?",
+   "count": 2
+  },
+  {
+   "status": "failed",
+   "error": "atom H1: orbit of 34 positions for multiplicity 36: tolerance too large?",
+   "count": 2
+  },
+  {
+   "status": "failed",
+   "error": "atom H1: orbit of 10 positions for multiplicity 12: tolerance too large?",
+   "count": 2
+  },
+  {
+   "status": "failed",
+   "error": "atom Otd: orbit of 30 positions for multiplicity 36: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "atom O3W: orbit of 17 positions for multiplicity 18: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "atom O1: orbit of 17 positions for multiplicity 18: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "atom Cu2: orbit of 34 positions for multiplicity 36: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "atom Cl2: orbit of 34 positions for multiplicity 36: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "atom Ce1G: orbit of 32 positions for multiplicity 36: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "atom Ag5A: orbit of 34 positions for multiplicity 36: tolerance too large?",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "'X2/m' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (lattice symbol 'X2/m' is one letter, optionally after '-')",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "'Pmmm(\\a,1/2,0)000(1/2,\\b,0)000' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (change of origin without ')')",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "'6C': unknown character 'C'",
+   "count": 1
+  },
+  {
+   "status": "failed",
+   "error": "'-c': a matrix symbol starts with its order 1, 2, 3, 4 or 6",
+   "count": 1
+  },
+  {
+   "status": "incomplete",
+   "error": "_cell_length_a missing or not a number",
+   "count": 237
+  },
+  {
+   "status": "out_of_scope",
+   "error": "no symmetry operators, Hall or Hermann–Mauguin symbol in the CIF",
+   "count": 83
+  },
+  {
+   "status": "out_of_scope",
+   "error": "'Xmcm(00\\g)000' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (change of origin without ')')",
+   "count": 3
+  },
+  {
+   "status": "out_of_scope",
+   "error": "'Cmca(00\\g)s00' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (change of origin without ')')",
+   "count": 3
+  },
+  {
+   "status": "out_of_scope",
+   "error": "'X2/m' is neither a space-group number, a Hermann–Mauguin symbol of the table nor a valid Hall symbol (lattice symbol 'X2/m' is one letter, optionally after '-')",
+   "count": 1
+  }
+ ],
+ "nearest_within": {
+  "0.01": 181,
+  "0.05": 435,
+  "0.1": 764,
+  "0.5": 3564,
+  "1.0": 9228
+ },
+ "this_run": {
+  "id": 1,
+  "started": "2026-12-12T22:23:23",
+  "engine": "{\"engine\":\"antza 0.9.1\"}",
+  "strain": 0.06,
+  "disp": 1.0,
+  "depth": 4,
+  "jobs": 4,
+  "seen": 26101,
+  "skipped": 0,
+  "done": 25681,
+  "failed": 93,
+  "seconds_wall": 21273.8,
+  "per_minute": 73.6
+ },
+ "runs": [
+  {
+   "id": 1,
+   "started": "2026-12-12T22:23:23",
+   "engine": "{\"engine\":\"antza 0.9.1\"}",
+   "strain": 0.06,
+   "disp": 1.0,
+   "depth": 4,
+   "jobs": 4,
+   "seen": 26101,
+   "skipped": 0,
+   "done": 25681,
+   "failed": 93,
+   "seconds_wall": 21273.8,
+   "per_minute": 73.6
+  }
+ ],
+ "certificates": {
+  "checker": "antzalean certs (T06)",
+  "folder": "cod-full-s006-certs.sqlite.certs",
+  "parts": 7,
+  "certificates": 34723,
+  "accepted": 34723,
+  "refused": 0,
+  "refused_ids": [],
+  "steps": 34723,
+  "steps_without_certificate": 0
+ }
+}

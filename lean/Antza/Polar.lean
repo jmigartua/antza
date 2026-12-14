@@ -70,11 +70,12 @@ def matchShift (pg : List M3) (tbls : List (M3 × Std.HashMap V3 V3)) (rawT : Li
     | none => false
   | none => false
 
-/-- The certificate for the t-supergroups of a polar structure: as `tOk`, with each t-supergroup found matched to an
-engine's candidate up to an allowed shift, and each engine's candidate among those found. -/
+/-- The certificate for the t-supergroups of a polar structure: as `tOk` (H holding the identity and with one operator
+per rotation among its checks), with each t-supergroup found matched to an engine's candidate up to an allowed shift,
+and each engine's candidate among those found. -/
 def tOkP (H : List Op) (holo : List M3) (rawT : List (List Op)) : Bool :=
   let pg := rotsOf H
-  H.contains Op.one && holo.all (fun x => pg.contains x || capOk (x :: pg)) &&
+  H.contains Op.one && decide (H.map (·.r)).Nodup && holo.all (fun x => pg.contains x || capOk (x :: pg)) &&
   match allSome (forK H pg) ((kList pg holo).filter (kGood pg holo)) with
   | some lists =>
     let found := lists.flatten
@@ -183,17 +184,20 @@ theorem matchShift_sound {pg : List M3} {tbls : List (M3 × Std.HashMap V3 V3)} 
 t-supergroup G of H whose rotations are among those given (the hypotheses of `tOk_complete`) is, shifted by some `τ = w / q`, one
 of the engine's candidates; the shift fixes every operator of H (`shiftOp_fix`) and moves every operator of G to an
 operator in seventy-seconds, where it respects products (`shiftOp_mul`): G and the candidate are the same group over the
-same H, seen from two origins. -/
+same H, seen from two origins. As there, G's one operator per rotation is not assumed but follows from acceptance and
+G keeping H's translations (`rot_nodup_of_keeps`). -/
 theorem tOkP_complete {H : List Op} {holo : List M3} {rawT : List (List Op)} (h : tOkP H holo rawT = true)
     {G : List Op} (hc : ∀ a ∈ G, ∀ b ∈ G, a.mul b ∈ G) (h1 : Op.one ∈ G) (hnd : G.Nodup)
-    (hrot : (G.map (·.r)).Nodup) (hG48 : G.length ≤ 48) (hred : ∀ x ∈ G, x.reduced = true) (hH : ∀ x ∈ H, x ∈ G)
+    (hkeep : ∀ a ∈ G, ∀ b ∈ G, a.r = b.r → ∃ t ∈ H, t.r = M3.one ∧ a = t.mul b) (hG48 : G.length ≤ 48)
+    (hred : ∀ x ∈ G, x.reduced = true) (hH : ∀ x ∈ H, x ∈ G)
     (hholo : ∀ x ∈ G, x.r ∈ holo) (hnew : ∃ x ∈ G, x.r ∉ rotsOf H)
     (hmax : ∀ K' : List M3, M3.one ∈ K' → (∀ a ∈ K', ∀ b ∈ K', a.mul b ∈ K') → (∀ k ∈ rotsOf H, k ∈ K') →
       (∀ k ∈ K', ∃ x ∈ G, x.r = k) → (∀ k ∈ K', k ∈ rotsOf H) ∨ (∀ x ∈ G, x.r ∈ K')) :
     ∃ L ∈ rawT, ∃ w q, 0 < q ∧ fixesPg (rotsOf H) w q = true ∧ (∀ x ∈ G, dvdV q (rmI x.r w) = true) ∧
       ∀ x, x ∈ L ↔ x ∈ shiftG w q G := by
   simp only [tOkP, Bool.and_eq_true] at h
-  obtain ⟨⟨_, hclos⟩, hmain⟩ := h
+  obtain ⟨⟨⟨hone, hHrot⟩, hclos⟩, hmain⟩ := h
+  have hrot := rot_nodup_of_keeps (by simpa using hone) (by simpa using hHrot) hnd hred hkeep
   split at hmain
   · rename_i lists hlists
     simp only [Bool.and_eq_true, List.all_eq_true] at hmain

@@ -1,0 +1,52 @@
+✔ [2/66] Built Antza.Op (1.7s)
+✔ [4/66] Built Antza.PointGroups (993ms)
+✔ [6/66] Built Antza.Group (1.1s)
+✔ [8/66] Built Antza.Op:c.o (1.6s)
+✔ [9/66] Built Antza.PointGroups:c.o (862ms)
+✔ [10/66] Built Antza.Lagrange (870ms)
+✔ [12/66] Built Antza.Group:c.o (876ms)
+✔ [13/66] Built Antza.Lagrange:c.o (172ms)
+✔ [14/66] Built Antza.Domains (654ms)
+✔ [16/66] Built Antza.Closure (644ms)
+✔ [18/66] Built Antza.Orbit (756ms)
+✔ [20/66] Built Antza.Lattice (2.9s)
+✔ [22/66] Built Antza.Domains:c.o (234ms)
+✔ [23/66] Built Antza.Closure:c.o (236ms)
+✔ [24/66] Built Antza.Orbit:c.o (226ms)
+✔ [25/66] Built Antza.Lattice:c.o (291ms)
+✔ [26/66] Built Antza.Supergroups (975ms)
+✔ [28/66] Built Antza.Supergroups:c.o (633ms)
+⚠ [29/66] Built Antza.TSupergroups (1.3s)
+warning: Antza/TSupergroups.lean:503:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [31/66] Built Antza.TSupergroups:c.o (644ms)
+✔ [32/66] Built Antza.MaxT (719ms)
+✔ [34/66] Built Antza.MaxT:c.o (177ms)
+✔ [35/66] Built Antza.Transform (4.7s)
+✔ [37/66] Built Antza.Transform:c.o (767ms)
+✔ [38/66] Built Antza.Polar (936ms)
+✔ [40/66] Built Antza.Generate (1.2s)
+✔ [42/66] Built Antza.Generate:c.o (220ms)
+✔ [43/66] Built Antza.Polar:c.o (879ms)
+✔ [44/66] Built Antza.Complete (807ms)
+✔ [46/66] Built Antza.Complete:c.o (312ms)
+✔ [47/66] Built Antza.Primitive (900ms)
+✔ [49/66] Built Antza.Primitive:c.o (416ms)
+✔ [50/66] Built Antza.RoundTrip (1.8s)
+✔ [52/66] Built Antza.RoundTrip:c.o (249ms)
+✔ [53/66] Built Antza.Validated (596ms)
+✔ [55/66] Built Antza.Validated:c.o (154ms)
+✔ [56/66] Built Antza.KBasis (610ms)
+✔ [58/66] Built Antza.KBasis:c.o (200ms)
+✔ [59/66] Built Antza (579ms)
+✔ [62/66] Built Antza:c.o (160ms)
+✔ [63/66] Built Main (3.3s)
+✔ [65/66] Built Main:c.o (5.7s)
+✔ [66/66] Built antzalean:exe (3.1s)
+Build completed successfully (66 jobs).
+real 27.19
+user 48.65
+sys 8.25
+exit 0

@@ -1,0 +1,19 @@
+⚠ [2325/2343] Replayed Antza.TSupergroups
+warning: Antza/TSupergroups.lean:503:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2339/2343] Built AntzaBridge.Group (11s)
+warning: AntzaBridge/Group.lean: imports `Mathlib.Algebra.Group.MinimalAxioms` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AntzaBridge/Group.lean: imports `Mathlib.GroupTheory.Index` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AntzaBridge/Group.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2340/2343] Ran AntzaBridge.Group:irArts
+warning: AntzaBridge/Group.lean: imports `Mathlib.Algebra.Group.MinimalAxioms` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AntzaBridge/Group.lean: imports `Mathlib.GroupTheory.Index` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AntzaBridge/Group.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2341/2343] Built AntzaBridge (2.7s)
+Build completed successfully (2343 jobs).
+real 25.96
+user 8.29
+sys 9.58
+exit 0

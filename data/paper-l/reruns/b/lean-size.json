@@ -1,0 +1,259 @@
+{
+ "format": "paper-L-lean-size/1",
+ "commit": "003d80047677889fc4bb197248bfb27c6a3baaa3",
+ "files": [
+  {
+   "file": "lean/Antza/Closure.lean",
+   "lines": 91,
+   "theorems": 5,
+   "definitions": 5,
+   "omega": 0,
+   "grind": 0,
+   "simp": 2,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Complete.lean",
+   "lines": 132,
+   "theorems": 8,
+   "definitions": 3,
+   "omega": 12,
+   "grind": 1,
+   "simp": 14,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Domains.lean",
+   "lines": 57,
+   "theorems": 3,
+   "definitions": 2,
+   "omega": 0,
+   "grind": 0,
+   "simp": 2,
+   "decide": 1,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Generate.lean",
+   "lines": 271,
+   "theorems": 14,
+   "definitions": 1,
+   "omega": 4,
+   "grind": 4,
+   "simp": 41,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Group.lean",
+   "lines": 185,
+   "theorems": 7,
+   "definitions": 10,
+   "omega": 0,
+   "grind": 0,
+   "simp": 12,
+   "decide": 1,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/KBasis.lean",
+   "lines": 103,
+   "theorems": 5,
+   "definitions": 1,
+   "omega": 0,
+   "grind": 0,
+   "simp": 10,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Lagrange.lean",
+   "lines": 161,
+   "theorems": 7,
+   "definitions": 4,
+   "omega": 1,
+   "grind": 0,
+   "simp": 7,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Lattice.lean",
+   "lines": 56,
+   "theorems": 3,
+   "definitions": 5,
+   "omega": 0,
+   "grind": 1,
+   "simp": 2,
+   "decide": 1,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/MaxT.lean",
+   "lines": 321,
+   "theorems": 11,
+   "definitions": 5,
+   "omega": 0,
+   "grind": 0,
+   "simp": 15,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Op.lean",
+   "lines": 153,
+   "theorems": 8,
+   "definitions": 15,
+   "omega": 4,
+   "grind": 3,
+   "simp": 12,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Orbit.lean",
+   "lines": 211,
+   "theorems": 17,
+   "definitions": 5,
+   "omega": 2,
+   "grind": 0,
+   "simp": 20,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/PointGroups.lean",
+   "lines": 224,
+   "theorems": 10,
+   "definitions": 10,
+   "omega": 9,
+   "grind": 0,
+   "simp": 23,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Polar.lean",
+   "lines": 214,
+   "theorems": 6,
+   "definitions": 10,
+   "omega": 2,
+   "grind": 3,
+   "simp": 24,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Primitive.lean",
+   "lines": 286,
+   "theorems": 12,
+   "definitions": 14,
+   "omega": 3,
+   "grind": 1,
+   "simp": 24,
+   "decide": 1,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/RoundTrip.lean",
+   "lines": 289,
+   "theorems": 16,
+   "definitions": 2,
+   "omega": 0,
+   "grind": 13,
+   "simp": 42,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Supergroups.lean",
+   "lines": 286,
+   "theorems": 13,
+   "definitions": 13,
+   "omega": 11,
+   "grind": 0,
+   "simp": 32,
+   "decide": 1,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/TSupergroups.lean",
+   "lines": 541,
+   "theorems": 27,
+   "definitions": 21,
+   "omega": 6,
+   "grind": 0,
+   "simp": 73,
+   "decide": 1,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Transform.lean",
+   "lines": 258,
+   "theorems": 16,
+   "definitions": 12,
+   "omega": 2,
+   "grind": 20,
+   "simp": 21,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Antza/Validated.lean",
+   "lines": 81,
+   "theorems": 5,
+   "definitions": 0,
+   "omega": 0,
+   "grind": 0,
+   "simp": 0,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Ledger.lean",
+   "lines": 185,
+   "theorems": 0,
+   "definitions": 0,
+   "omega": 0,
+   "grind": 0,
+   "simp": 0,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/Main.lean",
+   "lines": 794,
+   "theorems": 0,
+   "definitions": 34,
+   "omega": 0,
+   "grind": 0,
+   "simp": 0,
+   "decide": 0,
+   "native_decide": 0
+  },
+  {
+   "file": "lean/bridge/AntzaBridge/Group.lean",
+   "lines": 136,
+   "theorems": 15,
+   "definitions": 5,
+   "omega": 1,
+   "grind": 0,
+   "simp": 6,
+   "decide": 4,
+   "native_decide": 0
+  }
+ ],
+ "core_total": {
+  "lines": 3920,
+  "theorems": 193,
+  "definitions": 138,
+  "omega": 56,
+  "grind": 46,
+  "simp": 376,
+  "decide": 6,
+  "native_decide": 0
+ },
+ "note": "lines and keyword counts from git show; tactic words outside comments; not a measure of effort or time"
+}

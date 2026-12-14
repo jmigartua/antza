@@ -1,0 +1,187 @@
+{
+ "format": "paper-L-scan-replay/1",
+ "commit": "003d80047677889fc4bb197248bfb27c6a3baaa3",
+ "checker": "antzalean",
+ "checker_sha256": "96c6f8b0ab028269f85cacf072f78c4b7e4f4456b64219de050d7362547c9f66",
+ "python": "3.14.4",
+ "summary_file": "data/scan/cod-full-s006-certs.sqlite.summary.json",
+ "summary_sha256": "f4e480a5e5d25c32308ad13af85c3abe1e0b995ae226b96a742b6ce9739a92c0",
+ "summary_certificates": {
+  "checker": "antzalean certs (T06)",
+  "folder": "cod-full-s006-certs.sqlite.certs",
+  "parts": 7,
+  "certificates": 34723,
+  "accepted": 34723,
+  "refused": 0,
+  "refused_ids": [],
+  "steps": 34723,
+  "steps_without_certificate": 0
+ },
+ "summary_engine": "{\"engine\":\"antza 0.9.1\"}",
+ "summary_started": "2026-12-12T22:23:23",
+ "runs": [
+  {
+   "part": "part-0001.json",
+   "sha256": "3760ad1ee5ea8e629ab1df510008e694a0a7d6f84a81f3295a5bfea38e45d35c",
+   "exit": 0,
+   "stdout": [
+    "certificates: 5000 of 5000 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.43,
+   "load_before": [
+    4.47,
+    4.38,
+    4.66
+   ],
+   "load_after": [
+    4.47,
+    4.38,
+    4.66
+   ]
+  },
+  {
+   "part": "part-0002.json",
+   "sha256": "4fb08895509e6dcf2efc537c0ea44c42522efa2c383b195d677645d1b8b20988",
+   "exit": 0,
+   "stdout": [
+    "certificates: 5000 of 5000 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.52,
+   "load_before": [
+    4.47,
+    4.38,
+    4.66
+   ],
+   "load_after": [
+    4.27,
+    4.34,
+    4.64
+   ]
+  },
+  {
+   "part": "part-0003.json",
+   "sha256": "c85ceaa6cf20036505332ff01f5ce506fa8e5722a1af5506b66a2105e06e9abe",
+   "exit": 0,
+   "stdout": [
+    "certificates: 5000 of 5000 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.43,
+   "load_before": [
+    4.27,
+    4.34,
+    4.64
+   ],
+   "load_after": [
+    4.27,
+    4.34,
+    4.64
+   ]
+  },
+  {
+   "part": "part-0004.json",
+   "sha256": "7cdc357c81ad5f7e47fdb34431fb5eab84ccdd9f0e0d0fc9bbfe37952b35e521",
+   "exit": 0,
+   "stdout": [
+    "certificates: 5000 of 5000 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.46,
+   "load_before": [
+    4.27,
+    4.34,
+    4.64
+   ],
+   "load_after": [
+    4.27,
+    4.34,
+    4.64
+   ]
+  },
+  {
+   "part": "part-0005.json",
+   "sha256": "fd5fba53f4687bfb157bf01b755e611fe0f31fa2ee33c7d81a7f54e349a21364",
+   "exit": 0,
+   "stdout": [
+    "certificates: 5000 of 5000 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.27,
+   "load_before": [
+    4.27,
+    4.34,
+    4.64
+   ],
+   "load_after": [
+    4.27,
+    4.34,
+    4.64
+   ]
+  },
+  {
+   "part": "part-0006.json",
+   "sha256": "b5e53f52bc3d741b14b434f85c9cd278dd22199780d306a9fe37dfae6c6a1eac",
+   "exit": 0,
+   "stdout": [
+    "certificates: 5000 of 5000 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.45,
+   "load_before": [
+    4.27,
+    4.34,
+    4.64
+   ],
+   "load_after": [
+    4.65,
+    4.42,
+    4.67
+   ]
+  },
+  {
+   "part": "part-0007.json",
+   "sha256": "4df9cc096efd93af7aa5f6a264b8c1691275d9069a1bb805846605da4d32cbe7",
+   "exit": 0,
+   "stdout": [
+    "certificates: 4723 of 4723 accepted by checkCert (`checkCert_sound`)"
+   ],
+   "stderr_lines": 0,
+   "elapsed_s": 1.36,
+   "load_before": [
+    4.65,
+    4.42,
+    4.67
+   ],
+   "load_after": [
+    4.65,
+    4.42,
+    4.67
+   ]
+  }
+ ],
+ "all_exit_zero": true,
+ "certificates": 34723,
+ "distinct_claims": 6807,
+ "by_index": {
+  "2": 31745,
+  "3": 2201,
+  "4": 777
+ },
+ "distinct_by_index": {
+  "2": 5863,
+  "3": 725,
+  "4": 219
+ },
+ "by_kind": {
+  "k": 16762,
+  "t": 17961
+ },
+ "distinct_by_kind": {
+  "k": 2757,
+  "t": 4050
+ },
+ "structures_with_a_step": 9228,
+ "note": "elapsed_s is wall time on a shared machine with the load averages beside it; it is not reported as a timing."
+}

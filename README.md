@@ -24,6 +24,9 @@ Research software, offline and local: nothing is sent anywhere.
   and no `native_decide`), and `lean/bridge/`, which proves the library's groups and indices are Mathlib's.
 - `data/`: the computed tables and certificates (the 530 groups, inclusions, normalisers, maximal subgroups, domains),
   the examples the tests read, oracle records from GAP's Cryst and spglib, and `data/lgpl/` (below).
+- `data/paper-l/`: the data deposit of the paper on the certificate checker: the scan's step certificates and the COD
+  entries it read (revisions and digests), the structure sample's completeness record and outputs, the reruns of the
+  checker and the replay records (`data/paper-l/README.md`).
 - `mcp/`: a server through which a language model asks the engine instead of computing symmetry itself.
 
 ## Build and check

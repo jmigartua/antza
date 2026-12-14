@@ -1,0 +1,8 @@
+'Antza.Bridge.det_mul' depends on axioms: [propext, Quot.sound]
+'Antza.Bridge.rinv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antza.Bridge.det_rinv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antza.Bridge.opInv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antza.Bridge.uni_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antza.Bridge.card_toSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antza.Bridge.checkSub_relIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
