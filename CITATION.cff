@@ -15,6 +15,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25118602"
     description: "Antza 0.9.1"
+  - type: doi
+    value: "10.5281/zenodo.25184023"
+    description: "Antza 0.9.2"
 license: [MIT, Apache-2.0]
 repository-code: "https://github.com/jmigartua/antza"
 keywords: [pseudosymmetry, "symmetry modes", "space groups", Lean, crystallography]

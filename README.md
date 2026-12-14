@@ -78,6 +78,7 @@ The files under `data/lgpl/` are tables of CrysFML (J. Rodríguez-Carvajal, ILL)
 version 3, read at run time and not compiled in (`data/lgpl/README.md`). Third-party notices: `NOTICE`.
 
 Antza is archived by Zenodo: every version at [doi:10.5281/zenodo.25118601](https://doi.org/10.5281/zenodo.25118601)
-(the concept DOI, which resolves to the latest), and 0.9.1 at
-[doi:10.5281/zenodo.25118602](https://doi.org/10.5281/zenodo.25118602). Please cite Antza as `CITATION.cff` says, with
+(the concept DOI, which resolves to the latest), 0.9.1 at
+[doi:10.5281/zenodo.25118602](https://doi.org/10.5281/zenodo.25118602) and 0.9.2 at
+[doi:10.5281/zenodo.25184023](https://doi.org/10.5281/zenodo.25184023). Please cite Antza as `CITATION.cff` says, with
 the version you used, and the papers that report the results you use (in preparation).
