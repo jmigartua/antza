@@ -94,6 +94,7 @@ version 3, read at run time and not compiled in (`data/lgpl/README.md`). Third-p
 Antza is archived by Zenodo: every version at [doi:10.5281/zenodo.25118601](https://doi.org/10.5281/zenodo.25118601)
 (the concept DOI, which resolves to the latest), 0.9.1 at
 [doi:10.5281/zenodo.25118602](https://doi.org/10.5281/zenodo.25118602), 0.9.2 at
-[doi:10.5281/zenodo.25184023](https://doi.org/10.5281/zenodo.25184023) and 0.9.3 at
-[doi:10.5281/zenodo.25211651](https://doi.org/10.5281/zenodo.25211651). Please cite Antza as `CITATION.cff` says, with
+[doi:10.5281/zenodo.25184023](https://doi.org/10.5281/zenodo.25184023), 0.9.3 at
+[doi:10.5281/zenodo.25211651](https://doi.org/10.5281/zenodo.25211651) and 0.9.4 at
+[doi:10.5281/zenodo.25224576](https://doi.org/10.5281/zenodo.25224576). Please cite Antza as `CITATION.cff` says, with
 the version you used, and the papers that report the results you use (in preparation).
