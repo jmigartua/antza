@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn iso_dir() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../20261001/20261009_diff-ref-str/manuals/bcs/isodistort")
+    common::drs_path("manuals/bcs/isodistort")
 }
 
 #[test]

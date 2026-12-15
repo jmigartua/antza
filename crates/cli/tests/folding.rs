@@ -40,7 +40,7 @@ fn i2m_and_i4m_fold_into_two_sets_each() {
     if !common::drs() {
         return;
     }
-    let d = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../20261001/20261009_diff-ref-str/manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials");
+    let d = common::drs_path("manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials");
     for (file, h, n, sets, s) in [("0_2_MonoclinicToCubicTransData.txt", 12, 16, 2, 8), ("0_3_TetragonalToCubicTrans2.txt", 87, 32, 2, 16)] {
         let out = Command::new(env!("CARGO_BIN_EXE_antza")).args(["folding", "--amplimodes", d.join(file).to_str().unwrap(), "1"]).output().expect("antza runs");
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));

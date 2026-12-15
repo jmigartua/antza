@@ -1,0 +1,44 @@
+name: timings
+# The timings printed in the paper on the certificate checker, taken on standard GitHub runners on every published
+# release (or by hand): the Lean library and its checker built from clean, module by module; every checker family on
+# its shipped inputs, and the engine command that wrote each input where there is one, five times each after a
+# warm-up, with wall time, CPU time (user + sys) and peak memory, and the runner's CPU model and core count
+# (timings/antza_timings.py). One JSON record per runner, uploaded with the run as timings-<version>[-macos].json.
+# A workflow of its own: it never delays the ci or release workflows, and continue-on-error keeps a failure here
+# from marking the run failed.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  timings:
+    continue-on-error: true
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, label: "" }
+          - { os: macos-latest, label: macos }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: elan (the Lean toolchain manager), installer saved and then run
+        run: |
+          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: the engine built (timed once), the Lean builds, every family five times
+        run: >-
+          python3 timings/antza_timings.py run --tree . --build-engine --reps 5 --lean-reps 5
+          --work "$RUNNER_TEMP/antza-timings" --out-dir timings-out --label "${{ matrix.label }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timings-${{ github.ref_name }}-${{ matrix.os }}
+          path: timings-out/timings-*.json
+          if-no-files-found: warn
+          retention-days: 90

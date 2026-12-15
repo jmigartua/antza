@@ -33,6 +33,13 @@ import Lean.Data.Json
   antzalean cross-sublattices GROUPS SUBLATTICES_PRIMITIVE SUBLATTICES  DOM-1 (iii): each conventional list of index m
                            equals, lattice for lattice, Lean's primitive list of index c·m inside Z³ (`crossOk_sound`).
 
+  antzalean supergroups-complete FILE…  for each `antza supergroups-of` output (or any file of that shape), the
+                           k- and t-supergroups proved complete (`kOk_complete`, `tOk_complete`, `tOkP_complete`). An H
+                           given in a centred cell (repeating a rotation; N130) is checked in a primitive basis of its
+                           lattice certified by `latticeOk` (`raw.basis72` or Lean's own), the candidates written there,
+                           the verdict carried back to the user's cell (`tOkC_complete`, `tOkPC_complete`, `kOkC_complete`,
+                           `kOkC_sound`).
+
   antzalean closure-mutants GROUPS NORMALISERS TRANSFORMS DOMAINS MAXIMAL_T SUPERGROUPS… [--kcerts MAXIMAL_K]
                            CP1's named test: every family that reads a list closed here, run with two deliberately
                            wrong closure routines (closureW's list without its last element; with an operator outside
@@ -461,6 +468,31 @@ def runMaxtComplete (cw : Closer) (say : String → IO Unit) (groupsPath certsPa
   for b in bad do say s!"  {b}"
   return { status := if bad.isEmpty then 0 else 1, accepted, total := types }
 
+/-- N130: the basis of H's lattice for an H given in a centred cell: the file's `raw.basis72` (72 P, row by row) when
+given, otherwise Lean's own (`latticeBasis`, ordinary code); either way certified by `latticeOk` inside the checks. -/
+def basisOf (raw : Json) (H : List Op) : Except String (Option M3 × Bool) :=
+  match raw.getObjVal? "basis72" with
+  | .ok b => do pure (some (← m3OfJson b), true)
+  | .error _ => pure (latticeBasis (centsOf H), false)
+
+/-- Why a centred-cell t-check refused: the base (basis, H a group, a candidate not a closed list holding H), or the
+lists, with the count of Lean's own t-supergroups (in P) against the candidates'. Ordinary code, for the message. -/
+def centredWhy (M : M3) (H : List Op) (holo : List M3) (rawT : List (List Op)) (polar : Bool) : String :=
+  if !latticeOk M (centsOf H) then "the basis is not one of H's lattice (`latticeOk`)"
+  else if !primBase M H rawT then "H is not a group, or a candidate is not a closed list of reduced operators holding H"
+  else
+    let Hp := conjL M H
+    let pg := rotsOf Hp
+    match allSome (forK Hp pg) ((kList pg (primRots M holo)).filter (kGood pg (primRots M holo))) with
+    | none => "a candidate point group's translations could not be decided"
+    | some ls =>
+      let found := ls.flatten
+      let given := rawT.map (conjL M)
+      let missing := (found.filter (fun e => !given.any (sameO · e))).length
+      let extra := (given.filter (fun L => !found.any (sameO L ·))).length
+      if polar then s!"Lean finds {found.length} in the primitive basis, the list gives {given.length} (matched up to an origin shift)"
+      else s!"Lean finds {found.length} in the primitive basis, the list gives {given.length}: {missing} of Lean's missing from the list, {extra} listed that Lean does not find"
+
 /-- for each `antza supergroups-of` output, the engine's unmerged k-supergroups of each index n are
 exactly H closed with each group of n translations of the grid that H keeps, none kept in between (`kOk`, `kOk_complete`), Lean
 listing those groups itself. False variant: one candidate dropped. -/
@@ -474,13 +506,22 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
   let mut grids : Std.HashMap Nat (List (List Op) × Bool) := {}
   let mut kClosing := 0
   let mut kClosingAccepted := 0
+  -- N130: the structures whose H repeats a rotation (given in a centred cell) are checked in a certified primitive
+  -- basis of H's lattice (`kOkC`, `tOkC`, `tOkPC`) and counted apart
+  let mut cKLists := 0
+  let mut cKAccepted := 0
+  let mut cKCands := 0
+  let mut cKMutants := 0
+  let mut cBadK : List String := []
   for path in paths do
     let j ← readJson path
     let raw := j.getObjValD "raw"
     let H ← ok (opsOfJson (raw.getObjValD "h_ops"))
     let maxK ← ok (j.getObjValAs? Nat "max_k")
     let cs ← ok (raw.getObjValAs? (Array Json) "candidates")
-    files := files + 1
+    let centred := !decide (H.map (·.r)).Nodup
+    let (basis, _) ← ok (basisOf raw H)
+    if !centred then files := files + 1
     for n in (List.range (maxK + 1)).drop 2 do
       let mut rawK : List (List Op) := []
       for c in cs do
@@ -494,6 +535,30 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
           let b := kBase n s
           grids := grids.insert n (s, b)
           pure (s, b)
+      if centred then
+        -- `kOkC` = primBase && kOk on H and the candidates written in P (kOk = kBase && kRest, the base once per index)
+        cKLists := cKLists + 1
+        cKCands := cKCands + rawK.length
+        let kc := fun (M : M3) (rk : List (List Op)) => base && primBase M H rk && kRest (conjL M H) n subs (rk.map (conjL M)) cw
+        match basis with
+        | some M =>
+          let closes := !(subs.filter (kValid (conjL M H) subs n)).isEmpty
+          if closes then kClosing := kClosing + 1
+          if kc M rawK then
+            cKAccepted := cKAccepted + 1
+            if closes then kClosingAccepted := kClosingAccepted + 1
+          else
+            bad := bad.push s!"{path}: given in a centred cell, k-supergroups of index {n} refused (`kOkC`)"
+            cBadK := path :: cBadK
+          match rawK with
+          | _ :: rest =>
+            cKMutants := cKMutants + 1
+            if kc M rest then bad := bad.push s!"{path}: centred cell, index {n}, a candidate dropped accepted"
+          | [] => pure ()
+        | none =>
+          bad := bad.push s!"{path}: given in a centred cell, no basis of H's lattice found"
+          cBadK := path :: cBadK
+        continue
       lists := lists + 1
       candidates := candidates + rawK.length
       -- the lists whose verdict reads a closed list (some valid T): CP1's named test counts these
@@ -519,6 +584,14 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
   let mut tPAccepted := 0
   let mut tPCount := 0
   let mut tCentred := 0
+  let mut cFiles := 0
+  let mut cAccepted := 0
+  let mut cNonpolar := 0
+  let mut cPolar := 0
+  let mut cTCount := 0
+  let mut cOwn := 0
+  let mut cGiven := 0
+  let mut cMutants := 0
   for path in paths do
     let j ← readJson path
     let raw := j.getObjValD "raw"
@@ -535,19 +608,42 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
     let pg := rotsOf H
     let sumR := fun (f : M3 → Int) => (pg.map f).foldl (· + ·) 0
     let polar := [sumR (·.a11), sumR (·.a12), sumR (·.a13), sumR (·.a21), sumR (·.a22), sumR (·.a23), sumR (·.a31), sumR (·.a32), sumR (·.a33)].any (· != 0)
-    -- `tOk` and `tOkP` ask H to have one operator per rotation (a primitive basis of H's lattice); an H given in a
-    -- centred cell repeats the identity rotation and is refused, with this message rather than a bare verdict
-    let why := if decide (H.map (·.r)).Nodup then "" else
-      " (H repeats a rotation, as in a centred cell: `tOk` and `tOkP` ask one operator per rotation of H, a primitive basis of its lattice)"
     -- false variant: H given a centring (each operator again, shifted by (1/2,1/2,1/2)) and an empty t-list, which
-    -- the check refuses whatever the candidates (before it, such an H made the theorems' premises fail for every G)
+    -- `tOk` and `tOkP` refuse whatever the candidates: they ask one operator per rotation of H (L265)
     let hC := H ++ H.map (fun o => ({ r := o.r, t := (V3.add o.t ⟨36, 36, 36⟩).red } : Op))
     tCentred := tCentred + 1
     if (if polar then tOkP hC holo [] else tOk hC holo []) then bad := bad.push s!"{path}: H given a centring accepted"
+    -- N130: an H that repeats a rotation (given in a centred cell) is checked in a primitive basis of its lattice that
+    -- Lean certifies (`latticeOk`), the candidates written there, and the verdict carried back (`tOkC_complete`,
+    -- `tOkPC_complete`); false variants: a wrong basis (a column doubled; the conventional 72 I), a candidate dropped
+    if !decide (H.map (·.r)).Nodup then
+      cFiles := cFiles + 1
+      let (basis, given) ← ok (basisOf raw H)
+      match basis with
+      | none => bad := bad.push s!"{path}: given in a centred cell, no basis of H's lattice found"
+      | some M =>
+        if given then cGiven := cGiven + 1 else cOwn := cOwn + 1
+        let chk := fun (M' : M3) (rt : List (List Op)) => if polar then tOkPC M' H holo rt else tOkC M' H holo rt
+        if polar then cPolar := cPolar + 1 else cNonpolar := cNonpolar + 1
+        cTCount := cTCount + rawT.length
+        if chk M rawT then
+          if !cBadK.contains path then cAccepted := cAccepted + 1
+        else bad := bad.push s!"{path}: given in a centred cell, t-supergroups refused: {centredWhy M H holo rawT polar}"
+        for (what, M') in [("a basis column doubled", { M with a11 := 2 * M.a11, a21 := 2 * M.a21, a31 := 2 * M.a31 }),
+            ("the conventional basis 72 I", M3.smul 72 M3.one)] do
+          cMutants := cMutants + 1
+          if chk M' rawT then bad := bad.push s!"{path}: centred cell, {what} accepted"
+        match rawT with
+        | L0 :: rest =>
+          cMutants := cMutants + 1
+          let rest' := if polar then rawT.filter (fun L => !sameM (L.map (·.r)) (L0.map (·.r))) else rest
+          if chk M rest' then bad := bad.push s!"{path}: centred cell, a t-candidate dropped accepted"
+        | [] => pure ()
+      continue
     if polar then
       tPolar := tPolar + 1
       tPCount := tPCount + rawT.length
-      if tOkP H holo rawT then tPAccepted := tPAccepted + 1 else bad := bad.push s!"{path}: t-supergroups (polar){why}"
+      if tOkP H holo rawT then tPAccepted := tPAccepted + 1 else bad := bad.push s!"{path}: t-supergroups (polar)"
       -- false variant: every candidate with the first one's rotations dropped (one candidate alone may have a
       -- shifted twin in the list, which the normaliser merges later)
       match rawT with
@@ -559,13 +655,15 @@ def runSupergroupsComplete (cw : Closer) (say : String → IO Unit) (paths : Lis
       continue
     tFiles := tFiles + 1
     tCount := tCount + rawT.length
-    if tOk H holo rawT then tAccepted := tAccepted + 1 else bad := bad.push s!"{path}: t-supergroups{why}"
+    if tOk H holo rawT then tAccepted := tAccepted + 1 else bad := bad.push s!"{path}: t-supergroups"
     match rawT with
     | _ :: rest =>
       tMutants := tMutants + 1
       if tOk H holo rest then bad := bad.push s!"{path}: a t-candidate dropped accepted"
     | [] => pure ()
   say s!"supergroups-complete (t): {tAccepted} of {tFiles} non-polar structures: their {tCount} t-supergroups are all of those whose rotations are among the ones given (`tOk_complete`); {tMutants} false variants refused unless listed; {tPAccepted} of {tPolar} polar structures: their {tPCount} t-supergroups are all of those, up to an origin shift that fixes H (`tOkP_complete`); {tCentred} copies of H given a centring, with an empty t-list, refused unless listed (`tOk`, `tOkP`: one operator per rotation of H)"
+  if cFiles > 0 then
+    say s!"supergroups-complete (centred cells): {cAccepted} of {cFiles} structures given in a centred cell (H repeating a rotation) checked in a primitive basis of H's lattice that Lean certifies ({cOwn} found by Lean, {cGiven} given; `latticeOk_sound`): {cNonpolar} non-polar and {cPolar} polar, their {cTCount} t-supergroups are all of those whose rotations are among the ones given, as sets of the user's cell (`tOkC_complete`; polar up to an origin shift, `tOkPC_complete`), and {cKAccepted} of {cKLists} lists of k-supergroups ({cKCands} candidates) each the preimage of H·T, T over the grid of the primitive basis (`kOkC_complete`, `kOkC_sound`); {cMutants + cKMutants} false variants refused unless listed (a wrong basis: a column doubled, the conventional 72 I; a candidate dropped)"
   for b in bad do say s!"  {b}"
   return { status := if bad.isEmpty then 0 else 1, accepted := kClosingAccepted, total := kClosing }
 

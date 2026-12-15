@@ -23,7 +23,7 @@ fn run(args: &[&str]) -> String {
 /// The refined amplitude of each irrep (the norm of its modes' amplitudes) and its propagated uncertainty, from
 /// diff-ref-struct's results file (its first table of `phase1.A<n>_<irrep>.mode_amplitude value su`).
 fn refined(file: &str) -> HashMap<String, (f64, f64)> {
-    let path = root().join("../../20261001/20261009_diff-ref-str/publish/examples/Results").join(file);
+    let path = common::drs_path("publish/examples/Results").join(file);
     let text = std::fs::read_to_string(&path).unwrap();
     let head = &text[..text.find("data_La2MnCoO6").unwrap()];
     let mut seen = std::collections::BTreeSet::new();
@@ -64,6 +64,9 @@ fn la2comno6_300k_through_the_loop() {
 #[test]
 #[ignore]
 fn la2comno6_500k_through_the_loop() {
+    if !common::drs() {
+        return;
+    }
     check("data/examples/la2comno6/la2comno6_500K_R-3.cif", &["225", "0.03"], "e 2026-10-11 12.00.00 results.cif", 3, "a-a-a-");
 }
 

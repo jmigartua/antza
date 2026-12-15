@@ -18,7 +18,7 @@ fn field(card: &str, key: &str) -> f64 {
 }
 
 fn course() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../20261001/20261009_diff-ref-str/manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials")
+    common::drs_path("manuals/bcs/mode-crystallography-manual/course-um6p-2024/04_tools_materials")
 }
 
 #[test]
@@ -42,7 +42,7 @@ fn isotropy_structures_show_their_order_parameter() {
         return;
     }
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let parent = root.join("../../20261001/20261009_diff-ref-str/manuals/bcs/isodistort/input_caseA_parent_Fm-3m.cif");
+    let parent = common::drs_path("manuals/bcs/isodistort/input_caseA_parent_Fm-3m.cif");
     for (cif, basis, o, want) in [("GM4p_87_P1.cif", "-1/2b-1/2c,1/2b-1/2c,a", ["0", "0", "0"], "GM4+"), ("X3p_134_P2.cif", "a,b,c", ["0", "0", "-0.5"], "X3+")] {
         let out = Command::new(env!("CARGO_BIN_EXE_antza"))
             .args(["modes", parent.to_str().unwrap(), root.join("data/isotropy").join(cif).to_str().unwrap(), basis, o[0], o[1], o[2]])
@@ -79,7 +79,7 @@ fn tilts_reproduce_glazer_and_the_removed_rows() {
         return;
     }
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let parent = root.join("../../20261001/20261009_diff-ref-str/manuals/bcs/isodistort/input_caseA_parent_Fm-3m.cif");
+    let parent = common::drs_path("manuals/bcs/isodistort/input_caseA_parent_Fm-3m.cif");
     for (cif, basis, o, glazer, same) in [("X3p_128_P1.cif", "1/2a-1/2c,1/2a+1/2c,-b", ["0", "0", "0"], "a0b+a0", false),
                                            ("GM4p_X3p_83_P11P12.cif", "-1/2b+1/2c,1/2b+1/2c,-a", ["0", "0", "0"], "a±b0b0", true)] {
         let out = Command::new(env!("CARGO_BIN_EXE_antza"))

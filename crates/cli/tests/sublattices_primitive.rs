@@ -1,5 +1,5 @@
 //! DOM-1 (D43, 14 Dec 2026): `antza sublattices-primitive 4`, the kept sublattices in a primitive basis of each
-//! setting's translation lattice L. 9 590 certificates (530 of index one, L itself); the two referees'
+//! setting's translation lattice L. 9 590 certificates (530 of index one, L itself); two
 //! counterexamples listed: C2/m (Hall 63) {v ∈ L : v_z even} = P·diag(1,1,2) at index 2, and I4/mmm (Hall 424) the I
 //! lattice (a, b, 3c) = P·diag(1,1,3), the only one of index 3. The conventional command keeps its 12 431 (D37).
 use std::process::Command;

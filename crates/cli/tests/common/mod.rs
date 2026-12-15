@@ -5,23 +5,33 @@
 #![allow(dead_code)]
 use std::path::{Path, PathBuf};
 
-fn present(root: &Path, what: &str) -> bool {
-    if root.exists() {
+fn present(root: Option<&Path>, what: &str) -> bool {
+    if root.is_some_and(Path::exists) {
         return true;
     }
     if std::env::var_os("ANTZA_REQUIRE_FIXTURES").is_some() {
-        panic!("fixture missing: {} ({what})", root.display());
+        match root {
+            Some(r) => panic!("fixture missing: {} ({what})", r.display()),
+            None => panic!("fixture missing: {what} (ANTZA_DRS is not set)"),
+        }
     }
     eprintln!("skipped: {what} is not distributed with this edition");
     false
 }
 
-/// diff-ref-struct's files, read in place in the authors' repository.
+/// diff-ref-struct's files, read in place in the authors' copy of that repository, whose folder the environment variable
+/// `ANTZA_DRS` names (the private repository's Makefile sets it); unset or absent, the tests that need them skip.
 pub fn drs() -> bool {
-    present(&PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../20261001/20261009_diff-ref-str/manuals"), "diff-ref-struct's reference files")
+    let root = std::env::var_os("ANTZA_DRS").map(|d| PathBuf::from(d).join("manuals"));
+    present(root.as_deref(), "diff-ref-struct's reference files")
+}
+
+/// A path inside diff-ref-struct's folder; called only after `drs()` said the files are there.
+pub fn drs_path(rel: &str) -> PathBuf {
+    PathBuf::from(std::env::var_os("ANTZA_DRS").expect("ANTZA_DRS names diff-ref-struct's folder")).join(rel)
 }
 
 /// The Bilbao server's pages saved by hand (D7).
 pub fn bcs() -> bool {
-    present(&PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../ecosystem/data/oracle/bcs"), "the saved Bilbao server pages")
+    present(Some(&PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../ecosystem/data/oracle/bcs")), "the saved Bilbao server pages")
 }

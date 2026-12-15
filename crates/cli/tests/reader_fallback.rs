@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn fullprof() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../20261001/20261009_diff-ref-str/manuals/fullprof")
+    common::drs_path("manuals/fullprof")
 }
 
 fn chain(file: PathBuf) -> String {
@@ -32,6 +32,6 @@ fn latin1_and_unlisted_settings_are_read_and_said_so() {
         assert!(card.contains(&format!("\"hm\":\"{hm}\"")), "{rel}: {card}");
         assert!(card.contains("\"reading\":") && card.contains(note), "{rel}: no reading note in {card}");
     }
-    let plain = chain(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../20261001/20261009_diff-ref-str/manuals/bcs/isodistort/input_caseA_distorted_P21n.cif"));
+    let plain = chain(common::drs_path("manuals/bcs/isodistort/input_caseA_distorted_P21n.cif"));
     assert!(!plain.contains("\"reading\":"), "a plain file carries a reading note: {plain}");
 }

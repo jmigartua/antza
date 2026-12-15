@@ -28,6 +28,7 @@ Research software, offline and local: nothing is sent anywhere.
   entries it read (revisions and digests), the structure sample's completeness record and outputs, the reruns of the
   checker and the replay records (`data/paper-l/README.md`).
 - `mcp/`: a server through which a language model asks the engine instead of computing symmetry itself.
+- `timings/`: the script that times the Lean build and the checker against the engine (below, «Timings»).
 
 ## Build and check
 
@@ -40,8 +41,8 @@ Rust stable (1.80 or later) and the Lean toolchain named in `lean/lean-toolchain
 
 A few tests compare the engine with reference files that are not distributed here: outputs of the Bilbao
 Crystallographic Server saved by hand, and reference files of diff-ref-struct (ISODISTORT's and AMPLIMODES's outputs for
-the course cases, FullProf's tutorials). Without those files these tests say so and return; they pass in the authors'
-repository.
+the course cases, FullProf's tutorials; the environment variable `ANTZA_DRS` names the folder of a diff-ref-struct
+checkout). Without those files these tests say so and return; they pass in the authors' repository.
 
 ## Verify, do not trust
 
@@ -73,6 +74,16 @@ reference.
 
 `replay/engine_replay.py` recomputes a seeded sample of the chains paper A reports and compares them node for node with
 the published ones; the CI runs it on every tag, so that a change that would move a published number is seen at once.
+
+## Timings
+
+On every published release the `timings` workflow measures, on standard GitHub runners (Linux, and macOS), the Lean
+library and its checker built from clean, module by module, and every checker family on its shipped inputs, with the
+engine command that wrote each input where there is one: five runs each after a warm-up, wall time, CPU time
+(user + sys) and peak memory, and the runner's CPU model and core count. The record, `timings-<version>.json`, is
+uploaded with the workflow's run. The same script runs anywhere:
+
+    python3 timings/antza_timings.py run --tree . --build-engine --out-dir .
 
 ## Licence and citation
 

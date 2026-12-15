@@ -1,6 +1,6 @@
 Antza
-Copyright 2026 Josu M. Igartua, Departamento de Física, Universidad del País Vasco / Euskal Herriko Unibertsitatea
-(UPV/EHU)
+Copyright 2026 Josu M. Igartua and Irene Urcelay-Olabarria, Department of Physics, Faculty of Science and Technology, University of the Basque Country (EHU),
+Leioa, Spain
 
 Licences
 - The code: MIT OR Apache-2.0, at your choice (LICENSE-MIT, LICENSE-APACHE).
@@ -27,4 +27,4 @@ Antza is written with AI assistance: Claude (Anthropic), used through Claude Cod
 direction of Josu M. Igartua, who sets the requirements, reads the results and decides every change. Nothing is
 accepted on the assistant's word: every group-theoretical answer carries a certificate checked by a checker proved in
 Lean, every number is checked by tests against reference programs and published data, and every change is recorded in
-the project's log with its evidence. The responsibility for the engine and its results is the author's.
+the project's log with its evidence. The responsibility for the engine and its results is the authors'.

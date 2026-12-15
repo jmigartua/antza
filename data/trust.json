@@ -272,6 +272,15 @@
    "mark": "checked"
   },
   {
+   "id": "T40",
+   "phase": "R6",
+   "status": "proved",
+   "statement": "A structure given in a centred cell, checked instead of refused (N130, D49, hole H2): for an H whose list repeats a rotation (its centrings {1|c}), the checker certifies a basis M = 72 P of H's lattice L, spanned by Z³ and H's pure translations (latticeOk, DOM-1, Lean's own basis or the file's), writes H, the rotations given (those keeping L) and every candidate in P with the origin unchanged (conjL), and runs tOk, tOkP and kOk there unchanged (tOkC, tOkPC, kOkC, after primBase: H a group, each candidate a closed list of reduced operators holding H). In P conjugation is a homomorphism modulo L (conjOp_prim_mul), two operators have the same conjugate exactly when they differ by a pure translation of H (conjOp_prim_inj, span_mem), so a closed list holding H is the whole preimage of its conjugate (conjL_preimage); a group that holds H and keeps its translations has its rotations keeping L (rot_keeps). The transfer: when tOkC accepts, every t-supergroup G of H in the user's cell whose rotations are among those given (tOk_complete's hypotheses written in that cell, at most 48 rotations, no repeat-freeness asked) is, as a set, one of the candidates in the user's cell (tOkC_complete, through prim_hyps and sat_eq); for a polar H, written in P, one candidate is G seen from a shifted origin (tOkPC_complete, the shift stated in P); for the k-supergroups the groups of translations T run over the grid of 1/n of P, and each candidate in the user's cell is exactly the preimage of H·T written in P (kOkC_complete, kOkC_sound). The primitive path is unchanged: an H with one operator per rotation still goes to tOk, tOkP and kOk, and the 631-structure sample gives the same sums (594/594, 37/37, 1 893 k-lists). The two N131 probes (Cryst's R-3 in its hexagonal cell) are refused because R-3c is missing, and accepted with Cryst's R-3m and R-3c. Not proved: what tOk itself does not prove (that each listed candidate is a minimal t-supergroup: tOk_complete is completeness only), and the classical step from lists modulo the lattice to the infinite groups (H3).",
+   "lean": "tOkC_complete, tOkPC_complete, kOkC_complete, kOkC_sound, prim_hyps, sat_eq, conjL_preimage, mem_of_conj, conjOp_prim_inj, span_mem, conjOp_prim_mul, rot_keeps, conjOp_of_keeps, conjOp_prim_some, conjOp_prim_r, conjOp_prim_reduced, conjOp_prim_rot, conjOp_prim_one_r, conj_cancel, primBase_sound, primRotOf_eq, span_map, mul_of_cols, col_app, unit_prim, comb_smul72, tnum_prim, span72, z3_in, adj_app_app, app_adj_app, mem_dedupO, dedupO_nodup, mem_conjL",
+   "axioms": "Classical.choice, Quot.sound, propext",
+   "mark": "checked"
+  },
+  {
    "id": "T08",
    "phase": "R3",
    "status": "proved",
@@ -360,8 +369,8 @@
    "what": "the 530 settings: the group their generators generate (closure validated, T32) against diff-ref-struct's operators",
    "verdict": "530 of 530 accepted",
    "mutants": "",
-   "time": "0.329 s",
-   "run": "B060"
+   "time": "0.310 s",
+   "run": "B061"
   },
   {
    "set": "certs",
@@ -369,8 +378,8 @@
    "what": "subgroup certificates (T06)",
    "verdict": "1 595 of 1 595 accepted",
    "mutants": "4 762 false certificates refused",
-   "time": "0.694 s",
-   "run": "B060"
+   "time": "0.695 s",
+   "run": "B061"
   },
   {
    "set": "sublattices",
@@ -378,8 +387,8 @@
    "what": "sublattice certificates (T15)",
    "verdict": "12 431 of 12 431 accepted",
    "mutants": "24 806 false variants refused",
-   "time": "0.287 s",
-   "run": "B060"
+   "time": "0.234 s",
+   "run": "B061"
   },
   {
    "set": "transforms",
@@ -387,8 +396,8 @@
    "what": "transformation certificates, both ways (T08)",
    "verdict": "530 of 530 accepted",
    "mutants": "1 060 false variants refused",
-   "time": "0.792 s",
-   "run": "B060"
+   "time": "0.858 s",
+   "run": "B061"
   },
   {
    "set": "normalisers",
@@ -396,8 +405,8 @@
    "what": "normaliser elements of the 230 types (T08)",
    "verdict": "17 422 of 17 422 accepted",
    "mutants": "229 false variants refused",
-   "time": "0.560 s",
-   "run": "B060"
+   "time": "0.726 s",
+   "run": "B061"
   },
   {
    "set": "maximal_t",
@@ -405,8 +414,8 @@
    "what": "one per class over the 230 types, as subgroup certificates (T06); GAP agrees on 230 of 230",
    "verdict": "874 of 874 accepted",
    "mutants": "2 614 false variants refused",
-   "time": "0.758 s",
-   "run": "B060"
+   "time": "1.095 s",
+   "run": "B061"
   },
   {
    "set": "maximal_k",
@@ -414,8 +423,8 @@
    "what": "one per class, the change of basis recomputed and validated, d ≠ 0 and checkTr both ways (T06, T39); GAP agrees on 230 of 230",
    "verdict": "1 671 of 1 671 accepted",
    "mutants": "1 671 false variants refused",
-   "time": "2.476 s",
-   "run": "B060"
+   "time": "3.872 s",
+   "run": "B061"
   }
  ],
  "other_checks": [
@@ -425,8 +434,8 @@
    "what": "identification certificates of the 530 settings (T08)",
    "verdict": "530 of 530 accepted",
    "mutants": "1 060 false variants refused",
-   "time": "0.778 s",
-   "run": "B060"
+   "time": "1.078 s",
+   "run": "B061"
   },
   {
    "set": "supergroups",
@@ -434,8 +443,8 @@
    "what": "embedding certificates of the pairs (H, G) of types (T06)",
    "verdict": "1 604 of 1 604 accepted",
    "mutants": "4 798 false variants refused",
-   "time": "0.725 s",
-   "run": "B060"
+   "time": "0.885 s",
+   "run": "B061"
   },
   {
    "set": "domains",
@@ -443,8 +452,8 @@
    "what": "coset decompositions of the generated groups (T29, T32)",
    "verdict": "2 545 of 2 545 accepted",
    "mutants": "5 090 false variants refused",
-   "time": "2.271 s",
-   "run": "B060"
+   "time": "1.702 s",
+   "run": "B061"
   },
   {
    "set": "closure_mutants",
@@ -452,8 +461,8 @@
    "what": "runs of the families that read closed lists with a wrong closure routine, every item refused (T30; kcerts since CP10)",
    "verdict": "14 of 14 accepted",
    "mutants": "",
-   "time": "20.2 s",
-   "run": "B060"
+   "time": "14.7 s",
+   "run": "B061"
   },
   {
    "set": "complete",
@@ -461,8 +470,8 @@
    "what": "lists of kept sublattices of the conventional Z³ equal to Lean's own enumeration (T20–T22)",
    "verdict": "2 120 of 2 120 accepted",
    "mutants": "3 316 false variants refused",
-   "time": "0.887 s",
-   "run": "B060"
+   "time": "0.481 s",
+   "run": "B061"
   },
   {
    "set": "complete_primitive",
@@ -470,8 +479,8 @@
    "what": "lists of kept sublattices of each setting's translation lattice, in a basis of L checked by latticeOk, equal to Lean's own enumeration (DOM-1, T33–T34)",
    "verdict": "2 120 of 2 120 accepted",
    "mutants": "4 876 false variants refused",
-   "time": "0.622 s",
-   "run": "B060"
+   "time": "0.470 s",
+   "run": "B061"
   },
   {
    "set": "cross_sublattices",
@@ -479,8 +488,8 @@
    "what": "conventional lists equal, lattice for lattice, to the primitive lists of index c·m inside Z³ (DOM-1, T35)",
    "verdict": "2 120 of 2 120 accepted",
    "mutants": "3 316 false variants refused",
-   "time": "2.494 s",
-   "run": "B060"
+   "time": "1.896 s",
+   "run": "B061"
   },
   {
    "set": "maxt_complete",
@@ -488,8 +497,8 @@
    "what": "classes of maximal t-subgroups of the space groups (modulo the lattice), all of them, each exactly once (T23, T24, T36–T38)",
    "verdict": "874 of 874 accepted",
    "mutants": "458 false variants refused",
-   "time": "40.2 s",
-   "run": "B060"
+   "time": "31.6 s",
+   "run": "B061"
   },
   {
    "set": "supergroups_complete_k",
@@ -497,8 +506,8 @@
    "what": "lists of k-supergroups proved all, on the bench's structure (T25)",
    "verdict": "3 of 3 accepted",
    "mutants": "2 false variants refused",
-   "time": "8.758 s",
-   "run": "B060"
+   "time": "6.661 s",
+   "run": "B061"
   },
   {
    "set": "supergroups_complete_t",
@@ -506,25 +515,25 @@
    "what": "non-polar structures whose t-supergroups are proved all, on the bench's structure (T26)",
    "verdict": "1 of 1 accepted",
    "mutants": "1 false variant refused",
-   "time": "8.758 s",
-   "run": "B060"
+   "time": "6.661 s",
+   "run": "B061"
   }
  ],
  "benchmarks": {
-  "run": "B060",
+  "run": "B061",
   "date": "2026-12-14",
   "machine": "Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, 16 logical cores, macOS 26.6.2",
   "toolchains": "rustc 1.99.1 (58cf8f9c3 2026-10-13); Lean 4.36.0",
   "metrics": [
    {
     "id": "rust.groups.time",
-    "value": "0.057 s",
+    "value": "0.050 s",
     "unit": "s",
     "what": "pseudo groups: the 530 settings from diff-ref-struct, a generating set for each, regenerated and written as JSON"
    },
    {
     "id": "rust.inclusions.time",
-    "value": "0.082 s",
+    "value": "0.069 s",
     "unit": "s",
     "what": "pseudo inclusions: all 280 900 ordered pairs of settings tested; the prime-index inclusions written as certificates"
    },
@@ -536,7 +545,7 @@
    },
    {
     "id": "lean.groups.time",
-    "value": "0.329 s",
+    "value": "0.310 s",
     "unit": "s",
     "what": "Differential test 1 in Lean: closure of every setting's generators compared with diff-ref-struct's operators"
    },
@@ -548,7 +557,7 @@
    },
    {
     "id": "lean.certs.time",
-    "value": "0.694 s",
+    "value": "0.695 s",
     "unit": "s",
     "what": "Every certificate checked by checkCert (T06)"
    },
@@ -560,7 +569,7 @@
    },
    {
     "id": "lean.mutants.time",
-    "value": "1.428 s",
+    "value": "1.420 s",
     "unit": "s",
     "what": "Mutation test: three false variants of every certificate checked"
    },
@@ -572,7 +581,7 @@
    },
    {
     "id": "rust.transforms.time",
-    "value": "0.930 s",
+    "value": "0.959 s",
     "unit": "s",
     "what": "pseudo transforms: for each of the 530 settings, an exact (P, p) onto its type's reference setting, found by search over candidate matrices and origin shifts in 24ths"
    },
@@ -584,7 +593,7 @@
    },
    {
     "id": "lean.transforms.time",
-    "value": "0.792 s",
+    "value": "0.858 s",
     "unit": "s",
     "what": "Every transformation certificate checked by checkTr both ways, with two false variants each"
    },
@@ -602,7 +611,7 @@
    },
    {
     "id": "rust.normalisers.time",
-    "value": "1.221 s",
+    "value": "1.393 s",
     "unit": "s",
     "what": "pseudo normalisers: for each of the 230 types, every element of its Euclidean normaliser (generic metric) on the 24ths grid, the free directions and the index"
    },
@@ -614,7 +623,7 @@
    },
    {
     "id": "lean.normalisers.time",
-    "value": "0.560 s",
+    "value": "0.726 s",
     "unit": "s",
     "what": "Every normaliser element checked by checkTr (onto the group itself, both ways), with one false variant per type"
    },
@@ -632,7 +641,7 @@
    },
    {
     "id": "rust.maximal_t.time",
-    "value": "0.150 s",
+    "value": "0.222 s",
     "unit": "s",
     "what": "pseudo maximal-t: the maximal t-subgroups of the 230 types, one per conjugacy class, as R1 certificates"
    },
@@ -644,7 +653,7 @@
    },
    {
     "id": "lean.maximal_t.time",
-    "value": "0.758 s",
+    "value": "1.095 s",
     "unit": "s",
     "what": "Every maximal t-subgroup certificate checked by checkCert (T06)"
    },
@@ -656,7 +665,7 @@
    },
    {
     "id": "rust.maximal_k.time",
-    "value": "0.440 s",
+    "value": "0.667 s",
     "unit": "s",
     "what": "pseudo maximal-k 4: the maximal k-subgroups of index at most 4 of the 230 types, one per conjugacy class, each with its change of basis"
    },
@@ -668,7 +677,7 @@
    },
    {
     "id": "lean.maximal_k.time",
-    "value": "2.476 s",
+    "value": "3.872 s",
     "unit": "s",
     "what": "Every maximal k-subgroup certificate checked: the change of basis recomputed by conjOp, then checkCert (T06)"
    },
@@ -698,7 +707,7 @@
    },
    {
     "id": "oracle.gap_k.time",
-    "value": "6.117 s",
+    "value": "9.322 s",
     "unit": "s",
     "what": "The GAP oracle for the maximal k-subgroups of index at most 4"
    },
@@ -710,7 +719,7 @@
    },
    {
     "id": "oracle.gap_t.time",
-    "value": "5.794 s",
+    "value": "7.786 s",
     "unit": "s",
     "what": "The GAP oracle: GAP 4.16.1 with Cryst computes the maximal t-subgroups of the 230 types from our generators"
    },
@@ -722,7 +731,7 @@
    },
    {
     "id": "rust.identify.time",
-    "value": "0.151 s",
+    "value": "0.208 s",
     "unit": "s",
     "what": "R6: antza identify: the 530 settings identified (moyo proposes) and carried onto their reference setting, checked both ways"
    },
@@ -734,7 +743,7 @@
    },
    {
     "id": "lean.identify.time",
-    "value": "0.778 s",
+    "value": "1.078 s",
     "unit": "s",
     "what": "R6: the Lean checker on identify's transformations (checkTr both ways, T18)"
    },
@@ -752,7 +761,7 @@
    },
    {
     "id": "rust.supergroups.time",
-    "value": "2.633 s",
+    "value": "3.396 s",
     "unit": "s",
     "what": "R6: antza supergroups 4: the maximal subgroup tables inverted into pairs (H, G, kind, index), each with an embedding identified again as G"
    },
@@ -764,7 +773,7 @@
    },
    {
     "id": "lean.supergroups.time",
-    "value": "0.725 s",
+    "value": "0.885 s",
     "unit": "s",
     "what": "R6: the Lean checker on the supergroup embeddings (checkCert, T06)"
    },
@@ -776,7 +785,7 @@
    },
    {
     "id": "rust.supergroups_of.time",
-    "value": "0.066 s",
+    "value": "0.075 s",
     "unit": "s",
     "what": "R6 (N30): antza supergroups-of 0.02 on Sr₂ScSbO₆ in P2₁/n (diff-ref-struct's ISODISTORT case A): every minimal supergroup of the structure, with strain"
    },
@@ -788,7 +797,7 @@
    },
    {
     "id": "rust.chain.time",
-    "value": "12.2 s",
+    "value": "15.0 s",
     "unit": "s",
     "what": "R6 (N34): antza chain 0.02 1.0 from Sr₂ScSbO₆ in P2₁/n upwards (2 % strain, 1 Å per step, four levels)"
    },
@@ -800,7 +809,7 @@
    },
    {
     "id": "rust.group_cards.time",
-    "value": "2.547 s",
+    "value": "2.472 s",
     "unit": "s",
     "what": "pseudo group-cards: the 530 group cards of the Groups module (operators, transformations, normalisers, maximal subgroups), every number written as text"
    },
@@ -812,7 +821,7 @@
    },
    {
     "id": "oracle.spglib.time",
-    "value": "50.8 s",
+    "value": "46.6 s",
     "unit": "s",
     "what": "R5: pseudo find (moyo) and spglib on the same expanded cells of diff-ref-struct's CIFs, at 0.001, 0.01 and 0.1 Å"
    },
@@ -824,7 +833,7 @@
    },
    {
     "id": "oracle.niggli.time",
-    "value": "1.890 s",
+    "value": "1.734 s",
     "unit": "s",
     "what": "R5 (N15): pseudo niggli and spglib's niggli_reduce on 2100 seeded cells, fourteen kinds of metric scrambled by unimodular matrices"
    },
@@ -836,7 +845,7 @@
    },
    {
     "id": "sample.supergroups.time",
-    "value": "202.8 s",
+    "value": "117.9 s",
     "unit": "s",
     "what": "R6 (N30): antza supergroups-of (2 % strain, k ≤ 4) on every distinct CIF of diff-ref-struct, one after the other"
    },
@@ -848,7 +857,7 @@
    },
    {
     "id": "app.tests.time",
-    "value": "2.842 s",
+    "value": "0.844 s",
     "unit": "s",
     "what": "The app's guard tests (npm test: generate, then node's test runner)"
    },
@@ -860,7 +869,7 @@
    },
    {
     "id": "app.selftest.time",
-    "value": "546.0 s",
+    "value": "143.8 s",
     "unit": "s",
     "what": "The app launched with PSEUDO_APP_SELFTEST=1 until the window has reported and the app quit (debug build)"
    },
@@ -872,7 +881,7 @@
    },
    {
     "id": "rust.sublattices.time",
-    "value": "0.452 s",
+    "value": "0.265 s",
     "unit": "s",
     "what": "pseudo sublattices 4: for each of the 530 settings, the sublattices of index 1–4 kept by its point group, with witnesses"
    },
@@ -884,7 +893,7 @@
    },
    {
     "id": "lean.complete.time",
-    "value": "0.887 s",
+    "value": "0.481 s",
     "unit": "s",
     "what": "N32: the Lean checker's own enumeration of kept sublattices against the engine's, 530 settings × index 1..4 (completeOk, T20–T22)"
    },
@@ -902,7 +911,7 @@
    },
    {
     "id": "lean.maxt_complete.time",
-    "value": "40.2 s",
+    "value": "31.6 s",
     "unit": "s",
     "what": "N32, piece 2: Lean lists the subgroups of each of the 230 point groups itself and checks the maximal t-subgroups against them (maxOk, T23–T24)"
    },
@@ -926,7 +935,7 @@
    },
    {
     "id": "lean.supergroups_complete.time",
-    "value": "8.758 s",
+    "value": "6.661 s",
     "unit": "s",
     "what": "N32, piece 3 (k): Lean's own enumeration of the groups of translations against the engine's k-supergroups of Sr₂ScSbO₆ (index 2 to 4; kOk, T25)"
    },
@@ -968,7 +977,7 @@
    },
    {
     "id": "lean.sublattices.time",
-    "value": "0.287 s",
+    "value": "0.234 s",
     "unit": "s",
     "what": "Every sublattice certificate checked by keptOk (T15), with two false variants each"
    },
@@ -986,7 +995,7 @@
    },
    {
     "id": "lean.maximal_t_mutants.time",
-    "value": "1.541 s",
+    "value": "1.164 s",
     "unit": "s",
     "what": "Mutation test on the maximal t-subgroup certificates (N128)"
    },
@@ -998,7 +1007,7 @@
    },
    {
     "id": "lean.supergroups_mutants.time",
-    "value": "2.215 s",
+    "value": "1.733 s",
     "unit": "s",
     "what": "Mutation test on the minimal-supergroup embedding certificates (N128)"
    },
@@ -1010,7 +1019,7 @@
    },
    {
     "id": "lean.domains.time",
-    "value": "2.271 s",
+    "value": "1.702 s",
     "unit": "s",
     "what": "antzalean domains: the coset decompositions (T29)"
    },
@@ -1028,7 +1037,7 @@
    },
    {
     "id": "lean.closure_mutants.time",
-    "value": "20.2 s",
+    "value": "14.7 s",
     "unit": "s",
     "what": "antzalean closure-mutants: every family that reads a list the checker closes, run with two wrong closure routines (CP1, T30)"
    },
@@ -1040,7 +1049,7 @@
    },
    {
     "id": "rust.sublattices_primitive.time",
-    "value": "0.295 s",
+    "value": "0.218 s",
     "unit": "s",
     "what": "antza sublattices-primitive 4 (DOM-1, D43): for each of the 530 settings, the sublattices of its translation lattice L of index 1–4 kept by its point group, in a primitive basis of L, with witnesses"
    },
@@ -1052,7 +1061,7 @@
    },
    {
     "id": "lean.sublattices_primitive.time",
-    "value": "0.251 s",
+    "value": "0.192 s",
     "unit": "s",
     "what": "Every primitive-basis sublattice certificate checked by keptOk (T15), with two false variants each (DOM-1)"
    },
@@ -1070,7 +1079,7 @@
    },
    {
     "id": "lean.complete_primitive.time",
-    "value": "0.622 s",
+    "value": "0.470 s",
     "unit": "s",
     "what": "antzalean complete-primitive (DOM-1, T33–T34): each setting's basis of L checked by latticeOk, then the engine's kept sublattices of L against Lean's own enumeration on P⁻¹ R P"
    },
@@ -1100,7 +1109,7 @@
    },
    {
     "id": "lean.cross_sublattices.time",
-    "value": "2.494 s",
+    "value": "1.896 s",
     "unit": "s",
     "what": "antzalean cross-sublattices (DOM-1 (iii), T35): each conventional list of index m against Lean's primitive list of index c·m inside Z³"
    },
@@ -1118,7 +1127,7 @@
    },
    {
     "id": "lean.theorems.clean",
-    "value": "179",
+    "value": "213",
     "unit": "theorems",
     "what": "Lean theorems in the ledger without sorryAx"
    }
@@ -1369,5 +1378,5 @@
    }
   ]
  },
- "summary": "37 of 39 theorems proved · run B060"
+ "summary": "38 of 40 theorems proved · run B061"
 }
